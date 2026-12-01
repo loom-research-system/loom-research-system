@@ -1,4 +1,4 @@
-﻿"""
+"""
 Loom Research System Validator
 Enforces PL-307 v1.0 schemas and cross-object validation rules.
 Exit code 0 = valid, non-zero = invalid.
@@ -26,23 +26,124 @@ class LoomValidator:
         self.objects: Dict[str, dict] = {}
         self.events: List[dict] = []
         self.errors: List[ValidationError] = []
+        self.schema_errors: List[ValidationError] = []
+        self.object_paths: Dict[str, str] = {}
+
+    def _schema_for(self, obj: dict, path: Path):
+        obj_type = obj.get("type")
+        if path.parts and path.parts[0] == "research":
+            mapping = {
+                "inquiry": "inquiry.schema.yaml",
+                "research_plan": "research_plan.schema.yaml",
+                "plan": "research_plan.schema.yaml",
+                "source": "source.schema.yaml",
+                "evidence": "evidence.schema.yaml",
+                "observation": "observation.schema.yaml",
+                "claim": "claim.schema.yaml",
+                "verification_event": "verification.schema.yaml",
+                "diagnostic": "diagnostic.schema.yaml",
+                "evidence_gap": "evidence_gap.schema.yaml",
+                "mechanism": "mechanism.schema.yaml",
+                "dependency": "dependency.schema.yaml",
+                "transition": "transition.schema.yaml",
+                "provenance_event": "provenance_event.schema.yaml",
+                "assessment_event": "provenance_event.schema.yaml",
+                "cascade_trigger_event": "provenance_event.schema.yaml",
+                "promotion_event": "provenance_event.schema.yaml",
+                "revision_event": "provenance_event.schema.yaml",
+            }
+            filename = mapping.get(obj_type)
+            if not filename and str(obj.get("id", "")).startswith("ACT-"):
+                filename = "actor.schema.yaml"
+            if not filename and str(obj.get("event_id", "")).startswith("VER-"):
+                filename = "verification.schema.yaml"
+            if not filename:
+                self.schema_errors.append(ValidationError(
+                    "SCHEMA-001", "error", str(obj.get("id") or obj.get("event_id") or path),
+                    f"No PL-307 schema mapping exists for research object type '{obj_type}'",
+                    "Add or select the correct object schema; do not bypass validation", False))
+                return None
+            schema_path = self.repo_root / "schemas" / filename
+            if not schema_path.is_file():
+                self.schema_errors.append(ValidationError(
+                    "SCHEMA-002", "error", str(obj.get("id") or obj.get("event_id") or path),
+                    f"Required schema is missing: schemas/{filename}",
+                    "Restore the required schema before validating or importing records", False))
+                return None
+            return schema_path
+        return None
 
     def load_repository(self):
-        for schema_dir in ["artifacts", "tests/fixtures"]:
-            path = self.repo_root / schema_dir
-            if path.exists():
-                for yaml_file in path.rglob("*.yaml"):
-                    with open(yaml_file, encoding='utf-8-sig') as f:
-                        obj = yaml.safe_load(f)
-                        if obj:
-                            obj_id = obj.get("id") or obj.get("event_id")
-                            if obj_id:
-                                self.objects[obj_id] = obj
-                                if obj.get("type") == "provenance_event" or "event_id" in obj:
-                                    self.events.append(obj)
+        self.objects = {}
+        self.events = []
+        self.schema_errors = []
+        candidates = []
+        for directory in ("artifacts", "tests/fixtures", "research"):
+            root = self.repo_root / directory
+            if root.exists():
+                for pattern in ("*.yaml", "*.yml", "*.json"):
+                    candidates.extend(root.rglob(pattern))
+
+        for record_path in sorted(set(candidates)):
+            relative = record_path.relative_to(self.repo_root)
+            try:
+                raw = record_path.read_text(encoding="utf-8-sig")
+                obj = json.loads(raw) if record_path.suffix.lower() == ".json" else yaml.safe_load(raw)
+            except (OSError, json.JSONDecodeError, yaml.YAMLError) as exc:
+                if relative.parts[0] == "research":
+                    self.schema_errors.append(ValidationError(
+                        "REPOSITORY-001", "error", str(relative),
+                        f"Unable to parse research record: {exc}",
+                        "Repair the JSON/YAML record; malformed records cannot be skipped", False))
+                continue
+            if not isinstance(obj, dict):
+                if relative.parts[0] == "research":
+                    self.schema_errors.append(ValidationError(
+                        "REPOSITORY-002", "error", str(relative),
+                        "Research record must contain one JSON/YAML object",
+                        "Store one object per record file", False))
+                continue
+            obj_id = obj.get("id") or obj.get("event_id")
+            if not obj_id:
+                if relative.parts[0] == "research":
+                    self.schema_errors.append(ValidationError(
+                        "REPOSITORY-003", "error", str(relative),
+                        "Research record has no id or event_id",
+                        "Add a stable object identifier", False))
+                continue
+            if obj_id in self.objects:
+                self.schema_errors.append(ValidationError(
+                    "REPOSITORY-004", "error", str(obj_id),
+                    f"Duplicate object identifier also used by {self.object_paths[obj_id]}",
+                    "Assign unique stable identifiers; do not overwrite an existing object", False))
+                continue
+            self.objects[obj_id] = obj
+            self.object_paths[obj_id] = str(relative)
+            if "event_id" in obj or str(obj.get("type", "")).endswith("_event"):
+                self.events.append(obj)
+
+            schema_path = self._schema_for(obj, relative)
+            if schema_path:
+                try:
+                    schema = yaml.safe_load(schema_path.read_text(encoding="utf-8-sig"))
+                    jsonschema.Draft7Validator.check_schema(schema)
+                    validator = jsonschema.Draft7Validator(
+                        schema, format_checker=jsonschema.FormatChecker())
+                    for error in sorted(validator.iter_errors(obj),
+                                        key=lambda item: list(map(str, item.absolute_path))):
+                        location = ".".join(str(part) for part in error.absolute_path) or "<root>"
+                        self.schema_errors.append(ValidationError(
+                            "SCHEMA-003", "error", str(obj_id),
+                            f"{relative} [{location}]: {error.message}",
+                            f"Correct the record to satisfy schemas/{schema_path.name}", False))
+                except (OSError, yaml.YAMLError, jsonschema.SchemaError) as exc:
+                    self.schema_errors.append(ValidationError(
+                        "SCHEMA-004", "error", str(obj_id),
+                        f"Schema could not be loaded or is invalid ({schema_path}): {exc}",
+                        "Repair the schema before treating any record as validated", False))
 
     def validate_all(self) -> List[ValidationError]:
-        self.errors = []
+        self.errors = list(self.schema_errors)
         for obj_id, obj in self.objects.items():
             obj_type = obj.get("type")
             if obj_type == "claim": self._validate_claim(obj)
