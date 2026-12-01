@@ -80,19 +80,31 @@ class LoomValidator:
             return schema_path
         return None
 
-    def load_repository(self):
+    def load_repository(self, package_root: Path = None):
         self.objects = {}
         self.events = []
         self.schema_errors = []
         candidates = []
-        for directory in ("artifacts", "tests/fixtures", "research"):
-            root = self.repo_root / directory
-            if root.exists():
+        if package_root is not None:
+            package_root = Path(package_root).resolve()
+            if not package_root.is_dir():
+                self.schema_errors.append(ValidationError(
+                    "PACKAGE-001", "error", str(package_root),
+                    "Requested package directory does not exist or is not a directory",
+                    "Provide an extracted package directory containing its JSON/YAML research records", False))
+            else:
                 for pattern in ("*.yaml", "*.yml", "*.json"):
-                    candidates.extend(root.rglob(pattern))
+                    candidates.extend((record, Path("research") / record.relative_to(package_root))
+                                      for record in package_root.rglob(pattern))
+        else:
+            for directory in ("artifacts", "tests/fixtures", "research"):
+                root = self.repo_root / directory
+                if root.exists():
+                    for pattern in ("*.yaml", "*.yml", "*.json"):
+                        candidates.extend((record, record.relative_to(self.repo_root))
+                                          for record in root.rglob(pattern))
 
-        for record_path in sorted(set(candidates)):
-            relative = record_path.relative_to(self.repo_root)
+        for record_path, relative in sorted(candidates, key=lambda item: str(item[1])):
             try:
                 raw = record_path.read_text(encoding="utf-8-sig")
                 obj = json.loads(raw) if record_path.suffix.lower() == ".json" else yaml.safe_load(raw)
@@ -454,9 +466,14 @@ class LoomValidator:
         return "\n".join(lines)
 
 if __name__ == "__main__":
-    repo_root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
-    validator = LoomValidator(repo_root)
-    validator.load_repository()
+    import argparse
+    parser = argparse.ArgumentParser(description="Validate Loom research records against PL-307 v1.0.")
+    parser.add_argument("repo_root", nargs="?", type=Path, default=Path("."))
+    parser.add_argument("--package", type=Path,
+                        help="Validate an extracted package directory against this repository's schemas.")
+    args = parser.parse_args()
+    validator = LoomValidator(args.repo_root)
+    validator.load_repository(package_root=args.package)
     errors = validator.validate_all()
     print(validator.report())
     sys.exit(1 if errors else 0)
