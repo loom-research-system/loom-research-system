@@ -248,6 +248,16 @@ class PL307GateRegressionTests(unittest.TestCase):
         v._validate_claim(c)
         self.assertNotIn("VERIFICATION-007", rule_codes(v))
 
+    def test_unknown_claim_must_resolve_its_protocol_reference(self):
+        c = claim(epistemic_status="unknown", search_protocol_id="PROT-0001")
+        v = validator_with(c)
+        v.events = [{
+            "type": "assessment_event", "action": "atomicity_verification",
+            "target_object_id": c["id"],
+        }]
+        v._validate_claim(c)
+        self.assertIn("UNKNOWN-002", rule_codes(v))
+
     def test_observation_cannot_carry_claim_promotion_dimensions(self):
         evd = evidence()
         observation = {
