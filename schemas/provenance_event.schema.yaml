@@ -1,0 +1,19 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "loom://schemas/provenance_event.schema.yaml"
+title: "Provenance Event"
+type: object
+required: [event_id, type, actor, action, timestamp, target_object_id, rationale]
+properties:
+  event_id: {type: string, pattern: "^EVT-[A-Z0-9-]+$"}
+  type: {type: string, enum: ["provenance_event", "assessment_event", "cascade_trigger_event", "promotion_event", "revision_event"]}
+  actor: {type: string, minLength: 1}
+  action: {type: string, minLength: 1}
+  timestamp: {type: string, format: date-time}
+  target_object_id: {type: string, minLength: 1}
+  affected_object_ids: {type: array, items: {type: string}}
+  trigger_source_id: {type: string}
+  rationale: {type: string, minLength: 1}
+  inputs: {type: array, items: {type: string}}
+  result: {type: string}
+  method: {type: string}
+additionalProperties: false
