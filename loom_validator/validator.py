@@ -269,12 +269,16 @@ class LoomValidator:
                     "Add an append-only human verification_event documenting re-examination of the original source/image, or cap verification at source_backed", False))
 
         if epistemic == "known":
+            if claim.get("primary_applicability") != "applicable":
+                self.errors.append(ValidationError("KNOWN-003", "error", claim_id,
+                    "known requires explicit applicable primary-source examination",
+                    "Establish primary applicability and examine applicable primary evidence, or downgrade epistemic_status", False))
             if not claim.get("scope"):
                 self.errors.append(ValidationError("KNOWN-001", "error", claim_id,
                     "known claim lacks an explicit scope statement",
                     "Document geography, timeframe, subjects, and exclusions in claim scope", False))
             human_review = any(
-                event.get("target_object_id") == claim_id
+                (event.get("target_object_id") == claim_id or event.get("claim_id") == claim_id)
                 and event.get("type") in ["assessment_event", "verification_event"]
                 and str(event.get("actor", "")).lower().startswith("human")
                 and "review" in str(event.get("action", "")).lower()
