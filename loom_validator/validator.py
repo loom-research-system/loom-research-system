@@ -47,11 +47,16 @@ class LoomValidator:
                 "mechanism": "mechanism.schema.yaml",
                 "dependency": "dependency.schema.yaml",
                 "transition": "transition.schema.yaml",
-                "provenance_event": "provenance_event.schema.yaml",
-                "assessment_event": "provenance_event.schema.yaml",
-                "cascade_trigger_event": "provenance_event.schema.yaml",
-                "promotion_event": "provenance_event.schema.yaml",
-                "revision_event": "provenance_event.schema.yaml",
+                "provenance_event": "provenance-event.schema.yaml",
+                "assessment_event": "provenance-event.schema.yaml",
+                "cascade_trigger_event": "provenance-event.schema.yaml",
+                "promotion_event": "provenance-event.schema.yaml",
+                "revision_event": "provenance-event.schema.yaml",
+                "extraction_event": "provenance-event.schema.yaml",
+                "demotion_event": "provenance-event.schema.yaml",
+                "contradiction_search_event": "provenance-event.schema.yaml",
+                "retraction_event": "provenance-event.schema.yaml",
+                "correction_event": "provenance-event.schema.yaml",
             }
             filename = mapping.get(obj_type)
             if not filename and str(obj.get("id", "")).startswith("ACT-"):
@@ -255,7 +260,7 @@ class LoomValidator:
         for evd_id in ai_evidence:
             confirmed = any(
                 event.get("type") == "verification_event"
-                and event.get("claim_id") == claim_id
+                and (event.get("claim_id") == claim_id or event.get("target_object_id") == claim_id)
                 and str(event.get("actor", "")).lower().startswith("human")
                 and evd_id in event.get("inputs", [])
                 and "original" in str(event.get("method", "")).lower()
@@ -358,7 +363,7 @@ class LoomValidator:
 
     def _validate_verification_event(self, event: dict):
         event_id = event.get("event_id", "<missing-event-id>")
-        claim_id = event.get("claim_id")
+        claim_id = event.get("claim_id") or event.get("target_object_id")
         if not claim_id or claim_id not in self.objects or self.objects[claim_id].get("type") != "claim":
             self.errors.append(ValidationError("VERIFICATION-EVENT-001", "error", event_id,
                 f"Verification event references missing claim '{claim_id}'",
