@@ -44,6 +44,7 @@ class LoomValidator:
                 "verification_event": "verification.schema.yaml",
                 "diagnostic": "diagnostic.schema.yaml",
                 "evidence_gap": "evidence_gap.schema.yaml",
+                "research_protocol": "research-protocol.schema.yaml",
                 "mechanism": "mechanism.schema.yaml",
                 "dependency": "dependency.schema.yaml",
                 "transition": "transition.schema.yaml",
@@ -309,6 +310,11 @@ class LoomValidator:
 
         if epistemic == "unknown" and not claim.get("search_protocol_id"):
             self.errors.append(ValidationError("UNKNOWN-001", "error", claim_id, "unknown claim missing search_protocol_id", "Reference a formalized research protocol", False))
+        protocol_id = claim.get("search_protocol_id")
+        if protocol_id and (protocol_id not in self.objects or self.objects[protocol_id].get("type") != "research_protocol"):
+            self.errors.append(ValidationError("UNKNOWN-002", "error", claim_id,
+                f"Claim references missing or invalid research protocol '{protocol_id}'",
+                "Create and validate the referenced research_protocol object or correct the ID", False))
 
         if contradiction == "resolved":
             if not claim.get("contradiction_resolution"):
