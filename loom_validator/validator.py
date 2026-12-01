@@ -84,6 +84,7 @@ class LoomValidator:
         self.objects = {}
         self.events = []
         self.schema_errors = []
+        self.object_paths = {}
         candidates = []
         if package_root is not None:
             package_root = Path(package_root).resolve()
