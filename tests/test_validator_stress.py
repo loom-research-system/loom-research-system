@@ -200,6 +200,67 @@ class ClaimVerificationTests(unittest.TestCase):
         # This is only a structural pass; it does not establish truth.
 
 
+class PL307GateRegressionTests(unittest.TestCase):
+    def test_accepted_promotion_requires_cross_verification_and_event(self):
+        c = claim(epistemic_status="supported", verification_level="source_backed",
+                  promotion_stage="accepted")
+        v = validator_with(c)
+        v.events = [{
+            "type": "assessment_event", "action": "atomicity_verification",
+            "target_object_id": c["id"],
+        }]
+        v._validate_claim(c)
+        self.assertIn("PROMOTION-002", rule_codes(v))
+        self.assertIn("PROMOTION-005", rule_codes(v))
+
+    def test_ocr_evidence_caps_cross_verification_without_human_source_reexamination(self):
+        s1 = source("SRC-TEST-001", independence=True)
+        s2 = source("SRC-TEST-002", independence=True, document_hash=HASH_B)
+        e1 = evidence("EVD-TEST-001", "SRC-TEST-001", HASH_A)
+        e2 = evidence("EVD-TEST-002", "SRC-TEST-002", HASH_B)
+        e1["extraction_method"] = "ocr"
+        c = claim(verification_level="cross_verified",
+                  related_evidence=["EVD-TEST-001", "EVD-TEST-002"])
+        v = validator_with(s1, s2, e1, e2, c)
+        v.events = [{
+            "type": "assessment_event", "action": "atomicity_verification",
+            "target_object_id": c["id"],
+        }]
+        v._validate_claim(c)
+        self.assertIn("VERIFICATION-007", rule_codes(v))
+
+    def test_ocr_evidence_can_be_confirmed_by_human_reexamining_original(self):
+        s1 = source("SRC-TEST-001", independence=True)
+        s2 = source("SRC-TEST-002", independence=True, document_hash=HASH_B)
+        e1 = evidence("EVD-TEST-001", "SRC-TEST-001", HASH_A)
+        e2 = evidence("EVD-TEST-002", "SRC-TEST-002", HASH_B)
+        e1["extraction_method"] = "ocr"
+        c = claim(verification_level="cross_verified",
+                  related_evidence=["EVD-TEST-001", "EVD-TEST-002"])
+        v = validator_with(s1, s2, e1, e2, c)
+        v.events = [
+            {"type": "assessment_event", "action": "atomicity_verification",
+             "target_object_id": c["id"]},
+            {"type": "verification_event", "claim_id": c["id"],
+             "actor": "human:reviewer", "inputs": ["EVD-TEST-001"],
+             "method": "re-examined original source document"},
+        ]
+        v._validate_claim(c)
+        self.assertNotIn("VERIFICATION-007", rule_codes(v))
+
+    def test_observation_cannot_carry_claim_promotion_dimensions(self):
+        evd = evidence()
+        observation = {
+            "id": "OBS-TEST-001", "type": "observation",
+            "statement": "A preliminary interpretation.",
+            "related_evidence": ["EVD-TEST-001"],
+            "promotion_stage": "accepted",
+        }
+        v = validator_with(source(), evd, observation)
+        v._validate_observation(observation)
+        self.assertIn("OBSERVATION-003", rule_codes(v))
+
+
 class EvidenceGapTests(unittest.TestCase):
     def test_not_found_is_valid_without_claim_of_absence(self):
         g = gap()
