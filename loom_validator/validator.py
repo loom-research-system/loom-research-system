@@ -5,6 +5,7 @@ Exit code 0 = valid, non-zero = invalid.
 """
 import json
 import yaml
+import jsonschema
 import sys
 from pathlib import Path
 from typing import List, Dict
