@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/**"
+      - "loom_validator/**"
+      - "research/**"
       - "schemas/**"
       - "tests/**"
       - ".github/workflows/**"
@@ -26,3 +28,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate persisted inquiry and plan records
         run: python scripts/validate_research_records.py
+      - name: Validate complete research repository
+        run: python -m loom_validator.validator .
