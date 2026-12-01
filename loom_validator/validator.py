@@ -151,6 +151,8 @@ class LoomValidator:
                 if obj_type == "claim": self._validate_claim(obj)
                 elif obj_type == "diagnostic": self._validate_diagnostic(obj)
                 elif obj_type == "evidence": self._validate_evidence(obj)
+                elif obj_type == "observation": self._validate_observation(obj)
+                elif obj_type == "verification_event": self._validate_verification_event(obj)
                 elif obj_type == "source": self._validate_source(obj)
                 elif obj_type == "evidence_gap": self._validate_evidence_gap(obj)
                 elif obj_type == "mechanism": self._validate_mechanism(obj)
@@ -188,6 +190,16 @@ class LoomValidator:
             self.errors.append(ValidationError("EPISTEMIC-003", "error", claim_id, "Claim is 'contested' but contradiction is marked 'resolved' (stale state)", "Reassess contradiction_status or update epistemic_status", False))
         if epistemic in ["supported", "known"] and verification in ["none", "source_backed"]:
             self.errors.append(ValidationError("VERIFICATION-001", "error", claim_id, f"epistemic_status '{epistemic}' requires verification_level >= cross_verified", "Upgrade verification_level or downgrade epistemic_status", False))
+        if promotion in ["accepted", "canonical"] and verification in ["none", "source_backed"]:
+            self.errors.append(ValidationError("PROMOTION-002", "error", claim_id, f"promotion_stage '{promotion}' requires verification_level >= cross_verified", "Complete cross-verification before promotion", False))
+        if promotion in ["accepted", "canonical"]:
+            promotion_events = [event for event in self.events
+                                if event.get("type") == "promotion_event"
+                                and event.get("target_object_id") == claim_id]
+            if not promotion_events:
+                self.errors.append(ValidationError("PROMOTION-005", "error", claim_id,
+                    "Accepted/canonical promotion has no distinct promotion_event",
+                    "Record the human governance decision as an append-only promotion_event; eligibility alone does not promote", False))
 
         if verification == "cross_verified":
             source_ids = set()
@@ -219,10 +231,63 @@ class LoomValidator:
                 self.errors.append(ValidationError("VERIFICATION-004", "error", claim_id, "primary_verified on a 'standard' claim requires evidence from 2+ independent sources", "Add evidence from a second independent source or use claim_type 'dispositive_document' when justified", False))
         if verification == "primary_verified" and claim.get("primary_applicability") in ["not_applicable", "destroyed_or_inaccessible"]:
             self.errors.append(ValidationError("VERIFICATION-005", "error", claim_id, "primary_verified requires primary_applicability to be 'applicable'", "Correct primary_applicability or downgrade verification_level", False))
+        if verification == "primary_verified":
+            primary_evidence = []
+            for evd_id in related_evidence:
+                evd = self.objects.get(evd_id)
+                src = self.objects.get(evd.get("source_id")) if evd else None
+                if src and src.get("primary_secondary") == "primary":
+                    primary_evidence.append(evd_id)
+            if not primary_evidence:
+                self.errors.append(ValidationError("VERIFICATION-006", "error", claim_id,
+                    "primary_verified has no mapped evidence from a source classified as primary",
+                    "Map applicable primary evidence or downgrade verification_level", False))
+
+        ai_evidence = []
+        for evd_id in related_evidence:
+            evd = self.objects.get(evd_id)
+            if not evd or evd.get("type") != "evidence":
+                continue
+            extractor = str(evd.get("extracted_by", "")).lower()
+            method = str(evd.get("extraction_method", "")).lower()
+            if method == "ocr" or extractor.startswith(("model:", "agent:")) or "ai" in extractor:
+                ai_evidence.append(evd_id)
+        for evd_id in ai_evidence:
+            confirmed = any(
+                event.get("type") == "verification_event"
+                and event.get("claim_id") == claim_id
+                and str(event.get("actor", "")).lower().startswith("human")
+                and evd_id in event.get("inputs", [])
+                and "original" in str(event.get("method", "")).lower()
+                and ("source" in str(event.get("method", "")).lower()
+                     or "image" in str(event.get("method", "")).lower())
+                for event in self.events
+            )
+            if not confirmed and verification in ["cross_verified", "primary_verified"]:
+                self.errors.append(ValidationError("VERIFICATION-007", "error", claim_id,
+                    f"AI/OCR-extracted material evidence '{evd_id}' lacks independent human re-examination of the original source",
+                    "Add an append-only human verification_event documenting re-examination of the original source/image, or cap verification at source_backed", False))
+
+        if epistemic == "known":
+            if not claim.get("scope"):
+                self.errors.append(ValidationError("KNOWN-001", "error", claim_id,
+                    "known claim lacks an explicit scope statement",
+                    "Document geography, timeframe, subjects, and exclusions in claim scope", False))
+            human_review = any(
+                event.get("target_object_id") == claim_id
+                and event.get("type") in ["assessment_event", "verification_event"]
+                and str(event.get("actor", "")).lower().startswith("human")
+                and "review" in str(event.get("action", "")).lower()
+                for event in self.events
+            )
+            if not human_review:
+                self.errors.append(ValidationError("KNOWN-002", "error", claim_id,
+                    "known claim lacks a documented human review event",
+                    "Record a human review event; automated eligibility is not human review", False))
 
         if claim.get("status") == "completed" and epistemic == "proposed":
             self.errors.append(ValidationError("WORKFLOW-001", "error", claim_id, "Claim status is 'completed' but epistemic_status is still 'proposed'", "Complete epistemic assessment or revert status to 'under_review'", False))
-        if claim.get("status") == "completed" and verification == "none" and epistemic != "unknown":
+        if claim.get("status") == "completed" and verification == "none":
             self.errors.append(ValidationError("WORKFLOW-002", "error", claim_id, "Completed claim must have at least source_backed verification", "Map evidence or downgrade status", False))
         if promotion == "canonical" and claim.get("status") == "deprecated":
             self.errors.append(ValidationError("WORKFLOW-003", "error", claim_id, "Claim is 'deprecated' but remains in 'canonical' promotion stage", "Demote promotion_stage to 'candidate' or remove deprecated status", False))
@@ -270,6 +335,34 @@ class LoomValidator:
         min_level = min(lattice.get(self.objects.get(cid, {}).get("epistemic_status"), -1) for cid in material_claims)
         if lattice.get(diag_epistemic, -1) > min_level:
             self.errors.append(ValidationError("SCOPE-001", "error", diag_id, f"Diagnostic epistemic_status '{diag_epistemic}' exceeds weakest material claim", f"Downgrade diagnostic to at most '{list(lattice.keys())[min_level]}'", False))
+
+    def _validate_observation(self, observation: dict):
+        observation_id = observation.get("id", "<missing-id>")
+        evidence_ids = observation.get("related_evidence", [])
+        if not evidence_ids:
+            self.errors.append(ValidationError("OBSERVATION-001", "error", observation_id,
+                "Observation has no linked evidence", "Link the evidence from which the preliminary interpretation was derived", False))
+        for evidence_id in evidence_ids:
+            if evidence_id not in self.objects or self.objects[evidence_id].get("type") != "evidence":
+                self.errors.append(ValidationError("OBSERVATION-002", "error", observation_id,
+                    f"Observation references missing or non-evidence object '{evidence_id}'",
+                    "Create the evidence object or correct related_evidence", False))
+        if any(key in observation for key in ("promotion_stage", "epistemic_status", "verification_level")):
+            self.errors.append(ValidationError("OBSERVATION-003", "error", observation_id,
+                "Observation contains claim-state or promotion fields; observations cannot enter the promotion ladder",
+                "Keep claim-state dimensions on a separate claim object", False))
+
+    def _validate_verification_event(self, event: dict):
+        event_id = event.get("event_id", "<missing-event-id>")
+        claim_id = event.get("claim_id")
+        if not claim_id or claim_id not in self.objects or self.objects[claim_id].get("type") != "claim":
+            self.errors.append(ValidationError("VERIFICATION-EVENT-001", "error", event_id,
+                f"Verification event references missing claim '{claim_id}'",
+                "Create the claim object or correct claim_id", False))
+        if not str(event.get("actor", "")).strip():
+            self.errors.append(ValidationError("VERIFICATION-EVENT-002", "error", event_id,
+                "Verification event has no actor identity",
+                "Record the human or system actor responsible for this event", False))
 
     def _validate_evidence(self, evd: dict):
         source = self.objects.get(evd.get("source_id"))
