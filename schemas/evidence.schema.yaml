@@ -14,7 +14,15 @@ properties:
     anyOf:
       - {type: string, pattern: "^sha256:[a-f0-9]{64}$"}
       - {type: "null"}
-  extracted_by: {type: string, pattern: "^(human|agent):[A-Za-z0-9._-]+$"}
+  extracted_by: {type: string, pattern: "^(human|agent|model):[A-Za-z0-9._-]+$"}
   extraction_method: {type: string, enum: ["manual_copy", "manual_transcription", "ocr", "api_scrape", "structured_extraction", "other"]}
   extraction_note: {type: string}
+  source_assessment:
+    type: object
+    required: [quality_rating, factors, rationale]
+    properties:
+      quality_rating: {type: string, enum: ["high", "moderate", "low", "unknown"]}
+      factors: {type: array, items: {type: string}}
+      rationale: {type: string, minLength: 1}
+    additionalProperties: false
 additionalProperties: false
