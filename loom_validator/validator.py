@@ -147,15 +147,27 @@ class LoomValidator:
         self.errors = list(self.schema_errors)
         for obj_id, obj in self.objects.items():
             obj_type = obj.get("type")
-            if obj_type == "claim": self._validate_claim(obj)
-            elif obj_type == "diagnostic": self._validate_diagnostic(obj)
-            elif obj_type == "evidence": self._validate_evidence(obj)
-            elif obj_type == "source": self._validate_source(obj)
-            elif obj_type == "evidence_gap": self._validate_evidence_gap(obj)
-            elif obj_type == "mechanism": self._validate_mechanism(obj)
-            elif obj_type == "dependency": self._validate_dependency(obj)
-            elif obj_type == "transition": self._validate_transition(obj)
-        self._validate_cascade_integrity()
+            try:
+                if obj_type == "claim": self._validate_claim(obj)
+                elif obj_type == "diagnostic": self._validate_diagnostic(obj)
+                elif obj_type == "evidence": self._validate_evidence(obj)
+                elif obj_type == "source": self._validate_source(obj)
+                elif obj_type == "evidence_gap": self._validate_evidence_gap(obj)
+                elif obj_type == "mechanism": self._validate_mechanism(obj)
+                elif obj_type == "dependency": self._validate_dependency(obj)
+                elif obj_type == "transition": self._validate_transition(obj)
+            except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                self.errors.append(ValidationError(
+                    "VALIDATOR-001", "error", str(obj_id),
+                    f"Cross-object validation could not safely inspect this malformed object: {exc}",
+                    "Repair schema violations before cross-object validation; the object was not accepted", False))
+        try:
+            self._validate_cascade_integrity()
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            self.errors.append(ValidationError(
+                "VALIDATOR-002", "error", "repository",
+                f"Cascade-integrity validation could not complete safely: {exc}",
+                "Repair malformed event records and rerun validation", False))
         return self.errors
 
     def _validate_claim(self, claim: dict):
