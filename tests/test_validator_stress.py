@@ -271,6 +271,40 @@ class PL307GateRegressionTests(unittest.TestCase):
         self.assertIn("OBSERVATION-003", rule_codes(v))
 
 
+class EvidenceUsabilityTests(unittest.TestCase):
+    def test_evidence_from_unretrieved_source_is_rejected(self):
+        src = source(retrieved=False)
+        evd = evidence()
+        v = validator_with(src, evd)
+        v._validate_evidence(evd)
+        self.assertIn("PROVENANCE-003", rule_codes(v))
+        self.assertFalse(v._is_usable_evidence(evd["id"]))
+
+    def test_placeholder_excerpt_is_not_usable_evidence(self):
+        src = source()
+        evd = evidence()
+        evd["extracted_content"] = "Placeholder text. Actual section to be inserted."
+        evd["location"] = "Pending"
+        v = validator_with(src, evd)
+        v._validate_evidence(evd)
+        self.assertIn("PROVENANCE-004", rule_codes(v))
+        self.assertFalse(v._is_usable_evidence(evd["id"]))
+
+    def test_cross_verification_does_not_count_placeholder_sources(self):
+        s1 = source("SRC-TEST-001", independence=True)
+        s2 = source("SRC-TEST-002", independence=True, document_hash=HASH_B)
+        e1 = evidence("EVD-TEST-001", "SRC-TEST-001", HASH_A)
+        e2 = evidence("EVD-TEST-002", "SRC-TEST-002", HASH_B)
+        e1["extracted_content"] = "Placeholder: insert the actual excerpt."
+        c = claim(verification_level="cross_verified",
+                  related_evidence=["EVD-TEST-001", "EVD-TEST-002"])
+        v = validator_with(s1, s2, e1, e2, c)
+        v.events = [{"type": "assessment_event", "action": "atomicity_verification",
+                     "target_object_id": c["id"]}]
+        v._validate_claim(c)
+        self.assertIn("VERIFICATION-002", rule_codes(v))
+
+
 class VerificationEventTargetTests(unittest.TestCase):
     def test_evidence_targeted_source_confirmation_is_valid(self):
         evd = evidence()
