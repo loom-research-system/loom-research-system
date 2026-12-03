@@ -95,8 +95,14 @@ class LoomValidator:
                     "Provide an extracted package directory containing its JSON/YAML research records", False))
             else:
                 for pattern in ("*.yaml", "*.yml", "*.json"):
-                    candidates.extend((record, Path("research") / record.relative_to(package_root))
-                                      for record in package_root.rglob(pattern))
+                    for record in package_root.rglob(pattern):
+                        package_relative = record.relative_to(package_root)
+                        # Package-level manifests describe the bundle; they are not
+                        # PL-307 research objects and must not be sent through object schemas.
+                        if (len(package_relative.parts) == 1
+                                and package_relative.name.lower() in {"manifest.json"}):
+                            continue
+                        candidates.append((record, Path("research") / package_relative))
         else:
             for directory in ("artifacts", "tests/fixtures", "research"):
                 root = self.repo_root / directory
