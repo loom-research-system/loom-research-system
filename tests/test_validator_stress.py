@@ -271,6 +271,29 @@ class PL307GateRegressionTests(unittest.TestCase):
         self.assertIn("OBSERVATION-003", rule_codes(v))
 
 
+class VerificationEventTargetTests(unittest.TestCase):
+    def test_evidence_targeted_source_confirmation_is_valid(self):
+        evd = evidence()
+        event = {
+            "event_id": "EVT-TEST-001", "type": "verification_event",
+            "target_object_id": "EVD-TEST-001", "target_object_type": "evidence",
+            "actor": "human:reviewer", "action": "human_source_confirmation",
+        }
+        v = validator_with(evd)
+        v._validate_verification_event(event)
+        self.assertEqual(rule_codes(v), set())
+
+    def test_missing_claim_target_is_still_rejected(self):
+        event = {
+            "event_id": "EVT-TEST-002", "type": "verification_event",
+            "target_object_id": "CLM-MISSING-001", "target_object_type": "claim",
+            "actor": "human:reviewer", "action": "claim_review",
+        }
+        v = validator_with()
+        v._validate_verification_event(event)
+        self.assertIn("VERIFICATION-EVENT-001", rule_codes(v))
+
+
 class EvidenceGapTests(unittest.TestCase):
     def test_not_found_is_valid_without_claim_of_absence(self):
         g = gap()
