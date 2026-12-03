@@ -5,7 +5,7 @@ type: object
 required: [event_id, type, action, actor, timestamp, target_object_id]
 properties:
   event_id: {type: string, pattern: "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
-  type: {type: string, enum: ["extraction_event", "verification_event", "assessment_event", "promotion_event", "demotion_event", "contradiction_search_event", "retraction_event", "correction_event", "cascade_trigger_event"]}
+  type: {type: string, enum: ["provenance_event", "extraction_event", "verification_event", "assessment_event", "promotion_event", "demotion_event", "contradiction_search_event", "retraction_event", "correction_event", "cascade_trigger_event"]}
   action: {type: string}
   actor: {type: string}
   timestamp: {type: string, format: date-time}
