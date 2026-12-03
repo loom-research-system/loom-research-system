@@ -388,11 +388,19 @@ class LoomValidator:
 
     def _validate_verification_event(self, event: dict):
         event_id = event.get("event_id", "<missing-event-id>")
-        claim_id = event.get("claim_id") or event.get("target_object_id")
-        if not claim_id or claim_id not in self.objects or self.objects[claim_id].get("type") != "claim":
+        target_id = event.get("claim_id") or event.get("target_object_id")
+        target = self.objects.get(target_id) if target_id else None
+        declared_type = event.get("target_object_type")
+
+        # PL-307 verification events may document examination of either a claim
+        # or its underlying evidence. Do not misclassify a valid evidence-targeted
+        # source-confirmation event as a dangling claim reference.
+        expected_type = declared_type or ("claim" if event.get("claim_id") else "claim")
+        if (not target_id or target is None
+                or target.get("type") != expected_type):
             self.errors.append(ValidationError("VERIFICATION-EVENT-001", "error", event_id,
-                f"Verification event references missing claim '{claim_id}'",
-                "Create the claim object or correct claim_id", False))
+                f"Verification event target '{target_id}' is missing or is not a '{expected_type}' object",
+                "Create the target object or correct target_object_id/target_object_type", False))
         if not str(event.get("actor", "")).strip():
             self.errors.append(ValidationError("VERIFICATION-EVENT-002", "error", event_id,
                 "Verification event has no actor identity",
