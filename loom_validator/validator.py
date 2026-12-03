@@ -197,6 +197,20 @@ class LoomValidator:
                 "Repair malformed event records and rerun validation", False))
         return self.errors
 
+    def _is_usable_evidence(self, evidence_id: str) -> bool:
+        evd = self.objects.get(evidence_id)
+        if not evd or evd.get("type") != "evidence":
+            return False
+        source = self.objects.get(evd.get("source_id"))
+        if not source or source.get("type") != "source" or source.get("retrieved") is not True:
+            return False
+        content = str(evd.get("extracted_content", "")).strip().lower()
+        location = str(evd.get("location", "")).strip().lower()
+        placeholder_markers = ("placeholder", "to be inserted", "pending retrieval",
+                                "pending extraction", "actual text", "not yet retrieved")
+        return bool(content) and not any(marker in content for marker in placeholder_markers) \
+            and location not in {"", "pending", "tbd"}
+
     def _validate_claim(self, claim: dict):
         claim_id = claim["id"]
         epistemic = claim.get("epistemic_status")
@@ -230,9 +244,9 @@ class LoomValidator:
             source_ids = set()
             for evd_id in related_evidence:
                 evd = self.objects.get(evd_id)
-                if evd:
+                if self._is_usable_evidence(evd_id):
                     source = self.objects.get(evd.get("source_id"))
-                    if source and source.get("type") == "source" and source.get("independence") is True:
+                    if source and source.get("independence") is True:
                         source_ids.add(source["id"])
             if len(source_ids) < 2:
                 self.errors.append(ValidationError("VERIFICATION-002", "error", claim_id, f"cross_verified requires evidence from 2+ sources marked independent, found {len(source_ids)}", "Add evidence from a second independent source and record its independence assessment", False))
@@ -248,9 +262,9 @@ class LoomValidator:
             independent_source_ids = set()
             for evd_id in related_evidence:
                 evd = self.objects.get(evd_id)
-                if evd:
+                if self._is_usable_evidence(evd_id):
                     source = self.objects.get(evd.get("source_id"))
-                    if source and source.get("type") == "source" and source.get("independence") is True:
+                    if source and source.get("independence") is True:
                         independent_source_ids.add(source["id"])
             if len(independent_source_ids) < 2:
                 self.errors.append(ValidationError("VERIFICATION-004", "error", claim_id, "primary_verified on a 'standard' claim requires evidence from 2+ independent sources", "Add evidence from a second independent source or use claim_type 'dispositive_document' when justified", False))
@@ -261,7 +275,7 @@ class LoomValidator:
             for evd_id in related_evidence:
                 evd = self.objects.get(evd_id)
                 src = self.objects.get(evd.get("source_id")) if evd else None
-                if src and src.get("primary_secondary") == "primary":
+                if self._is_usable_evidence(evd_id) and src and src.get("primary_secondary") == "primary":
                     primary_evidence.append(evd_id)
             if not primary_evidence:
                 self.errors.append(ValidationError("VERIFICATION-006", "error", claim_id,
@@ -411,6 +425,19 @@ class LoomValidator:
         if not source or source.get("type") != "source":
             self.errors.append(ValidationError("PHANTOM-001", "error", evd["id"], f"Evidence references non-existent source '{evd.get('source_id')}'", "Create source object or correct source_id reference", False))
             return
+        if source.get("retrieved") is not True:
+            self.errors.append(ValidationError("PROVENANCE-003", "error", evd["id"],
+                f"Evidence points to source '{source['id']}' that is not marked retrieved",
+                "Retrieve and preserve usable source content before treating this record as evidence", False))
+        content = str(evd.get("extracted_content", "")).strip().lower()
+        location = str(evd.get("location", "")).strip().lower()
+        placeholder_markers = ("placeholder", "to be inserted", "pending retrieval",
+                                "pending extraction", "actual text", "not yet retrieved")
+        if (not content or any(marker in content for marker in placeholder_markers)
+                or location in {"", "pending", "tbd"}):
+            self.errors.append(ValidationError("PROVENANCE-004", "error", evd["id"],
+                "Evidence content or locator is a placeholder rather than an inspectable source excerpt",
+                "Replace placeholder text with a faithful excerpt and precise source locator; do not count placeholders as evidence", False))
         source_hash = source.get("document_hash")
         evidence_hash = evd.get("document_hash")
         if source_hash and evidence_hash != source_hash:
