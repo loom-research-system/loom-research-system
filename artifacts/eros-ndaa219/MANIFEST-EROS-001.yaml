@@ -4,4 +4,4 @@ title: "EROS NDAA Section 219 Artifact Set"
 version: "1.0.0-draft"
 status: "draft"
 total_objects: 31
-notes: "Structural skeleton. All source hashes and URLs are placeholders pending actual document retrieval and hashing."
+notes: "One primary source has now been retrieved and inspected: the official GovInfo HTML rendering of H.R. 8800 (Engrossed in House), including Sections 219 and 1217. The Section 219(a)(3) procurement-transition clause is recorded as source-backed. The previously recorded XML hash was not independently reproduced against the retrieved HTML representation and is not asserted. The two secondary-source records remain unidentified and unretrieved; their associated placeholder evidence is not usable. The original claim's foreign-aid migration, dependency-chain, and escalating-reversal-cost propositions remain unsupported."
