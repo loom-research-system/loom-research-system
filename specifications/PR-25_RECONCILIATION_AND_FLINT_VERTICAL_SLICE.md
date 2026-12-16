@@ -142,3 +142,56 @@ Before republication:
 **Flint vertical slice: PARTIALLY COMPLETE; NOT READY TO LABEL FULLY AUDITED OR PUBLISH AS A CURRENTLY VALIDATED BUNDLE.**
 
 The useful progress is real: PL-307 v1.0 has been restored on the branch, 70 tests pass, the original/revised/FOIA source chain is represented in records, and the central sample-invalidation analysis is more carefully bounded than the earlier narrative. The remaining blockers are also real: repository-wide record-governance failures, missing primary source bytes in the repository tree, missing lab/handwritten-note inspection, a missing EPA program-review source record, and two human atomicity reviews.
+
+
+## 6. Post-audit update — 2026-12-16
+
+This addendum supersedes stale point-in-time statements above where later repository changes have occurred.
+
+### Current PR and branch state
+
+- PR #25 remains **open, draft, and unmerged**.
+- Current audited PR head before this addendum: `8095a32e87002b277ead7d777a81514c1c38fb3a`; this addendum and the baseline documents add further commits to the same branch.
+- Base branch: `main`.
+- The complete PL-307 v1.0 file remains branch-only. On `main`, the same path contains only a placeholder heading stating that the full text is to be populated.
+
+### Human atomicity reviews now present
+
+The two human atomicity verification events have since been added and fetched back from the branch:
+
+- `EVT-FLINT-008.yaml` for `CLM-FLINT-002`.
+- `EVT-FLINT-009.yaml` for `CLM-FLINT-003`.
+
+These events record the founder's approval and are not independent external reviews. They address the specific missing atomicity events identified in the earlier audit. They do not promote either claim or change its epistemic status, verification level, or promotion stage.
+
+### Source 006 preservation update
+
+The user supplied an eight-page PDF print capture of the Michigan Public article by Lindsey Smith, published 2015-07-13. The capture was visually inspected; the Brad Wurfel quotation is on page 2. The capture SHA-256 is:
+
+`58525c1acd39cf08c0981902f24f20cf3175e41f42a6e799e97a681dd8f8f9da`
+
+The hash is recorded in `SRC-FLINT-006.yaml` and `EVD-FLINT-006.yaml` as the hash of the preserved PDF capture. It does not authenticate the original 2015 server-side article file or prove that the current webpage is byte-identical to its 2015 state.
+
+### Latest CI result at the prior PR head
+
+Workflow: Research Pipeline Tests  
+Run: [49683930630](https://github.com/loom-research-system/loom-research-system/actions/runs/49683930630)  
+Head: `8095a32e87002b277ead7d777a81514c1c38fb3a)  
+Result: **failure**.
+
+- Unit/regression test step: passed.
+- Persisted inquiry/plan validation step: exited successfully, but the step's earlier run behavior reported zero persisted inquiry/plan JSON records. Treat this as a vacuous pass unless a non-zero persisted-record assertion is demonstrated.
+- Complete repository validation step: failed.
+
+The earlier count of 23 errors and the earlier Flint atomicity blockers are a prior run's diagnostics, not a verified count for this latest run. The latest run's exact repository-validator diagnostics still need to be retrieved and inspected. Do not carry forward the old count as current.
+
+### Baseline documents added on this branch
+
+- `specifications/MANIFEST.yaml` now records PL-307, PL-001, Ontology, evidence/provenance model, schema-set status, validator status, case-specification status, and known historical/superseded versions.
+- `specifications/GOVERNANCE_AUTHORITY_HIERARCHY.md` now states the precedence of normative research rules, project governance, ontology, protocols, schemas, validators, case/publication artifacts, and downstream applications.
+
+Both files remain proposals on the PR branch until review and merge. The manifest explicitly records that the schema set and validator are unversioned implementation components and that the current validator is not release-approved.
+
+### Current release decision
+
+**PR #25 remains NOT READY TO MERGE.** The baseline restoration is substantively present on the branch, but the complete repository validator still fails, intake validation remains potentially vacuous, and the exact current validator diagnostics have not yet been reconciled. Do not merge or represent `main` as having the restored baseline until those gates are closed.
