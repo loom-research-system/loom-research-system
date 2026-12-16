@@ -2,267 +2,206 @@
 project: Project Loom
 artifact_id: PL-101
 title: Project Loom Ontology
-version: v0.4
-status: Draft — operationalization and case validation
+version: v0.3
+status: Working
 layer: Knowledge
 owner: Project Loom
 created: 2026-07-11
-updated: 2026-12-16
-depends_on: ["[[PL-001 Project Loom Charter]]"]
-supersedes: ["PL-101 v0.3"]
+updated: 2026-07-11
+depends_on:
+  - "[[PL-001 Project Loom Charter]]"
+supersedes: []
 superseded_by: []
-related: ["[[PL-102 Ontology Change Log]]", "[[PL-201 Loom Analysis Protocol]]"]
-purpose: Establish the shared, operational vocabulary for Project Loom research.
-scope: Six established core concepts, their boundaries, relationships, observable indicators, and temporal behavior.
+related:
+  - "[[PL-102 Ontology Change Log]]"
+  - "[[PL-201 Loom Analysis Protocol]]"
+purpose: Define the canonical vocabulary of Project Loom. Every concept, relationship, and analytical distinction used in the framework is defined here.
+scope: The Ontology is the conceptual foundation. All other artifacts—protocols, case studies, specifications—reference these definitions.
 ---
 
 # Project Loom Ontology
-## Version 0.4 — operationalization draft
 
-**Status:** Working draft for adversarial case testing. The six established concept IDs and names are preserved. This draft reconciles the incomplete v0.3 working file and public-facing v1.0 summary; it is not yet a validated canonical release.
-
-## 1. Purpose and governing rules
-
-The ontology supplies shared analytical definitions. It is not itself evidence that a mechanism occurred in a particular case, a causal theory, or a government-performance scorecard.
-
-Researchers must distinguish:
-1. The object being governed: a policy, commitment, or intervention.
-2. The arrangements that govern action: authorities, institutions, decision rights, rules, and accountability.
-3. The work of execution: implementation activities and outputs.
-4. The ability to perform that work: governance capacity.
-5. The prerequisites connecting work: dependency chains.
-6. Unresolved work that persists: implementation debt.
-
-Use the smallest concept set that explains the observed mechanism. Do not infer one concept merely because another is present. Delay, failure, low capacity, noncompliance, and implementation debt are not interchangeable labels.
-
-### Unit of analysis
-
-Identify the unit and boundary: policy/program, implementing institution or network, jurisdiction, relevant function, and observation period. Capacity and debt are not meaningful without these boundaries. A statement about one agency must not silently become a statement about an entire government.
-
-### Evidence discipline
-
-For each concept application, record the underlying observation, source and locator, time, actor/institution, relevant unit, and inference connecting observation to concept. Distinguish observed facts from researcher interpretation and hypotheses. Absence of located evidence is not evidence that a mechanism did not exist.
+## Version 0.3
 
 ---
 
-## 2. Canonical concepts
+## Entry 1: Governance
 
-### CON-001 — Policy
+**Concept:** Governance
 
-**Canonical definition:** An authorized decision, directive, rule, or formally adopted commitment that establishes an intended course of collective action, objective, or obligation for one or more actors. It may be expressed in legislation, regulation, executive or administrative action, a binding agreement, or another institutionally recognized instrument. A policy establishes what is intended or required; it does not establish that the required operational work has been completed.
+**Definition:** Governance is the system of institutions, authorities, processes, and relationships through which collective decisions are made, implemented, and enforced. It encompasses the formal structures of government—legislatures, executive agencies, courts—as well as the informal norms, procedural rules, funding flows, and accountability mechanisms that shape how power is exercised and policy is produced.
 
-**Inclusion criteria**
-- An identifiable authorized decision-maker or institution.
-- An identifiable decision, directive, rule, or formally adopted commitment.
-- The instrument or institutional act through which it was adopted.
-- The objective, rule, obligation, or course of action it establishes.
+**Purpose:** Governance is the most general concept in the Project Loom ontology. It names the domain of study. Every other concept—policy, implementation, capacity, debt, dependency—describes a component, property, or dynamic within a governance system.
 
-Policies may amend, replace, conflict with, or depend on other policies. Record version and effective period.
+**Why It Matters:** Without a clear definition of governance, the scope of the project is unbounded. Specifying it as the entire system—institutions, authorities, processes, and relationships—establishes that Project Loom studies the architecture of collective decision-making, not just the actions of particular officials or agencies.
 
-**Exclusion criteria**
-- Unadopted campaign promise, proposal, draft, or aspiration.
-- A press release that merely describes a decision, unless it is itself the operative directive.
-- Implementation activity or operational output.
-- An outcome or social condition.
-- A court's interpretation treated as though it were the original policy. A judicial ruling may itself establish a new binding rule or constraint and should be recorded as a distinct authoritative act.
+**Relationships:**
+- Governance *produces* Policy
+- Governance *enables or constrains* Implementation
+- Governance *possesses* Governance Capacity
+- Governance *accumulates* Implementation Debt
+- Governance *contains* Dependency Chains
 
-**Observable indicators:** Statutes, regulations, executive orders, directives, signed agreements, formal program rules; adoption/effective dates; issuing authority; objectives; appropriations; amendments, repeal, injunction, expiration, or supersession.
+**Examples:**
+- The United States federal governance system, including Congress, the executive branch, federal agencies, the judiciary, state governments, and the procedural rules, funding mechanisms, and accountability relationships connecting them.
+- A municipal governance system, including a city council, mayor's office, departments, budgets, public hearings, and procurement processes.
+- A university governance system, including a board of trustees, administration, faculty senate, accreditation bodies, and funding sources.
 
-**Minimum evidence:** An identifiable authoritative instrument or documented institutional act, with date/version and issuing authority. A secondary description may locate the instrument but should not substitute for it when the primary instrument is obtainable.
+**Non-Examples:**
+- A single policy decision (that is a Policy, not Governance).
+- A specific agency (that is a component of Governance).
+- Political ideology or partisan affiliation.
 
-**Boundary test:** “What was formally decided or required?” points to Policy. “What work was performed to carry it out?” points to Implementation.
+**Open Questions:**
+- Where does governance end and civil society begin?
+- How should informal governance mechanisms—lobbying, regulatory capture, political patronage—be modeled?
+- Is there a minimum set of institutions required for a system to qualify as "governance"?
 
-### CON-002 — Governance
-
-**Canonical definition:** The set of institutions, actors, authority structures, decision rights, rules, procedures, resource-allocation arrangements, coordination mechanisms, and accountability relationships through which collective decisions are made, authorized, carried out, monitored, and corrected. Governance describes arrangements and distribution of control, not simply the existence of government or a list of agencies.
-
-**Inclusion criteria:** Arrangements that materially shape who may decide, authorize, fund, direct, veto, implement, monitor, or correct; how responsibilities and resources are allocated; how institutions coordinate or resolve conflict; how information, oversight, and accountability operate; and how formal authority differs from practical control. Include private contractors, regulated entities, civil-society organizations, and other non-state actors when they hold a consequential role.
-
-**Exclusion criteria:** A single institution treated as the entire governance arrangement; ideology or partisan identity; an outcome or implementation result; formal authority treated as proof of effective control.
-
-**Observable indicators:** Statutes and delegations; organizational charts, contracts, MOUs, procurement and funding arrangements; decision/escalation procedures; oversight reports, audit trails, meeting records, court orders; responsibility gaps, veto points, coordination and accountability pathways.
-
-**Minimum evidence:** A mapped actor/authority relationship supported by an authoritative instrument or contemporaneous record. An actor list without decision rights or relationships is insufficient.
-
-**Boundary test:** “Who has what authority, responsibility, resources, and control, and through which arrangements?”
-
-### CON-003 — Implementation
-
-**Canonical definition:** The actions, decisions, processes, and operational activities through which an authorized policy or commitment is translated into delivered services, enforced rules, functioning systems, changed practices, or other intended operational conditions. It includes preparation, rulemaking, financing, procurement, staffing, development, deployment, delivery, enforcement, monitoring, maintenance, and adaptation where necessary.
-
-**Inclusion criteria:** Identify required or intended operational work; responsible actors; outputs and milestones; period and stage; and whether execution is complete, partial, ongoing, deferred, abandoned, or superseded. Separate implementation outputs (applications processed, systems deployed) from outcomes (emissions reduced, health improved).
-
-**Exclusion criteria:** Policy adoption alone; intention to act; an outcome without evidence of operational process; a failure label without identifying the work that was or was not performed.
-
-**Observable indicators:** Rules issued, contracts executed, staff hired, systems tested/deployed; services delivered, cases processed, inspections and enforcement; milestones, operational logs, expenditures, service levels; workarounds, omissions, delays, reversals, adaptations.
-
-**Minimum evidence:** A traceable operational action, output, milestone, or documented omission against an identifiable implementation requirement. For non-implementation, identify the requirement and evidence the action did not occur within the specified period.
-
-**Boundary test:** “What was done, by whom, when, and with what operational result?” Quality of execution is a separate assessment.
-
-### CON-004 — Governance Capacity
-
-**Canonical definition:** The situated ability of an institution or inter-institutional system to perform the governing and implementation functions required by a defined policy or responsibility, at a specified time and scale. It depends on the availability and effective combination of authority, personnel, expertise, finance, information, technology, administrative systems, coordination, and the ability to detect and correct problems.
-
-Capacity is domain-specific, distributed, and time-dependent. It must not be reduced to one undifferentiated score.
-
-**Inclusion criteria:** Specify the institution/network, required function, relevant time and scale, and materially required dimensions. Potential dimensions include legal/authority, policy design, administration, workforce/skills, technical, financial, information, procurement/contract management, coordination, monitoring, and adaptive/recovery capacity. This is a diagnostic menu, not a mandatory universal scale. Distinguish available capacity (resources/capabilities present) from mobilized capacity (resources/capabilities actually deployed).
-
-**Exclusion criteria:** Funding, staffing, or formal authority alone; political popularity, ideology, or political will; performance or outcomes; absence of failure; a single agency's capacity when the task depends on a wider network. Low performance may indicate a capacity problem but is insufficient without identifying a missing, unavailable, or ineffective capability.
-
-**Observable indicators:** Staffing, vacancies, expertise, training and turnover; budget authority and flexibility; legal powers; system reliability and data quality; procurement oversight and coordination; monitoring, incident response, adaptation and recovery.
-
-**Minimum evidence:** Evidence of a task requirement plus evidence about the relevant capability or constraint during the same period. Ratings must identify dimensions and rationale; no overall score without domain findings and aggregation logic.
-
-**Boundary test:** “Could the responsible institution or network perform the required function under the conditions then present?” Implementation is what it actually did. Debt records unresolved obligations; it is not a capacity deficit.
-
-### CON-005 — Implementation Debt
-
-**Canonical definition:** The stock of identifiable implementation obligations or necessary operational work that remains unresolved, is deferred, inadequately resourced, or carried forward rather than completed, and persists over time. Debt may accumulate when additional unresolved obligations are added, existing obligations remain outstanding, or carrying them forward increases future effort, constraints, exposure, or dependence on other work.
-
-Debt is not established merely by a poor outcome, delay, low capacity, or noncompliance. The researcher must identify the underlying obligation or necessary work, show that it remained unresolved over a defined period, and explain why its persistence matters to implementation.
-
-**Inclusion criteria:** A debt item should identify, where applicable:
-- originating policy, requirement, commitment, operational need, or prior implementation decision;
-- specific unresolved obligation or necessary work;
-- responsible or expected actor (which may be disputed or absent);
-- creation/recognition time and observation period;
-- state: active, deferred, transferred, superseded, or resolved;
-- evidence of persistence, accumulation, propagation, or consequential carrying burden.
-
-Debt may be inherited from earlier policies or institutional arrangements. It need not originate when a new policy is announced. It can exist before a crisis or failure exposes it.
-
-**Exclusion criteria and neighboring concepts**
-- **Implementation failure:** an adverse execution event or inability to deliver. It may reveal debt, create new unresolved obligations, or occur without prior debt. Failure alone is not debt.
-- **Delay:** a difference between expected and actual timing. A planned, resourced delay with no unresolved carried obligation is not automatically debt. A delay may create or extend debt when necessary work remains outstanding and is carried forward.
-- **Low Governance Capacity:** a capability constraint. It may cause obligations to persist, and unresolved obligations may burden capacity, but the concepts are distinct.
-- **Noncompliance:** failure to meet a legal/formal requirement. It may generate or expose debt, but only if a continuing implementation obligation remains unresolved. A completed violation with no continuing obligation is not automatically debt.
-- **Policy ambiguity/design weakness:** may create unresolved work, but ambiguity alone is not debt unless concrete implementation work remains unresolved over time.
-- **Risk/vulnerability:** a possible future problem. Debt requires an existing unresolved obligation or carried work, not merely a forecast risk.
-
-**Observable indicators:** Deferred/uncompleted tasks and backlogs; unfunded obligations; repeated extensions and temporary workarounds; unclosed audit findings; unresolved legal/technical dependencies; recurring maintenance, remediation or rework; transfer of unresolved responsibilities; rising time, cost, risk, or dependency burden.
-
-**Minimum evidence:** A traceable obligation or necessary work item, evidence it remained unresolved across a specified time or was explicitly deferred/transferred, and a reason it remained relevant to implementation. To claim accumulation, identify multiple distinct unresolved obligations or time-separated observations. To claim propagation/compounding, additionally show how the outstanding item increased burden, constrained later work, or generated further unresolved obligations.
-
-**Debt-item record:** Record an identifier; originating policy/requirement/need; obligation description; responsible/expected actor; creation/recognition date; due date or trigger if known; observations and sources; current state; dependency links; consequence/carrying burden; resolution criterion; and closure evidence. Unknown fields remain unknown.
-
-**Boundary test:** “What specific work or obligation remained outstanding, for how long, and what evidence shows it was carried forward?” If this cannot be answered, do not label the condition Implementation Debt.
-
-### CON-006 — Dependency Chains
-
-**Canonical definition:** An ordered set of prerequisite relationships in which one implementation activity, decision, authority, resource, information input, actor, or system must be available or completed for another activity to proceed or achieve its required function. A chain is the connected path formed by these prerequisites. Dependencies may be sequential, branching, parallel, reciprocal, or conditional, and may cross institutional or jurisdictional boundaries.
-
-**Inclusion criteria:** For each link, identify the dependent activity; prerequisite; actor controlling/supplying it if known; evidence the prerequisite is necessary (not merely correlated); consequence if absent, late, degraded, or withdrawn; and alternatives, substitutes, buffers, or redundancy.
-
-**Exclusion criteria:** Mere sequence without prerequisite; correlation/co-occurrence without operational necessity; stakeholder relationship that does not constrain or enable the task; assumed single point of failure without testing alternatives.
-
-**Observable indicators:** Contracts and technical interfaces; approvals, permits, appropriations, data feeds and access permissions; handoffs and critical-path schedules; supplier/contractor concentration; contingencies and fallbacks; downstream work stopped or degraded when an upstream prerequisite failed.
-
-**Minimum evidence:** A specific dependent task and prerequisite, plus a source or observed event establishing that the prerequisite is necessary or materially enabling. Untested links are labelled hypothesized dependencies.
-
-**Boundary test:** “Would the downstream activity be unable to proceed, or materially impaired, without this prerequisite?” Otherwise it may be a relationship or contextual factor, but not a demonstrated dependency.
+**Status:** Stable
+**Version:** v0.1
 
 ---
 
-## 3. Relationship model
+## Entry 2: Policy
 
-Relationships are conditional analytical statements, not automatic causal laws.
+**Concept:** Policy
 
-| From | Relationship | To | Interpretation and condition |
-|---|---|---|---|
-| Governance | authorizes / structures | Policy | Arrangements determine who may adopt policy and through which instruments. |
-| Policy | establishes requirements for | Implementation | Policy specifies intended work and obligations; extent is evidenced from the instrument. |
-| Governance | allocates / coordinates | Implementation | Arrangements assign responsibilities, resources, decision rights, and oversight. |
-| Governance Capacity | enables / constrains | Implementation | Relevant capacity affects specified functions; identify dimension and context. |
-| Implementation | requires | Dependency Chains | Work may depend on prerequisite actors, resources, decisions, systems, and information. |
-| Dependency Chains | enable / constrain | Implementation | A blocked prerequisite may affect downstream work; demonstrate link and consequence. |
-| Implementation | may leave unresolved obligations | Implementation Debt | Required work remains outstanding and is carried forward. |
-| Governance Capacity | affects ability to discharge | Implementation Debt | Capacity may affect whether obligations are resolved or persist; case-specific, not definitional. |
-| Implementation Debt | may burden / constrain | later Implementation | Persisting obligations may consume resources, create rework, or constrain later activity. |
-| Implementation Debt | may increase demand on | Governance Capacity | Carrying unresolved work may require resources or reduce available capacity; test it. |
-| Governance | assigns / transfers responsibility for | Implementation Debt | Transfer does not itself resolve the obligation. |
+**Definition:** A policy is a decision by an authorized actor within a governance system that declares an intention to achieve a specified outcome. Policies take many forms: statutes, executive orders, regulations, agency guidance, court rulings, budget resolutions, and administrative directives. A policy is a statement of intent; it is not the work required to realize that intent.
 
-**No automatic arrows:** Policy does not automatically create debt. A dependency does not automatically create fragility. Low capacity does not automatically prove failure. Implementation failure does not automatically prove prior debt. Success does not automatically prove durable capacity.
+**Purpose:** Distinguishing policy from implementation is one of the foundational conceptual moves of Project Loom. Implementation debt arises precisely because policies (declarations of intent) are routinely produced without corresponding investment in the capacity to execute them.
 
-## 4. Temporal behavior
+**Why It Matters:** Public discourse routinely treats the announcement of a policy as the completion of the work. By defining policy strictly as a decision, Project Loom creates conceptual space to study what happens after the declaration: the implementation pathway, the dependencies, the capacity requirements, and the risks.
 
-**Policy lifecycle:** Record adoption, effective date, amendment, suspension, repeal, expiration, judicial constraint, replacement, and supersession as distinct events. Supersession does not automatically settle obligations created under the policy.
+**Relationships:**
+- Policy *is produced by* Governance
+- Policy *requires* Implementation
+- Policy *depends on* Institutions, Authorities, and Funding (via Dependency Chains)
+- Policy *incurs* Implementation Debt (when declared without sufficient capacity)
+- Policy *is constrained by* Governance Capacity
 
-**Implementation lifecycle:** Record planned, initiated, active, paused/deferred, partially delivered, completed, terminated, or superseded stages. Use case-specific milestones; not every program has a single completion point.
+**Examples:**
+- The Affordable Care Act (statute).
+- Executive Order 14008 on Tackling the Climate Crisis.
+- A city council resolution adopting a new zoning code.
+- An agency's final rule on emissions standards.
 
-**Capacity over time:** Capacity may be built, mobilized, depleted, degraded, transferred, or restored. A later assessment must not be projected backward without evidence.
+**Non-Examples:**
+- The actual construction of a healthcare exchange website (that is Implementation).
+- A politician's campaign promise that has not been formalized through any institutional mechanism.
+- A court's interpretation of a statute (may affect policy but is a judicial decision, not a policy declaration).
 
-**Implementation Debt lifecycle**
-- **Created/identified:** a specific unresolved obligation first arises or is first evidenced. Record when it arose separately from when it was discovered.
-- **Active:** it remains outstanding and relevant.
-- **Deferred:** work is postponed; record decision, reason, and revised trigger/date if known. Deferral does not erase debt.
-- **Transferred:** responsibility/work is assigned to another actor. The obligation remains open unless its substance is discharged.
-- **Superseded:** a new requirement or arrangement replaces the original. Record whether the original was discharged, replaced by a new one, or remains unresolved. Supersession alone is not resolution.
-- **Resolved:** required work is completed or obligation formally and substantively discharged. Record evidence and resolution criterion.
-- **Reopened:** an obligation previously treated as resolved is shown incomplete or recurs. Preserve prior closure and document new evidence.
+**Open Questions:**
+- What is the minimum level of institutional formalization required for something to count as a Policy?
+- How should policies that contradict each other be modeled?
+- Do policies have a definable "lifespan"?
 
-**Accumulation and compounding**
-- **Persistence:** the same obligation remains unresolved across time.
-- **Accumulation:** additional unresolved obligations arise, or the number/scope of open obligations grows.
-- **Propagation:** an unresolved obligation creates or materially contributes to further unresolved work elsewhere.
-- **Compounding:** the burden of carrying obligations increases over time (rework, added cost, reduced options, coordination burden, or added dependencies).
-These are distinct empirical claims. “Compounding” is not a synonym for “long-lasting.”
+**Status:** Stable
+**Version:** v0.1
 
-**Transfer and closure:** Record old/new responsible actors and continuity of obligation. Closure requires evidence that the substance was discharged, not merely that a project, contract, office, or policy ended.
+---
 
-## 5. Overlap and classification rules
+## Entry 3: Implementation
 
-| Observed condition | Primary classification | When Implementation Debt also applies |
-|---|---|---|
-| Service launches late but required work is completed without a carried unresolved obligation | Implementation timing/delay | Only if necessary work was left outstanding and carried forward. |
-| System fails during launch | Implementation failure/event | If identifiable unresolved work existed beforehand or event creates obligations that persist. |
-| Agency lacks trained staff | Governance Capacity constraint | If required work remains unresolved and is carried forward because of it. |
-| Statutory requirement is violated | Noncompliance / implementation finding | If a continuing corrective or delivery obligation remains unresolved. |
-| Vendor is the only provider of a required system | Dependency concentration attribute | If unresolved replacement/remediation work is carried forward, debt may also apply. |
-| Policy language is ambiguous | Policy design/interpretation issue | If ambiguity leaves concrete implementation work unresolved over time. |
-| Backlog grows | Implementation indicator | It is debt only when items are identifiable outstanding obligations or necessary work carried forward. |
-| Audit finding is administratively closed but corrective work is incomplete | Governance/oversight finding | Debt may remain if substantive obligation is unresolved. |
+**Concept:** Implementation
 
-## 6. Observable indicator protocol
+**Definition:** Implementation is the transformation of a policy decision into operational reality. It encompasses all of the administrative, legal, fiscal, technological, and human actions required to execute a policy: rulemaking, procurement, hiring, system development, funding allocation, enforcement, monitoring, and adaptation. Implementation is the operational pathway between a declared intention and a realized outcome.
 
-For each application: (1) state concept and definition; (2) identify unit, function, jurisdiction, period; (3) state expected indicator; (4) identify source and locator; (5) separate observation from inference; (6) record contradictions, missing evidence, alternatives; (7) record PL-307 epistemic status separately from concept label; (8) do not promote a claim merely because it fits the ontology.
+**Purpose:** If Policy is what governance decides, Implementation is what governance does. Project Loom exists because this distinction is under-theorized and under-documented.
 
-For each concept use one of: **demonstrated**, **not demonstrated in available record**, **contradicted**, or **not applicable**. “Not demonstrated” is not “absent” unless an appropriate search supports an absence claim.
+**Why It Matters:** The gap between policy and implementation is where governance succeeds or fails in the lives of citizens. Making implementation visible as a distinct analytical domain is a prerequisite for diagnosing and reducing these failures.
 
-## 7. Related analytical distinctions — not additional core concepts
+**Relationships:**
+- Implementation *realizes* Policy
+- Implementation *consumes* Governance Capacity
+- Implementation *is constrained by* Dependency Chains
+- Implementation *is enabled or obstructed by* Institutions, Funding, Legal Authority, and Personnel
+- Implementation *can accumulate* additional Implementation Debt
 
-- **Veto fragility / execution fragility:** candidate diagnostic dimensions describing different disruption pathways; not core concepts in this draft.
-- **Dependency concentration:** a property of a dependency network (concentration, substitutability, control, redundancy), not a separate core concept.
-- **Formal vs. effective authority:** distinction within Governance; record legal decision rights separately from practical control.
-- **Institutional maturation, assembled capacity, mechanism–purpose alignment:** working propositions/lenses, not replacements or additions to CON-001–006.
-- **Governance fragility, self-correction fragility, design fragility, temporal fragility, sustaining capacity, information flow, objective-layer separation:** candidate terms requiring separate definition, discriminant testing, and case support. Prior appearance in working notes does not make them canonical.
+**Examples:**
+- The rulemaking process, public comment period, and system development required to operationalize a new environmental regulation.
+- The procurement, hiring, training, and deployment required to staff a new public health program.
+- The multi-year process of restructuring a police department under a consent decree.
 
-## 8. Plain-language glossary
+**Non-Examples:**
+- A bill signing ceremony (that is a Policy event, not Implementation).
+- A press release announcing a new initiative (communication about Policy).
+- A court ruling striking down a regulation (judicial action affecting Policy).
 
-- **Policy:** what an authorized institution has decided or formally committed to do.
-- **Governance:** who has authority and responsibility, how decisions are made, and how institutions coordinate and answer for their actions.
-- **Implementation:** the actual work of turning a decision into operating services, systems, rules, or practices.
-- **Governance Capacity:** whether the responsible institution/network has the authority, people, skills, money, information, systems, and coordination needed.
-- **Implementation Debt:** necessary work or obligations left unresolved and carried forward over time.
-- **Dependency Chain:** the sequence of prerequisites that must be in place for implementation work to proceed.
+**Open Questions:**
+- When does Implementation end?
+- How should partial implementation be modeled?
+- What is the relationship between Implementation and policy success?
 
-## 9. Unresolved ontology questions
+**Status:** Stable
+**Version:** v0.1
 
-1. What minimum institutional formality qualifies an informal intergovernmental agreement or administrative practice as Policy?
-2. Should capacity dimensions be a fixed vocabulary or case-specific menu? This draft uses a justified case-specific menu.
-3. How should capacity be aggregated across a network without hiding a critical bottleneck? No universal aggregate score is authorized.
-4. Can debt be classified when the responsible actor disputes the obligation? Require evidence of underlying requirement/necessary work and preserve the dispute.
-5. What is the threshold between ordinary backlog and debt? This draft requires identifiable obligations, persistence/carry-forward, and continuing implementation relevance or burden; test borderline cases.
-6. Can debt exist without a formally assigned owner? Provisionally yes, if necessary work and institutional responsibility are evidenced; record owner as unassigned/disputed.
-7. When is an obligation superseded rather than transferred or resolved? Require explicit replacement and assess whether substantive work remains.
-8. How should uncertainty and missing records affect negative classifications? “Not demonstrated” is the default absent adequate search.
-9. Should fragility remain outside the core ontology or be formalized in a separate diagnostic framework? No promotion is made here.
-10. What evidence threshold supports propagation or compounding across institutions and time?
+---
 
-## 10. Version and release gate
+## Entry 4: Governance Capacity
 
-This v0.4 draft may structure controlled case testing. It must not be represented as independently validated or universally reliable.
+**Concept:** Governance Capacity
 
-A release candidate requires all six definitions/boundaries reviewed; relationship and temporal rules applied consistently; all five required cases tested with evidence limits explicit; negative/boundary examples for each concept; unresolved questions answered with rationale or retained explicitly; independent second-researcher application to the same case packet with disagreements recorded and adjudicated; and no silent changes to IDs or promotion of candidate terms.
+**Definition:** Governance capacity is the ability of an institution or governance system to formulate, implement, administer, monitor, and sustain policy effectively and accountably. It is a composite resource comprising multiple domains. Governance capacity is not binary (present or absent) but scalar—it can be adequate, insufficient, degraded, or developing—and it varies across institutions, policy domains, and time.
 
-A stable release requires demonstrated inter-researcher consistency, not merely completed documentation or passing schema validation.
+**Capacity Domains:**
+
+| Domain | Question |
+|--------|----------|
+| Policy capacity | Can the institution design effective interventions? |
+| Legal capacity | Can the institution's authority survive challenge? |
+| Administrative capacity | Can the institution manage complex operations? |
+| Technical capacity | Can the institution's systems support the required functions? |
+| Contractor management capacity | Can the institution effectively oversee external vendors? |
+| Financial capacity | Are resources available and allocable? |
+| Political capacity | Can the institution sustain support for the intervention? |
+| Adaptive capacity | Can the institution diagnose failure and restructure its approach? |
+
+**Why It Matters:** Many governance failures are misdiagnosed as policy design failures or political failures when they are, at root, capacity failures. Capacity analysis makes these constraints visible and actionable. An institution may be strong in some domains and critically weak in others.
+
+**Relationships:**
+- Governance *possesses* Governance Capacity
+- Governance Capacity *constrains* Implementation
+- Governance Capacity *is consumed by* Policy execution
+- Governance Capacity *can be built, degraded, or destroyed* by institutional transitions
+- Governance Capacity *is related to* Implementation Debt (debt is incurred when policies exceed capacity)
+
+**Examples:**
+- A federal agency with a $2 billion appropriation, clear statutory authority, 5,000 trained staff, modern IT systems, and established procurement processes has high governance capacity in its domain.
+- A state agency tasked with administering a new unemployment insurance program during a crisis, with outdated mainframe systems, 40% staffing vacancies, and no surge capacity, has critically low governance capacity.
+
+**Non-Examples:**
+- Political will (may influence whether capacity is built, but is not capacity itself).
+- Funding alone (an input to capacity; an agency can be well-funded and still lack expertise or systems).
+- A policy's popularity or public support (political capital, not institutional capacity).
+
+**Open Questions:**
+- How should governance capacity be measured?
+- Can capacity be aggregated across institutions to produce a system-level assessment?
+- What is the relationship between governance capacity and institutional resilience?
+
+**Status:** Stable (core definition); Working (domains subject to further testing)
+**Version:** v0.3
+
+**References:** [[PL-402 Case Study 001|Case Study #001]], [[PL-403 Case Study 002|Case Study #002]]
+
+---
+
+## Entry 5: Implementation Debt
+
+**Concept:** Implementation Debt
+
+**Definition:** Implementation debt is the accumulated mismatch between institutional architecture and the demands placed upon it, whether those demands arise from specific policy commitments or from the structural complexity of the governance system itself. Like technical debt in software engineering, implementation debt compounds over time: each new policy introduced without corresponding investment in administrative capacity increases the complexity, fragility, and cost of all future implementation efforts. Implementation debt exists before the stress event that reveals it.
+
+**Common Forms (non-exhaustive):**
+
+| Debt Type | Description | Case Example |
+|-----------|-------------|--------------|
+| Legal debt | Unresolved questions about the scope of authority | Student Loan Forgiveness |
+| Procurement debt | Dependency structures that lack internal verification or replacement capability | Healthcare.gov |
+| Timeline debt | Schedule compression without corresponding margin or scope adjustment | Healthcare.gov |
+| Testing debt | Deferred or incomplete verification of system readiness | Healthcare.gov |
+| Oversight debt | Reliance on information sources that cannot be independently verified | Healthcare.gov |
+| Data debt | Fragmented, inaccessible, or unverified information required for execution | Student Loan Forgiveness |
+| Institutional debt | Accumulated administrative complexity from prior policy layers | Both cases |
+
+**Why It Matters:** Implementation debt explains a recurring pattern in governance: ambitious reforms are announced, implementation falters, public trust declines, and the next round of reforms begins from an even weaker institutional foundation. The concept reframes governance failure not as a series of discrete mistakes but as a compounding structural
