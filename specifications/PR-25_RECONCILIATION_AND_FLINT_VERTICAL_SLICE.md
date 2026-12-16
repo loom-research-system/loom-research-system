@@ -195,3 +195,65 @@ Both files remain proposals on the PR branch until review and merge. The manifes
 ### Current release decision
 
 **PR #25 remains NOT READY TO MERGE.** The baseline restoration is substantively present on the branch, but the complete repository validator still fails, intake validation remains potentially vacuous, and the exact current validator diagnostics have not yet been reconciled. Do not merge or represent `main` as having the restored baseline until those gates are closed.
+
+
+## 7. CI diagnostics and remediation update — 2026-12-16
+
+### Latest run
+
+Workflow run: [49699668789](https://github.com/loom-research-system/loom-research-system/actions/runs/49699668789)  
+Head: `fb7cd1ce91b3d5a990809908bbd6ec669fcea7d7`  
+Result: **failure**. The unit suite passed (73 tests); both repository-level validation steps exposed real outstanding conditions.
+
+### Persisted inquiry/plan validation
+
+The prior script printed `Validated 0 inquiry/plan JSON records` and returned success. This was vacuous.
+
+The script now fails closed unless it finds at least one persisted JSON inquiry and at least one persisted JSON plan. Three tests cover:
+- empty repository record sets fail;
+- an inquiry without a persisted plan fails;
+- a schema-valid persisted inquiry/plan pair passes.
+
+The new CI result is intentionally **failure**, because this branch contains zero persisted inquiry JSON records and zero persisted plan JSON records. The test suite confirms the validator itself using temporary test records, but those fixtures are not misrepresented as repository data. The repository-level step must remain blocked until real persisted records exist or the workflow's stated validation target is deliberately redesigned.
+
+### Repository-wide validator: 21 errors
+
+The workflow now runs repository-wide validation even when persisted inquiry/plan validation fails, so both diagnostics remain visible in one run.
+
+The latest validator output contains **21 errors**, grouped as follows:
+
+1. **CLM-EROS-001 — 3 errors**
+   - Missing distinct `promotion_event` for `accepted`.
+   - `cross_verified` has zero usable independent sources.
+   - `contradiction_status: resolved` lacks `contradiction_resolution_evidence`.
+
+2. **EROS evidence — 16 errors**
+   - EVD-EROS-001 through EVD-EROS-008 point to SRC-EROS-001 or SRC-EROS-002, both explicitly marked `retrieved: false`.
+   - All eight evidence excerpts and locators are explicit placeholders.
+   - These are not usable evidence and must not be made to pass by changing source retrieval flags or replacing placeholder text with invented excerpts.
+
+3. **NDAA — 2 errors**
+   - EVD-NDAA-001 contains placeholder text rather than an inspectable excerpt.
+   - SRC-NDAA-001 is marked retrieved but lacks `retrieval_method`.
+
+### Flint atomicity events corrected
+
+The previous two errors for CLM-FLINT-002 and CLM-FLINT-003 arose because the records used `type: verification_event`, while the claim validator specifically requires `type: assessment_event` for `atomicity_verification`.
+
+The records were corrected to `assessment_event` without changing their human actor, approved rationale, target claim, or event identity. The latest run no longer reports either Flint atomicity error. This is a correction to the event type so the existing founder-approved review is recognized; it is not a new review or an independent external review.
+
+### NDAA Section 219 source inspection — important scope warning
+
+The official GovInfo rendition of H.R. 8800 (Engrossed in House) identifies Section 219 as the **United States–Israel Defense Technology Cooperation Initiative**. Its text directs the Secretary of Defense's executive agent to synchronize bilateral defense-technology cooperation and includes facilitating transition from research and development into procurement and acquisition pathways. See the official bill text: https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/xhtml/BILLS-119hr8800eh.html (Section 219, page text around the section heading and subsections (a)(3)–(4)).
+
+That text is not, by itself, evidence for the full EROS claim that the section migrates assistance from an annually reversible foreign-aid appropriations channel into procurement dependency chains or that reversal costs necessarily escalate. The current EROS evidence records remain placeholders. Do not promote or retain the claim as supported/cross-verified/accepted on the basis of the section heading or the limited procurement-transition clause alone.
+
+### Current merge decision
+
+**NOT READY TO MERGE.** The Flint atomicity errors are closed. The test suite is stronger (73 passing tests) and CI now exposes both validation gates. Remaining blockers are substantive:
+- EROS claim state and evidence/provenance need a documented human decision and actual retrieved sources.
+- NDAA placeholder evidence and missing retrieval method need source-level remediation.
+- No real persisted inquiry/plan JSON records exist in the repository; the new gate correctly fails rather than reporting zero as success.
+- The latest full validator run remains at 21 errors.
+
+No PL-307 requirements have been weakened, no placeholder evidence has been promoted, and no claim status has been changed by this remediation.
