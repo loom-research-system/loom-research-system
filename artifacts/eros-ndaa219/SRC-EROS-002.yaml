@@ -1,13 +1,24 @@
 id: SRC-EROS-002
 type: source
-title: "Placeholder Source 2 for NDAA Section 219"
-publisher: "U.S. Congress / Independent Analysis"
-date: "2026-07-22"
+title: "Israel: Major Issues and U.S. Relations"
+publisher: "Congressional Research Service"
+author: "Jeremy M. Sharp"
+date: "2026-07-02"
+report_number: "R44245"
+version: "146"
 primary_secondary: "secondary"
 independence: true
-retrieved: false
-copyright_status: "copyrighted"
+retrieved: true
+retrieval_method: "web_page"
+source_format: "pdf"
+url: "https://www.everycrsreport.com/files/2026-07-02_R44245_bf3a84b2048940d6ba4f144d1bbdd960fc958620.pdf"
+document_hash: null
+hash_status: "pending_binary_download"
+copyright_status: "public_domain"
 source_assessment:
-  quality_rating: "pending"
-  factors: ["pending_retrieval"]
-  rationale: "Document not yet retrieved or hashed. Hash chain pending."
+  quality_rating: "high"
+  factors:
+    - "provenance: Congressional Research Service report"
+    - "scope: directly discusses the House and Senate FY2027 NDAA cooperation provisions"
+    - "context: distinguishes proposed FMF phaseout discussions from the text of the NDAA provision"
+  rationale: "The complete 39-page report was opened and its extracted text inspected. Pages 31-32 discuss the House proposal as Section 224 in the June-reported version of H.R. 8800, the distinct Senate proposal, and reported discussions about a possible future shift from direct FMF to joint programs. The PDF bytes could not be downloaded into the working environment, so no source-file SHA-256 is asserted."
