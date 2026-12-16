@@ -1,7 +1,16 @@
 id: EVD-EROS-007
 type: evidence
-source_id: "SRC-EROS-002"
-extracted_content: "Placeholder text. Actual Section 219 text and secondary analysis quotes must be inserted here upon retrieval."
-location: "Pending"
-retrieved_at: "2026-10-20T12:00:00Z"
-extracted_by: "human:founder"
+source_id: "SRC-EROS-003"
+extracted_content: "Stimson explains that the U.S. share of cooperative defense projects is funded through annual defense appropriations and reports that U.S. appropriations for cooperative projects with Israel have exceeded $16 billion, primarily for missile-defense projects."
+location: "Stimson Center, Elias Yousif, August 10, 2026, section 'Section 219 in Context', paragraph beginning 'The U.S. share of these projects'."
+retrieved_at: "2026-12-16T05:57:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Paraphrase of the author's analysis of the existing cooperative-defense funding model. It does not demonstrate that Section 219 newly appropriates funds, redirects FMF, or causes a funding transition."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: explicit discussion of cooperative-project funding"
+    - "provenance: named analysis from Stimson Center"
+  rationale: "Supports the narrower proposition that cooperative defense projects can be financed through annual defense appropriations. The article is secondary analysis and the underlying appropriations should be traced to primary budget records before quantitative claims are promoted."
