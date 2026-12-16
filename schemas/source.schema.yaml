@@ -125,6 +125,18 @@ allOf:
         source_format: {const: "pdf"}
         primary_secondary: {const: "primary"}
       required: [retrieved, source_format, primary_secondary]
+      not:
+        required: [preservation]
+    then:
+      properties:
+        document_hash: {type: string, pattern: "^sha256:[a-f0-9]{64}$"}
+  - if:
+      properties:
+        preservation:
+          properties:
+            level: {const: "original_bytes"}
+          required: [level]
+      required: [preservation]
     then:
       properties:
         document_hash: {type: string, pattern: "^sha256:[a-f0-9]{64}$"}
