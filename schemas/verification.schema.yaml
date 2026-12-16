@@ -1,0 +1,24 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "loom://schemas/verification.schema.yaml"
+title: "Verification Event"
+type: object
+description: "Append-only verification event. A verification result does not itself promote a claim."
+required: [event_id, actor, action, timestamp, inputs, result, method, rationale]
+properties:
+  event_id: {type: string, pattern: "^(VER|EVT)-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
+  type: {type: string, const: "verification_event"}
+  claim_id: {type: string, pattern: "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
+  target_object_id: {type: string, pattern: "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
+  target_object_type: {type: string, const: "claim"}
+  actor: {type: string, minLength: 1}
+  action: {type: string, minLength: 1}
+  timestamp: {type: string, format: date-time}
+  inputs: {type: array, items: {type: string}}
+  result: {type: string, minLength: 1}
+  method: {type: string, minLength: 1}
+  rationale: {type: string, minLength: 1}
+  supersedes_event_id: {type: string, pattern: "^(VER|EVT)-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
+anyOf:
+  - required: [claim_id]
+  - required: [target_object_id]
+additionalProperties: false

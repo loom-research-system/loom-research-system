@@ -1,3 +1,8 @@
+> **HISTORICAL / SUPERSEDED PUBLICATION ARTIFACT — NOT A CURRENT VALIDATION RESULT**  
+> This bundle was generated on 2026-10-08 under an earlier PL-001 v1.1 framing. Its statement that CI validation passed is historical and must not be read as evidence that the current repository or this case passes the current PL-307 v1.0 validator. The current repository-wide validation run (2026-12-03, PR #25 head) failed with 23 record-governance/provenance errors, including missing human atomicity-verification events for `CLM-FLINT-002` and `CLM-FLINT-003`. See [PR #25 reconciliation and Flint vertical-slice status](../../specifications/PR-25_RECONCILIATION_AND_FLINT_VERTICAL_SLICE.md). Do not republish this file as a current audited case until the source package, human review events, validators, and publication artifact have been reconciled and regenerated.
+
+---
+
 # Loom Research Artifact: Flint Water Crisis Analysis
 **Publication Date:** 2026-10-08  
 **Loom Specification Version:** PL-307 v1.0 / PL-001 v1.1 (LOCKED)  

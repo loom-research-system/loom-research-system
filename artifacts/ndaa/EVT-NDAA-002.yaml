@@ -1,0 +1,14 @@
+event_id: EVT-NDAA-002
+type: "correction_event"
+action: "correct_claim_scope_to_match_primary_source"
+actor: "model:chatgpt"
+timestamp: "2026-12-15T22:00:00Z"
+target_object_id: "CLM-NDAA-001"
+target_object_type: "claim"
+inputs:
+  - "SRC-NDAA-001"
+  - "EVD-NDAA-001"
+result: "The claim statement was narrowed to the exact statutory direction in Section 219(a)(3). Existing candidate / proposed / source_backed states were retained."
+method: "Comparison of the claim statement against the retrieved official Engrossed-in-House text."
+rationale: "Section 219(a)(3) supports facilitating technology transition into procurement and acquisition pathways. It does not establish migration from annual foreign-aid appropriations or increased reversal costs."
+model_identifier: "GPT-6"

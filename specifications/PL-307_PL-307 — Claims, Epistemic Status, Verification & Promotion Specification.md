@@ -1,3 +1,8 @@
+> **HISTORICAL / SUPERSEDED SPECIFICATION — NOT GOVERNING**  
+> This file is PL-307 v0.1 (LOCKED; effective 2026-09-08). It is retained for version history and provenance. The governing claim-state specification is PL-307 v1.0 (LOCKED; effective 2026-09-10), located at `specifications/PL-307_v1.0_Claims_Epistemic_Status_Verification_Promotion.md`. Do not use this v0.1 file to interpret current claim records or implementation requirements.
+
+---
+
 Assess this as if you are an advisor to a post doctoral student: Pick apart all issues/inconsistencies. # PL-307 — Claims, Epistemic Status, Verification & Promotion Specification
 
 **Version:** 0.1

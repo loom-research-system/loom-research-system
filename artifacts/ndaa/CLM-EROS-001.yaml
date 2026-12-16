@@ -1,15 +1,15 @@
-﻿id: CLM-EROS-001
+id: CLM-NDAA-001
 type: claim
 claim_type: "standard"
-statement: "Section 219/1217 of H.R. 8800 structurally shifts defense cooperation from annually appropriated funding into statutory procurement pathways, increasing implementation debt and reducing reversibility."
+statement: "Section 219(a)(3) of H.R. 8800 directs the designated Department of Defense executive agent to facilitate the transition of U.S.-Israel defense technologies from research and development into procurement and acquisition pathways."
 status: "under_review"
 epistemic_status: "proposed"
 verification_level: "source_backed"
 promotion_stage: "candidate"
 primary_applicability: "applicable"
-current_as_of: "2026-10-15"
+current_as_of: "2026-12-15"
 related_evidence:
   - "EVD-NDAA-001"
 contradiction_status: "none"
 created: "2026-10-15T10:00:00Z"
-updated: "2026-10-15T10:00:00Z"
+updated: "2026-12-15T23:00:00Z"
