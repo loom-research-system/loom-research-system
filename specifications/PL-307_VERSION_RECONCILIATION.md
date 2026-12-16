@@ -62,3 +62,16 @@ The Heritage package remains a draft and is not imported by this change. Its own
 This branch restores the full v1.0 specification, documents the actual remaining implementation gaps, unifies GitHub issue ingestion behind one idempotent implementation, preserves issue metadata and requested depth, and validates inquiry/plan records before the issue workflow commits them.
 
 This is not a claim of full PL-307 v1.0 conformance. No claim is promoted, no Heritage record is imported, and no underlying election case is represented as independently verified by this branch.
+
+
+## 2026-12-16 baseline reconciliation addendum
+
+The version history is explicitly distinguished as follows:
+
+- **v0.1:** The repository retains the earlier file `PL-307_PL-307 — Claims, Epistemic Status, Verification & Promotion Specification.md`, whose own header identifies it as v0.1, LOCKED, effective 2026-09-08. It is a historical predecessor and is superseded for current claim-state governance by v1.0.
+- **v0.5:** The prior recovery record describes v0.5 as the stable pre-implementation baseline. A standalone v0.5 specification file was not found in the current `specifications/` directory during this audit. The registry therefore records its historical role without inventing a file path or treating it as the governing text.
+- **v1.0:** The complete 31-section specification is present on `fix/research-intake-validation`, marked LOCKED and effective 2026-09-10. It is the governing specification. It is not yet present on `main`; `main` still contains a two-line placeholder.
+
+The current version manifest is `specifications/MANIFEST.yaml`. The authority hierarchy is `specifications/GOVERNANCE_AUTHORITY_HIERARCHY.md`. Both are on the PR branch and remain unmerged with PR #25.
+
+The four dimensions remain separate. `supported` is an epistemic status; `accepted` is a promotion stage. The v0.1 predecessor used a different promotion vocabulary and must not be used to interpret v1.0 records.
