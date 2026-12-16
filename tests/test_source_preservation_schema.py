@@ -87,6 +87,30 @@ class SourcePreservationSchemaTests(unittest.TestCase):
         record["document_hash"] = HASH_A
         self.assert_valid(record)
 
+
+    def test_primary_pdf_may_use_pending_original_hash_when_capture_is_preserved(self):
+        record = source_record()
+        record["primary_secondary"] = "primary"
+        record["source_format"] = "pdf"
+        record["preservation"]["level"] = "rendered_capture"
+        record["preservation"]["original_hash_status"] = "pending"
+        record["document_hash"] = None
+        self.assert_valid(record)
+
+    def test_original_bytes_level_cannot_omit_original_document_hash(self):
+        record = source_record()
+        record["preservation"].update({
+            "level": "original_bytes",
+            "original_hash_status": "verified",
+            "artifacts": [{
+                **record["preservation"]["artifacts"][0],
+                "artifact_type": "original_source_bytes",
+                "sha256": HASH_A
+            }]
+        })
+        record["document_hash"] = None
+        self.assert_invalid(record)
+
     def test_pending_hash_without_a_preserved_capture_is_invalid(self):
         record = source_record()
         record["preservation"]["artifacts"] = []
