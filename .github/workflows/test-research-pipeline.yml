@@ -29,4 +29,5 @@ jobs:
       - name: Validate persisted inquiry and plan records
         run: python scripts/validate_research_records.py
       - name: Validate complete research repository
+        if: always()
         run: python -m loom_validator.validator .
