@@ -1,0 +1,32 @@
+# Project Loom ontology relationship diagram (draft)
+
+```mermaid
+flowchart TD
+    GOV[CON-002 Governance]
+    POL[CON-001 Policy]
+    IMP[CON-003 Implementation]
+    CAP[CON-004 Governance Capacity]
+    DEP[CON-006 Dependency Chains]
+    DEBT[CON-005 Implementation Debt]
+    OUT[Observed outputs and outcomes]
+
+    GOV -->|authorizes and structures| POL
+    GOV -->|allocates, coordinates, oversees| IMP
+    POL -->|establishes requirements for| IMP
+    CAP -->|enables or constrains| IMP
+    IMP -->|requires prerequisites in| DEP
+    DEP -->|enables or constrains| IMP
+    IMP -->|may leave unresolved obligations| DEBT
+    DEBT -->|may burden later work| IMP
+    CAP -->|affects ability to discharge| DEBT
+    DEBT -->|may increase future capacity demand| CAP
+    IMP -->|produces operational outputs; contributes to| OUT
+```
+
+## Reading rules
+
+- Arrows are evidence-dependent relationships, not universal causal laws.
+- Policy does not automatically create Implementation Debt.
+- A dependency does not automatically imply fragility.
+- Implementation failure, delay, low capacity, and noncompliance are not synonymous with Implementation Debt.
+- Outputs and outcomes are observed separately from the six concepts; they are not additional core concepts.
