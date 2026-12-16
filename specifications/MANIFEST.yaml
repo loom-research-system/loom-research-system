@@ -1,22 +1,121 @@
-﻿# Loom Research System Specification Manifest
-version: "1.0"
-updated: "2026-10-09"
-specifications:
+# Loom Research System — Canonical Version Manifest
+manifest_version: "1.1"
+updated: "2026-12-16"
+manifest_status: "working baseline; branch changes remain unmerged"
+canonical_authority: "specifications/GOVERNANCE_AUTHORITY_HIERARCHY.md"
+
+governing_specifications:
   - id: "PL-307"
     title: "Claims, Epistemic Status, Verification & Promotion Specification"
     version: "1.0"
     status: "LOCKED"
     effective_date: "2026-09-10"
+    authority: "governing epistemic and claim-state specification"
     file_path: "specifications/PL-307_v1.0_Claims_Epistemic_Status_Verification_Promotion.md"
-    content_hash: "[PENDING_GIT_COMMIT_HASH]"
+    section_count: 31
+    repository_blob_sha1: "a93442629b3734bb77313eae67055c8d27f3b03f"
+    canonical_on_main: false
+    note: "Complete locked text is present on fix/research-intake-validation; main still contains a placeholder."
+
   - id: "PL-001"
     title: "Project Loom Implementation Roadmap & Governance Control Document"
     version: "1.1"
     status: "LOCKED"
     effective_date: "2026-09-12"
+    authority: "project implementation roadmap and governance controls"
     file_path: "specifications/PL-001_v1.1_Implementation_Roadmap_Governance_Control.md"
-    content_hash: "[PENDING_GIT_COMMIT_HASH]"
-governance_state:
-  current_phase: "Phase 1: Repository Initialization"
-  interim_rule_active: true
-  interim_rule_description: "Founder-led artifacts may advance to 'accepted' only with at least two designated internal auditors recorded as provenance events. 'canonical' remains blocked until the Phase 5 external audit addendum is ratified."
+    canonical_on_main: true
+    note: "Operational/governance roadmap; subordinate to PL-307 on epistemic and claim-state rules."
+
+  - id: "LOOM-ONTOLOGY"
+    title: "Project Loom Ontology"
+    version: "1.0"
+    status: "working_public_reference"
+    authority: "concept definitions and analytical vocabulary"
+    file_path: "specifications/ONTOLOGY.md"
+    canonical_on_main: true
+    note: "Defines concepts and relationships; does not establish empirical claims."
+
+  - id: "EVIDENCE-PROVENANCE-MODEL"
+    title: "Evidence and Provenance Model"
+    version: "unversioned"
+    status: "working_specification"
+    file_path: "specifications/EVIDENCE_PROVENANCE_MODEL.md"
+    canonical_on_main: true
+    note: "Operational model is subordinate to PL-307 where claim verification or promotion rules are concerned."
+
+implementation:
+  schema_set:
+    version: "unversioned"
+    status: "branch implementation; conformance not yet release-approved"
+    directory: "schemas/"
+    files:
+      - "actor.schema.yaml"
+      - "claim.schema.yaml"
+      - "dependency.schema.yaml"
+      - "diagnostic.schema.yaml"
+      - "evidence.schema.yaml"
+      - "evidence_gap.schema.yaml"
+      - "inquiry.schema.yaml"
+      - "mechanism.schema.yaml"
+      - "observation.schema.yaml"
+      - "provenance-event.schema.yaml"
+      - "research-protocol.schema.yaml"
+      - "research_plan.schema.yaml"
+      - "source.schema.yaml"
+      - "transition.schema.yaml"
+      - "verification.schema.yaml"
+    authority: "structural constraints only; schemas cannot override normative PL-307 rules"
+  validator:
+    version: "unversioned"
+    path: "loom_validator/validator.py"
+    repository_blob_sha1: "c104d0ce3a3b2978cc5b1521f0815c14a3df3d74"
+    branch: "fix/research-intake-validation"
+    status: "implementation under review; repository-wide validation currently fails"
+    authority: "mechanical enforcement and diagnostics; cannot establish truth, perform human review, or promote claims"
+  tests:
+    path: "tests/"
+    status: "branch implementation; latest workflow failure is recorded in PR #25"
+
+case_specifications:
+  - id: "FLINT-VERTICAL-SLICE"
+    version: "working"
+    status: "in progress; not publication-ready"
+    machine_readable_records: "artifacts/flint/"
+    analysis: "content/flint-lcr-sample-invalidation-analysis.md"
+    governing_claim_rules: "PL-307 v1.0"
+  - id: "CASE-STUDIES"
+    version: "mixed historical artifacts"
+    status: "individual case maturity varies"
+    directory: "case_studies/"
+    note: "Case files are evidence-bearing research artifacts, not independent authorities over PL-307."
+
+historical_and_superseded:
+  - id: "PL-307"
+    version: "0.1"
+    status: "historical_superseded"
+    file_path: "specifications/PL-307_PL-307 — Claims, Epistemic Status, Verification & Promotion Specification.md"
+    historical_effective_date: "2026-09-08"
+    note: "Retain for provenance; not governing."
+  - id: "PL-307"
+    version: "0.5"
+    status: "historical_pre_implementation_baseline"
+    file_path: null
+    note: "Described in the version-reconciliation record as the stable pre-implementation baseline. No standalone v0.5 specification was located in the current specifications directory; do not imply that a canonical file has been recovered."
+  - id: "PL-307"
+    version: "1.0"
+    status: "LOCKED"
+    effective_date: "2026-09-10"
+    file_path: "specifications/PL-307_v1.0_Claims_Epistemic_Status_Verification_Promotion.md"
+
+release_gate:
+  pr_number: 25
+  branch: "fix/research-intake-validation"
+  base_branch: "main"
+  merge_authorized: false
+  merge_conditions:
+    - "Complete PL-307 v1.0 and supporting baseline documents reviewed."
+    - "Repository-wide validator passes on the intended canonical record set."
+    - "Persisted intake validation is non-vacuous."
+    - "Required human governance events are genuine and recorded."
+    - "PR review and all required checks are complete."
