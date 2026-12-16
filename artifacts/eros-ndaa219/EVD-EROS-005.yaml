@@ -1,7 +1,16 @@
 id: EVD-EROS-005
 type: evidence
 source_id: "SRC-EROS-002"
-extracted_content: "Placeholder text. Actual Section 219 text and secondary analysis quotes must be inserted here upon retrieval."
-location: "Pending"
-retrieved_at: "2026-10-20T12:00:00Z"
-extracted_by: "human:founder"
+extracted_content: "CRS describes the June 2026 House-reported version of H.R. 8800 as containing a U.S.-Israel Defense Technology Cooperation Initiative, then numbered Section 224, requiring a Defense Department executive agent to coordinate and accelerate bilateral defense-technology and industrial cooperation."
+location: "CRS Report R44245, version 146, updated July 2, 2026, printed page 32 (PDF page 31), section 'Proposed FY2027 Defense and Intelligence Cooperation Provisions'."
+retrieved_at: "2026-12-16T05:57:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Paraphrase of the CRS passage. The House-reported bill's earlier numbering was Section 224; the later Engrossed-in-House text records the provision as Section 219. This is contextual secondary analysis, not independent primary legislative evidence."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: CRS discussion of the specific initiative"
+    - "provenance: Congressional Research Service"
+  rationale: "Supports identification and version-history context for the proposed executive-agent mechanism. Does not establish enactment or implementation."
