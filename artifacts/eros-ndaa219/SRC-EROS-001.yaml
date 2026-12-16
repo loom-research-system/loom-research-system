@@ -1,13 +1,20 @@
 id: SRC-EROS-001
 type: source
-title: "Placeholder Source 1 for NDAA Section 219"
-publisher: "U.S. Congress / Independent Analysis"
+title: "H.R. 8800, Engrossed in House (EH), National Defense Authorization Act for Fiscal Year 2027"
+publisher: "U.S. Government Publishing Office"
 date: "2026-07-22"
 primary_secondary: "primary"
 independence: true
-retrieved: false
+retrieved: true
+retrieval_method: "web_page"
+source_format: "html"
+url: "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+document_hash: null
 copyright_status: "public_domain"
 source_assessment:
-  quality_rating: "pending"
-  factors: ["pending_retrieval"]
-  rationale: "Document not yet retrieved or hashed. Hash chain pending."
+  quality_rating: "high"
+  factors:
+    - "directness: primary legislative text"
+    - "provenance: official U.S. Government Publishing Office"
+    - "scope: Section 219 text inspected in the official Engrossed-in-House version"
+  rationale: "Official GovInfo HTML rendering was retrieved and inspected. The legacy hash previously recorded for an XML artifact was not independently reproduced against this HTML representation and is therefore not asserted here."

@@ -1,8 +1,8 @@
-﻿id: DIAG-EROS-001
+id: DIAG-EROS-001
 type: diagnostic
-thesis: "The response to a self-correcting channel (annual appropriations) trending against the policy was not repair but relocation. The system didn't correct; it defended."
+thesis: "Section 219 creates a statutory coordination role and directs the executive agent to facilitate technology transition into procurement and acquisition pathways. The available primary text does not establish that this mechanism replaces annually appropriated foreign aid, creates a procurement dependency chain, or makes reversal costs escalate. Those are separate hypotheses requiring additional documentary evidence."
 epistemic_status: "proposed"
-status: "completed"
+status: "under_review"
 supporting_claims:
   - claim_id: "CLM-EROS-001"
     materiality: true

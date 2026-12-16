@@ -1,16 +1,20 @@
-﻿id: SRC-NDAA-001
+id: SRC-NDAA-001
 type: source
-title: "119 HR 8800 EH: National Defense Authorization Act for Fiscal Year 2027"
-publisher: "U.S. House of Representatives"
+title: "H.R. 8800, Engrossed in House (EH), National Defense Authorization Act for Fiscal Year 2027"
+publisher: "U.S. Government Publishing Office"
 date: "2026-07-22"
 primary_secondary: "primary"
 independence: true
 retrieved: true
-document_hash: "sha256:f0d864285be33e12984debe892e722d3ce563a14cc751f9e6ec3efaabeede304"
+retrieval_method: "web_page"
+source_format: "html"
+url: "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+document_hash: null
 copyright_status: "public_domain"
 source_assessment:
   quality_rating: "high"
-  factors: 
-    - "directness: high"
-    - "bias_risk: none (official legislative text)"
-  rationale: "Official Engrossed-in-House XML text of the FY2027 NDAA."
+  factors:
+    - "directness: primary legislative text"
+    - "provenance: official U.S. Government Publishing Office"
+    - "scope: Section 219 inspected in official Engrossed-in-House text"
+  rationale: "Official GovInfo HTML rendering was retrieved and inspected. The earlier recorded XML hash was not independently reproduced against this HTML representation, so no document hash is asserted."
