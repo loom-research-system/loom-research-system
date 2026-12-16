@@ -6,20 +6,108 @@ required: [id, type, title, publisher, date, primary_secondary, independence, re
 properties:
   id: {type: string, pattern: "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
   type: {type: string, const: "source"}
-  title: {type: string}
-  publisher: {type: string}
+  title: {type: string, minLength: 1}
+  publisher: {type: string, minLength: 1}
+  author: {type: string}
   date: {type: string, format: date}
+  report_number: {type: string}
+  version: {type: string}
   primary_secondary: {type: string, enum: ["primary", "secondary"]}
   independence: {type: boolean}
   retrieved: {type: boolean}
   retrieval_method: {type: string, enum: ["direct_download", "web_page", "web_archive", "api", "foia_production", "repository_copy", "other"]}
   source_format: {type: string, enum: ["pdf", "html", "web_page", "dataset", "image", "audio", "video", "spreadsheet", "archive", "other"]}
+  url: {type: string, format: uri}
+  archive_url: {type: string, format: uri}
   document_hash:
+    description: "SHA-256 of the original source bytes only. Never put a PDF print capture or screenshot hash here."
     anyOf:
       - {type: string, pattern: "^sha256:[a-f0-9]{64}$"}
       - {type: "null"}
-  archive_url: {type: string, format: uri}
-  url: {type: string, format: uri}
+  hash_status:
+    description: "Legacy field. New records must use preservation.original_hash_status."
+    type: string
+    enum: ["verified", "pending_binary_download", "pending", "not_applicable"]
+  preservation:
+    type: object
+    description: "Versioned preservation record. Optional only during migration of pre-policy records; required for every new source record after adoption."
+    required: [policy_version, level, original_hash_status, inspected_at, inspection_method, evidence_eligible, artifacts, limitations]
+    properties:
+      policy_version: {type: string, const: "LOOM-PRES-1.0"}
+      level: {type: string, enum: ["original_bytes", "archival_capture", "rendered_capture", "metadata_only"]}
+      original_hash_status: {type: string, enum: ["verified", "pending", "not_applicable"]}
+      inspected_at: {type: string, format: date-time}
+      inspection_method: {type: string, enum: ["direct_file_review", "archive_capture_review", "rendered_capture_review", "metadata_only"]}
+      evidence_eligible: {type: boolean}
+      artifacts:
+        type: array
+        items:
+          type: object
+          required: [artifact_id, artifact_type, path, media_type, byte_length, sha256, captured_at, capture_method, completeness, limitations]
+          properties:
+            artifact_id: {type: string, pattern: "^CAP-(?:[A-Z0-9]+-)?[0-9]{3,}$"}
+            artifact_type: {type: string, enum: ["original_source_bytes", "warc_capture", "web_archive_export", "pdf_capture", "full_page_screenshot", "screenshot_set", "other_capture"]}
+            path: {type: string, minLength: 1, pattern: "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"}
+            media_type: {type: string, minLength: 1}
+            byte_length: {type: integer, minimum: 1}
+            sha256: {type: string, pattern: "^sha256:[a-f0-9]{64}$"}
+            captured_at: {type: string, format: date-time}
+            capture_method: {type: string, minLength: 1}
+            capture_tool_version: {type: string}
+            capture_url: {type: string, format: uri}
+            completeness: {type: string, enum: ["complete", "partial", "unknown"]}
+            limitations: {type: array, items: {type: string}}
+          additionalProperties: false
+      limitations: {type: array, items: {type: string}}
+      archive_permalink: {type: string, format: uri}
+      preservation_note: {type: string}
+    allOf:
+      - if:
+          properties:
+            level: {const: "original_bytes"}
+          required: [level]
+        then:
+          properties:
+            original_hash_status: {const: "verified"}
+            evidence_eligible: {const: true}
+            artifacts:
+              contains:
+                type: object
+                properties:
+                  artifact_type: {const: "original_source_bytes"}
+                required: [artifact_type]
+      - if:
+          properties:
+            original_hash_status: {const: "pending"}
+          required: [original_hash_status]
+        then:
+          properties:
+            level: {enum: ["archival_capture", "rendered_capture"]}
+            evidence_eligible: {const: true}
+            artifacts: {minItems: 1}
+      - if:
+          properties:
+            level: {const: "metadata_only"}
+          required: [level]
+        then:
+          properties:
+            original_hash_status: {enum: ["pending", "not_applicable"]}
+            evidence_eligible: {const: false}
+            inspection_method: {const: "metadata_only"}
+            artifacts: {maxItems: 0}
+      - if:
+          properties:
+            level: {enum: ["archival_capture", "rendered_capture"]}
+          required: [level]
+        then:
+          properties:
+            artifacts: {minItems: 1}
+    additionalProperties: false
+  capture_format: {type: string}
+  capture_filename: {type: string}
+  capture_bytes: {type: integer, minimum: 1}
+  capture_timestamp: {type: string, format: date-time}
+  capture_note: {type: string}
   copyright_status: {type: string, enum: ["public_domain", "creative_commons", "fair_use", "restricted", "unknown"]}
   source_assessment:
     type: object
@@ -27,8 +115,9 @@ properties:
     properties:
       quality_rating: {type: string, enum: ["high", "moderate", "low", "unknown"]}
       factors: {type: array, items: {type: string}}
-      rationale: {type: string}
+      rationale: {type: string, minLength: 1}
     additionalProperties: false
+  independence_basis: {type: string}
 allOf:
   - if:
       properties:
