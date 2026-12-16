@@ -1,5 +1,5 @@
 event_id: EVT-FLINT-008
-type: "verification_event"
+type: "assessment_event"
 claim_id: "CLM-FLINT-002"
 target_object_id: "CLM-FLINT-002"
 target_object_type: "claim"
