@@ -1,7 +1,16 @@
 id: EVD-EROS-006
 type: evidence
 source_id: "SRC-EROS-002"
-extracted_content: "Placeholder text. Actual Section 219 text and secondary analysis quotes must be inserted here upon retrieval."
-location: "Pending"
-retrieved_at: "2026-10-20T12:00:00Z"
-extracted_by: "human:founder"
+extracted_content: "CRS reports that Israeli officials and some U.S. lawmakers had discussed phasing out direct Foreign Military Financing after the current FY2028 MOU and shifting future bilateral cooperation toward joint programs, research and development, and co-production."
+location: "CRS Report R44245, version 146, updated July 2, 2026, printed page 31 (PDF page 30), 'Recent U.S. Aid and Arms Sales to Israel', paragraph preceding footnote 208."
+retrieved_at: "2026-12-16T05:57:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Paraphrase of a report attributing the proposal to Israeli officials and some Members of Congress. It records a reported policy discussion, not an enacted funding change and not a provision created by Section 219."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: CRS account of the reported FMF-to-joint-program proposal"
+    - "provenance: Congressional Research Service"
+  rationale: "Relevant context for a possible policy transition hypothesis. It does not establish that Section 219 itself transfers or replaces FMF appropriations."
