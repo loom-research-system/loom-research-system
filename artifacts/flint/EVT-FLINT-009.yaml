@@ -1,0 +1,15 @@
+event_id: EVT-FLINT-009
+type: "verification_event"
+claim_id: "CLM-FLINT-003"
+target_object_id: "CLM-FLINT-003"
+target_object_type: "claim"
+action: "atomicity_verification"
+actor: "human:founder"
+timestamp: "2026-12-16T00:26:02.426Z"
+inputs:
+  - "CLM-FLINT-003"
+  - "EVD-FLINT-007"
+  - "SRC-FLINT-007"
+result: "confirmed_atomic"
+method: "Human review approved by the project founder of the complete claim statement against its linked evidence and source record, applying the PL-307 v1.0 single-discrete-falsifiable-assertion rule."
+rationale: "The claim represents one identifiable conclusion attributed to EPA OIG in its October 20, 2016 Management Alert: that EPA Region 5 had sufficient information to issue an emergency order by the stated period. It does not assert that EPA actually issued the order, nor does it independently assert what Michigan officials knew."
