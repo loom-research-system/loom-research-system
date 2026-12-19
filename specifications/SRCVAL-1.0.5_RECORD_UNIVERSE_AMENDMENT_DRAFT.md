@@ -21,7 +21,7 @@ This is a deliberate correction to the previously frozen grammar, not a claim th
 
 Replace the membership paragraph in SRCVAL-1.0.4 §5.2 with:
 
-> Membership is permitted only against a literal set or a typed collection of records. A bare string is not a collection for membership. Literal sets MUST contain one non-null declared type, may additionally contain the null literal only when the set is explicitly nullable, and MUST NOT contain duplicate members. Null membership uses the null equality rules in §5.1. Membership against the record universe is not a permitted expression construct in this pre-adoption corrected grammar. An expression attempting record-universe membership MUST fail closed as an unsupported construct or invalid syntax, using the applicable existing SRCVAL-EXEC-1.0 error category and deterministic expression location. Implementations MUST NOT silently reinterpret the record universe as a typed collection, infer candidate identity, or substitute a manifest summary.
+> Membership is permitted only against a literal set or a typed collection of records. A bare string is not a collection for membership. Literal sets MUST contain one non-null declared type, may additionally contain the null literal only when the set is explicitly nullable, and MUST NOT contain duplicate members. Null membership uses the null equality rules in §5.1. Membership against the record universe is not a permitted expression construct in this pre-adoption corrected grammar. An expression attempting record-universe membership MUST fail closed with PARSE_INVALID_SYNTAX and the deterministic §5.5 expression_location, because the construct is absent from the corrected grammar. Implementations MUST NOT silently reinterpret the record universe as a typed collection, infer candidate identity, or substitute a manifest summary.
 
 No new error category is introduced. The existing 14-category closed vocabulary and §5.5 expression-location convention remain unchanged. The existing §5.1 null-equality precedence and §5.2 nullable literal-set behavior remain unchanged.
 
@@ -48,7 +48,7 @@ Add one required negative fixture:
 
 | Fixture | Scenario | Expected result |
 |---|---|---|
-| AT-25-E13 | An expression attempts the removed record-universe membership construct using the exact legacy expression bytes recovered from the authoritative predecessor grammar or retained fixture corpus. | Fail closed with the applicable existing parse/unsupported-construct category and exact §5.5 expression_location. |
+| AT-25-E13 | An expression attempts the removed record-universe membership construct using the exact legacy expression bytes recovered from the authoritative predecessor grammar or retained fixture corpus. | Fail closed with PARSE_INVALID_SYNTAX and the exact §5.5 expression_location. |
 
 The exact E13 expression bytes MUST be copied from an authoritative SRCVAL-1.0.2 parser, fixture, or other controlled grammar artifact. If no such artifact exists, the owner must record that absence and create a controlled negative grammar test against the complete corrected grammar; no guessed token spelling may be used.
 
