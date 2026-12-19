@@ -13,9 +13,9 @@ SRCVAL-1.0.2 §4.4 expressly permits set membership against literal sets or the 
 
 **Disposition selected in this draft: remove record-universe membership from the SRCVAL-EXEC-1.0 permitted expression surface before adoption.**
 
-This is the more defensible pre-adoption correction because the available normative text does not define what is tested for membership (a record object, a record identifier, or another representation), nor does it provide an executable lexical production or fixture from which that behavior can be recovered. Defining these semantics now would add behavior not established by the frozen predecessor. The existing contract already provides typed-collection membership, which remains available for explicit record collections.
+This is the more defensible pre-adoption correction because the available normative text does not define what is tested for membership (a record object, a record identifier, or another representation), nor does it provide an executable lexical production or fixture from which that behavior can be recovered. Defining these semantics now would add behavior not established by the frozen predecessor. The existing contract already provides typed-collection membership, which remains available without narrowing its declared scope.
 
-This is a deliberate correction to the previously frozen grammar, not a claim that the construct was never permitted. It MUST be recorded as a breaking grammar correction under SRCVAL-1.0.2 §7(b). The document owner MUST assign and record the resulting grammar-version identifier in the controlled document before adoption. The execution-contract version remains SRCVAL-EXEC-1.0 only if the change is confined to the pre-adoption grammar correction and does not alter any of its defined value or error semantics; otherwise the owner must route a new execution-contract version. This draft does not authorize adoption.
+This is a deliberate correction to the previously frozen grammar, not a claim that the construct was never permitted. Because SRCVAL-1.0.4 is still an unadopted freeze candidate, this correction is governed by the explicit pre-adoption corrections paragraph of SRCVAL-1.0.2 §7. It is an erratum to the candidate, not a breaking change under §7(b). The §7(b) major-version and full re-approval rule would apply if the same grammar removal were made after adoption. The document owner MUST assign and record the resulting grammar-version identifier in the controlled document before adoption. The execution-contract version remains SRCVAL-EXEC-1.0 only if the change is confined to the pre-adoption grammar correction and does not alter any of its defined value or error semantics; otherwise the owner must route a new execution-contract version. This draft does not authorize adoption.
 
 ## 2. Normative replacement text for §5.2
 
@@ -31,7 +31,7 @@ The grammar correction removes record-universe membership from the permitted exp
 
 The document-control section of the adoption candidate MUST identify:
 - the predecessor grammar version;
-- the corrected grammar version assigned for this pre-adoption breaking correction;
+- the corrected grammar version assigned for this pre-adoption grammar correction;
 - the exact grammar change (record-universe membership removed; literal-set and typed-collection membership retained); and
 - the reason: the predecessor did not define an executable operand representation or membership identity, and the 1.0.4 execution contract did not define the construct.
 
@@ -44,7 +44,7 @@ The existing AT-25 fixtures E01–E12 remain unchanged. In particular:
 - E11 continues to cover bare-string membership rejection and duplicate/mixed-type literal-set rejection.
 - E12 continues to cover standardized error output and expression location.
 
-Add one required negative fixture:
+Add one required negative fixture, pending recovery of an executable legacy expression:
 
 | Fixture | Scenario | Expected result |
 |---|---|---|
@@ -64,7 +64,7 @@ Add the following entry to the SRCVAL change register:
 
 ## 6. Change-control and migration
 
-This is a pre-adoption breaking grammar correction expressly permitted as a disposition route by the F-12 review finding. It does not retroactively alter an adopted SRCVAL contract, because SRCVAL-1.0.4 remains an unadopted freeze candidate. The correction MUST be visible in the change register and document-control history; no historical source text or prior fixture record may be silently rewritten.
+This is a pre-adoption grammar correction governed by SRCVAL-1.0.2 §7's pre-adoption corrections paragraph and selected as a disposition route by the F-12 review finding. It is an erratum to an unadopted candidate, not a §7(b) breaking change. If adopted text later required the same removal, §7(b)'s major-version and full re-approval requirements would apply. It does not retroactively alter an adopted SRCVAL contract, because SRCVAL-1.0.4 remains an unadopted freeze candidate. The correction MUST be visible in the change register and document-control history; no historical source text or prior fixture record may be silently rewritten.
 
 Before adoption:
 1. Assign the corrected grammar-version identifier.
@@ -80,7 +80,7 @@ No implementation test, regression-vector pass, cross-implementation pass, or ad
 
 | Closure layer | Current status | Evidence required |
 |---|---|---|
-| F-12 disposition choice | **Selected in draft: remove record-universe membership** | Human approval of the pre-adoption breaking-change correction |
+| F-12 disposition choice | **Selected in draft: remove record-universe membership** | Human approval of the pre-adoption grammar correction under §7 |
 | Corrected grammar-version identifier | **OPEN — owner assignment required** | Version identifier recorded in document control and change register |
 | Legacy syntax / E13 | **OPEN — source artifact required** | Exact legacy expression bytes from an authoritative parser or fixture, or documented absence plus a controlled negative grammar test |
 | Regression-vector conformance | **NOT RUN** | One implementation passes every retained AT-25 vector, including E13 |
