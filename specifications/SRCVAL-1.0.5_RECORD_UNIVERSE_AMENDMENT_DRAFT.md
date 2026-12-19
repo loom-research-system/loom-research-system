@@ -9,78 +9,64 @@
 
 ## 1. Purpose and bounded scope
 
-SRCVAL-1.0.2 §4.4 expressly permits set membership against literal sets or the record universe. SRCVAL-1.0.4 §5.2 expressly defines membership against literal sets and typed collections but does not expressly define the record-universe operand. This omission leaves a conformance ambiguity.
+SRCVAL-1.0.2 §4.4 expressly permits set membership against literal sets or the record universe. SRCVAL-1.0.4 §5.2, however, permits membership only against a literal set or a typed collection. The 1.0.4 contract does not define the record-universe operand's candidate type, membership identity, or canonical evaluation behavior. The review register F-12 expressly requires one of two dispositions: retain and define the construct, or remove it as a documented pre-adoption breaking-change correction.
 
-This amendment retains the record-universe membership construct and pins its evaluation semantics. It does not amend PL-307 v1.0, add a G1 rule, change the 14-category SRCVAL-EXEC-1.0 error vocabulary, or change the execution-contract version.
+**Disposition selected in this draft: remove record-universe membership from the SRCVAL-EXEC-1.0 permitted expression surface before adoption.**
 
-**Lexical dependency — unresolved pending source confirmation:** The supplied predecessor text establishes that the grammar permits membership against the record universe, but does not show the exact lexical production or token spelling for that operand. This draft therefore does not invent a spelling. Before this amendment can become an executable freeze candidate, the exact grammar notation MUST be recovered from the authoritative frozen grammar source (or an authoritative parser/fixture artifact) and reproduced byte-for-byte. If the notation cannot be recovered, the owner must route an explicit grammar-change proposal under SRCVAL-1.0.2 §7(b); it must not be disguised as a clarification.
+This is the more defensible pre-adoption correction because the available normative text does not define what is tested for membership (a record object, a record identifier, or another representation), nor does it provide an executable lexical production or fixture from which that behavior can be recovered. Defining these semantics now would add behavior not established by the frozen predecessor. The existing contract already provides typed-collection membership, which remains available for explicit record collections.
 
-## 2. Normative semantic clarification for §5.2
+This is a deliberate correction to the previously frozen grammar, not a claim that the construct was never permitted. It MUST be recorded as a breaking grammar correction under SRCVAL-1.0.2 §7(b). The document owner MUST assign and record the resulting grammar-version identifier in the controlled document before adoption. The execution-contract version remains SRCVAL-EXEC-1.0 only if the change is confined to the pre-adoption grammar correction and does not alter any of its defined value or error semantics; otherwise the owner must route a new execution-contract version. This draft does not authorize adoption.
 
-Add the following subsection after the existing membership paragraph in SRCVAL-1.0.4 §5.2:
+## 2. Normative replacement text for §5.2
 
-### Record-universe membership
+Replace the membership paragraph in SRCVAL-1.0.4 §5.2 with:
 
-1. The record-universe operand permitted by the frozen SRCVAL-1.0.2 §4.4 grammar remains a valid membership target. This provision retains the existing construct; it does not introduce a new lexical token or alternate spelling.
-2. The record universe is the set of canonical record identifiers for all claim, evidence, source, and observation records reachable from the exact immutable `records_head` snapshot bound to the evaluation. It excludes records outside that snapshot and excludes manifest-declared counts, summaries, or other derived outputs.
-3. The snapshot MUST be resolved by its exact recorded `records_head` identifier/hash. The universe MUST be constructed once from that resolved snapshot before expression evaluation and MUST remain immutable for the complete evaluation. Implementations MUST NOT substitute a later or earlier snapshot, use a partial universe, or fall back to manifest summaries.
-4. Membership compares the candidate identifier with the universe's canonical identifiers using exact, case-sensitive Unicode scalar-value string equality. No normalization, case folding, trimming, coercion, or locale-sensitive comparison is permitted.
-5. Explicit null is handled before ordinary cross-type membership restrictions, consistently with §5.1: a null candidate is not equal to any non-null record identifier and therefore produces the Boolean result `false`. This is a defined result, not an evaluation error.
-6. A MISSING candidate is an evaluation error with category `MISSING_FIELD`. MISSING MUST NOT be coerced to null or false.
-7. A non-null candidate that is not a string is an evaluation error with category `TYPE_MISMATCH`. No numeric, Boolean, or other cross-type coercion is permitted.
-8. A well-formed string identifier absent from the resolved record universe produces the Boolean result `false`. An exact identifier present in the universe produces `true`.
-9. If the bound `records_head` snapshot cannot be resolved, or the implementation cannot construct the complete record universe from it, evaluation fails closed with `INVALID_COLLECTION`. A partial or substitute universe MUST NOT be used.
-10. The error's `expression_location` MUST follow §5.5: the zero-based Unicode-scalar offset of the first character of the offending candidate field path or token. Implementations MUST NOT report parser-internal or AST-dependent locations.
+> Membership is permitted only against a literal set or a typed collection of records. A bare string is not a collection for membership. Literal sets MUST contain one non-null declared type, may additionally contain the null literal only when the set is explicitly nullable, and MUST NOT contain duplicate members. Null membership uses the null equality rules in §5.1. Membership against the record universe is not a permitted expression construct in this pre-adoption corrected grammar. An expression attempting record-universe membership MUST fail closed as an unsupported construct or invalid syntax, using the applicable existing SRCVAL-EXEC-1.0 error category and deterministic expression location. Implementations MUST NOT silently reinterpret the record universe as a typed collection, infer candidate identity, or substitute a manifest summary.
 
-The existing §5.1 null-equality precedence is controlling. The existing §5.5 closed error vocabulary and standardized error-result format remain unchanged.
+No new error category is introduced. The existing 14-category closed vocabulary and §5.5 expression-location convention remain unchanged. The existing §5.1 null-equality precedence and §5.2 nullable literal-set behavior remain unchanged.
 
-## 3. Determinism and conformance
+## 3. Grammar and determinism
 
-Add the following sentence to the determinism paragraph in §5.5:
+The grammar correction removes record-universe membership from the permitted expression surface. All other constructs, precedence rules, binding rules, evaluation order, and determinism requirements remain unchanged.
 
-> For record-universe membership, the resolved universe is derived solely from the exact `records_head` snapshot in the determinism tuple; its canonical identifiers are compared in exact identifier form, and the universe is immutable for that evaluation.
+The document-control section of the adoption candidate MUST identify:
+- the predecessor grammar version;
+- the corrected grammar version assigned for this pre-adoption breaking correction;
+- the exact grammar change (record-universe membership removed; literal-set and typed-collection membership retained); and
+- the reason: the predecessor did not define an executable operand representation or membership identity, and the 1.0.4 execution contract did not define the construct.
 
-The existing determinism tuple remains unchanged:
-- execution-contract version;
-- grammar version;
-- records_head snapshot identifier/hash;
-- rule version; and
-- exact expression bytes.
+The determinism tuple remains the tuple defined in SRCVAL-1.0.4 §5.5, including the corrected grammar-version identifier and exact expression bytes.
 
-This amendment does not claim cross-implementation conformance. That requires two independently implemented engines to execute the same AT-25 corpus against the same immutable snapshots and produce byte-identical outputs and standardized errors.
+## 4. AT-25 fixture disposition
 
-## 4. AT-25 fixture additions
+The existing AT-25 fixtures E01–E12 remain unchanged. In particular:
+- E08 continues to cover null equality, inequality, ordered comparison, and nullable-set membership under §§5.1–5.2.
+- E11 continues to cover bare-string membership rejection and duplicate/mixed-type literal-set rejection.
+- E12 continues to cover standardized error output and expression location.
 
-The following fixture definitions are required. They are semantic test cases, not yet executable fixture records: the exact expression bytes and offsets remain blocked on recovery of the frozen grammar's record-universe operand spelling. No placeholder expression may be accepted as a passing fixture.
+Add one required negative fixture:
 
 | Fixture | Scenario | Expected result |
 |---|---|---|
-| AT-25-E13 | Exact string identifier exists in the record universe at the bound snapshot. | `true` |
-| AT-25-E14 | Well-formed string identifier does not exist in the record universe. | `false` |
-| AT-25-E15 | Candidate differs from an existing identifier only by case. | `false` |
-| AT-25-E16 | Candidate is explicit null. | `false` under §5.1 null-equality precedence |
-| AT-25-E17 | Candidate field is absent (MISSING). | `MISSING_FIELD` |
-| AT-25-E18 | Candidate is a non-null, non-string value. | `TYPE_MISMATCH` |
-| AT-25-E19 | Exact records_head cannot be resolved or a complete universe cannot be constructed. | `INVALID_COLLECTION`; no fallback |
-| AT-25-E20 | Same expression and candidate evaluated against two immutable snapshots, where the identifier is absent in the first and present in the second. | `false` against snapshot A; `true` against snapshot B |
+| AT-25-E13 | An expression attempts the removed record-universe membership construct using the exact legacy expression bytes recovered from the authoritative predecessor grammar or retained fixture corpus. | Fail closed with the applicable existing parse/unsupported-construct category and exact §5.5 expression_location. |
 
-Each executable fixture MUST record:
-- fixture identifier and fixture-corpus version;
-- exact records_head identifier/hash;
-- exact expression bytes (not a paraphrase);
-- grammar version and execution-contract version;
-- candidate field path and candidate type/value or MISSING state;
-- expected Boolean result or standardized error category;
-- expected expression_location for every error case; and
-- the minimal snapshot records necessary to establish the expected universe.
+The exact E13 expression bytes MUST be copied from an authoritative SRCVAL-1.0.2 parser, fixture, or other controlled grammar artifact. If no such artifact exists, the owner must record that absence and create a controlled negative grammar test against the complete corrected grammar; no guessed token spelling may be used.
 
-AT-25-E13 through E20 MUST be registered in the normative AT-25 corpus only after the exact grammar notation is confirmed and each expression and expected offset is byte-checked. Until then they remain pending fixture specifications.
+E13 is a proposed fixture definition, not an executed test. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
 
-## 5. Change-control disposition
+## 5. Change-control and migration
 
-This amendment is a pre-adoption correction to the SRCVAL-1.0.4 freeze candidate. It retains a construct expressly permitted by SRCVAL-1.0.2 §4.4 and pins its semantics. It does not silently remove or rename the construct.
+This is a pre-adoption breaking grammar correction expressly permitted as a disposition route by the F-12 review finding. It does not retroactively alter an adopted SRCVAL contract, because SRCVAL-1.0.4 remains an unadopted freeze candidate. The correction MUST be visible in the change register and document-control history; no historical source text or prior fixture record may be silently rewritten.
 
-The exact grammar notation is not reproduced in the available source text. The owner MUST resolve that lexical dependency before declaring the grammar unchanged. If the recovered authoritative grammar shows that implementing the clarification requires a new or altered production, that is a grammar change and MUST be routed under SRCVAL-1.0.2 §7(b), with the required versioning and re-approval consequences. No implementation may independently choose a spelling.
+Before adoption:
+1. Assign the corrected grammar-version identifier.
+2. Recover and preserve the exact legacy expression bytes if an authoritative parser/fixture exists.
+3. Register AT-25-E13 with exact bytes, expected error category, and expression offset.
+4. Regenerate any affected fixture vectors and record the supersession relationship.
+5. Confirm that no implementation or document still treats record-universe membership as permitted.
+6. Obtain human approval of the complete corrected package.
+
+No implementation test, regression-vector pass, cross-implementation pass, or adoption is implied by this amendment.
 
 ## 6. Closure record
 
