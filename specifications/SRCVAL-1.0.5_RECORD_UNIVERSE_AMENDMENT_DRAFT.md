@@ -5,7 +5,7 @@
 **Finding addressed:** F-3 residual / F-12.  
 **Predecessor:** PL-LOOM-SRCVAL-1.0.4.  
 **Normative authority unchanged:** PL-307 v1.0.  
-**Execution contract:** SRCVAL-EXEC-1.0 (unchanged by this semantic clarification).
+**Proposed execution contract:** SRCVAL-EXEC-1.0, subject to owner confirmation that the pre-adoption grammar correction does not require a new execution-contract version.
 
 ## 1. Purpose and bounded scope
 
@@ -72,11 +72,11 @@ No implementation test, regression-vector pass, cross-implementation pass, or ad
 
 | Closure layer | Current status | Evidence required |
 |---|---|---|
-| Semantic disposition of F-3 residual / F-12 | **Drafted; pending owner review** | Approval of the record-universe definition and null/MISSING/type semantics in this amendment |
-| Lexical grammar confirmation | **OPEN — blocking** | Authoritative frozen grammar production or parser/fixture artifact establishing exact operand notation |
-| Executable AT-25 registration | **OPEN — blocked by lexical confirmation** | E13–E20 with exact expression bytes, snapshot fixtures, expected results, and expression offsets |
-| Regression-vector conformance | **NOT RUN** | One implementation passes every retained AT-25 vector, including E13–E20 |
+| F-12 disposition choice | **Selected in draft: remove record-universe membership** | Human approval of the pre-adoption breaking-change correction |
+| Corrected grammar-version identifier | **OPEN — owner assignment required** | Version identifier recorded in document control and change register |
+| Legacy syntax / E13 | **OPEN — source artifact required** | Exact legacy expression bytes from an authoritative parser or fixture, or documented absence plus a controlled negative grammar test |
+| Regression-vector conformance | **NOT RUN** | One implementation passes every retained AT-25 vector, including E13 |
 | Cross-implementation conformance | **NOT RUN** | Two independent engines pass the same AT-25 corpus against identical snapshots with byte-identical outputs |
 | Adoption/freeze | **NOT AUTHORIZED** | Human adoption of the complete publication package |
 
-**No finding is marked fully closed by this draft.** F-12 remains open until the lexical dependency is resolved, the amendment is adopted through the controlled process, and the required fixture/conformance evidence is retained. Regression-vector and cross-implementation results must be reported separately.
+**F-12 has a proposed disposition, not closure.** The semantic choice is now explicit: remove the under-specified construct through a documented pre-adoption breaking grammar correction. The corrected grammar version, E13 fixture, implementation coverage, conformance evidence, and human adoption remain outstanding. Regression-vector and cross-implementation results must be reported separately.
