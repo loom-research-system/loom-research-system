@@ -21,7 +21,7 @@ This is a deliberate correction to the previously frozen grammar, not a claim th
 
 Replace the membership paragraph in SRCVAL-1.0.4 §5.2 with:
 
-> Membership is permitted only against a literal set or a typed collection of records. A bare string is not a collection for membership. Literal sets MUST contain one non-null declared type, may additionally contain the null literal only when the set is explicitly nullable, and MUST NOT contain duplicate members. Null membership uses the null equality rules in §5.1. Membership against the record universe is not a permitted expression construct in this pre-adoption corrected grammar. An expression attempting record-universe membership MUST fail closed with PARSE_INVALID_SYNTAX and the deterministic §5.5 expression_location, because the construct is absent from the corrected grammar. Implementations MUST NOT silently reinterpret the record universe as a typed collection, infer candidate identity, or substitute a manifest summary.
+> Membership is permitted only against a literal set or a typed collection. A bare string is not a collection for membership. Literal sets MUST contain one non-null declared type, may additionally contain the null literal only when the set is explicitly nullable, and MUST NOT contain duplicate members. Null membership uses the null equality rules in §5.1. Membership against the record universe is not a permitted expression construct in the corrected grammar. An attempted record-universe membership target MUST fail closed with INVALID_MEMBERSHIP_TARGET and the deterministic §5.5 expression_location at the first character of the rejected target token or field path. Implementations MUST NOT silently reinterpret the record universe as a typed collection, infer candidate identity, or substitute a manifest summary.
 
 No new error category is introduced. The existing 14-category closed vocabulary and §5.5 expression-location convention remain unchanged. The existing §5.1 null-equality precedence and §5.2 nullable literal-set behavior remain unchanged.
 
@@ -48,13 +48,21 @@ Add one required negative fixture:
 
 | Fixture | Scenario | Expected result |
 |---|---|---|
-| AT-25-E13 | An expression attempts the removed record-universe membership construct using the exact legacy expression bytes recovered from the authoritative predecessor grammar or retained fixture corpus. | Fail closed with PARSE_INVALID_SYNTAX and the exact §5.5 expression_location. |
+| AT-25-E13 | An expression attempts the removed record-universe membership construct using exact legacy expression bytes, if recoverable from an authoritative predecessor parser or retained fixture corpus. | Fail closed with INVALID_MEMBERSHIP_TARGET and the exact §5.5 expression_location. |
 
-The exact E13 expression bytes MUST be copied from an authoritative SRCVAL-1.0.2 parser, fixture, or other controlled grammar artifact. If no such artifact exists, the owner must record that absence and create a controlled negative grammar test against the complete corrected grammar; no guessed token spelling may be used.
+The available SRCVAL-1.0.2 text describes the record-universe operand but does not provide its executable token spelling or a concrete expression. The owner MUST search the authoritative parser and retained fixture corpus. If neither contains a recoverable expression, the owner MUST record that absence and must not invent a token spelling. E13 remains uninstantiable until the owner supplies an authoritative legacy expression or a controlled test artifact that identifies the exact rejected target representation and its byte-for-byte expression. A prose description alone is not an executable fixture.
 
 E13 is a proposed fixture definition, not an executed test. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
 
-## 5. Change-control and migration
+## 5. Change register and migration
+
+Add the following entry to the SRCVAL change register:
+
+| Register item | Prior condition | Correction | Status |
+|---|---|---|---|
+| F-12 / SRCVAL-1.0.5 (P1) | SRCVAL-1.0.2 §4.4 expressly listed membership against the record universe; SRCVAL-1.0.4 §5.2 did not define its execution semantics. | Remove record-universe membership from the corrected pre-adoption grammar; retain literal-set and typed-collection membership; reject the removed target with the existing `INVALID_MEMBERSHIP_TARGET` category; add AT-25-E13 once its exact legacy expression is authoritatively identified. | Draft correction; not adopted; E13 and conformance remain open. |
+
+## 6. Change-control and migration
 
 This is a pre-adoption breaking grammar correction expressly permitted as a disposition route by the F-12 review finding. It does not retroactively alter an adopted SRCVAL contract, because SRCVAL-1.0.4 remains an unadopted freeze candidate. The correction MUST be visible in the change register and document-control history; no historical source text or prior fixture record may be silently rewritten.
 
@@ -68,7 +76,7 @@ Before adoption:
 
 No implementation test, regression-vector pass, cross-implementation pass, or adoption is implied by this amendment.
 
-## 6. Closure record
+## 7. Closure record
 
 | Closure layer | Current status | Evidence required |
 |---|---|---|
