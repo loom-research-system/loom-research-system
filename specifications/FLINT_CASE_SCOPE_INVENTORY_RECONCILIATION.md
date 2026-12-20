@@ -83,3 +83,50 @@ The pre-adoption removal disposition in `SRCVAL-1.0.5_RECORD_UNIVERSE_AMENDMENT_
 | Historical reconstruction possible from inspected branch alone | No |
 
 **Conclusion:** The inspected branch does not provide the evidence needed to reconstruct the historical Flint case-scope inventory or validate the historical selection expressions. The correct repository state is to preserve this absence as an explicit finding, keep the related SRCVAL findings open, and distinguish any future newly generated inventory or fixture from historical evidence.
+
+
+## 8. Expanded search of Library materials, archives, and repository history
+
+A follow-up search was conducted after this note was first committed. It expanded beyond the PR #25 head tree to the available Project Loom Library materials, the retained SRCVAL correction-package archive, active repository branches, and selected historical repository commits.
+
+### 8.1 Normative and review documents located
+
+The Library contains the authoritative SRCVAL-1.0.2 PDF. Its §4.4 expressly permits set membership against literal sets or the record universe and states that a grammar or field-surface change is breaking under §7(b). The provision establishes the historical permission but does not specify an executable token spelling, candidate representation, or concrete expression.
+
+The Library also contains SRCVAL-1.0.4 and the RECON-1.1 actual-text review. SRCVAL-1.0.4 describes AT-25-E01 through E12 at scenario level and defines the standardized error vocabulary, including INVALID_MEMBERSHIP_TARGET. Those descriptions are not a stored executable fixture corpus: the inspected material does not provide a concrete record-universe membership expression, exact expression bytes, or a Flint-specific expression. The review document restates F-12 and the under-specification; it does not supply the missing expression.
+
+The retained `Project-Loom-SRCVAL-1.0.3-Correction-Package.zip` was materialized and inspected. It contains only `PL-LOOM-SRCVAL-1.0.3.docx` and `PL-LOOM-CCREV-1.0.2.docx`; it contains no parser source, executable AT-25 fixture corpus, or Flint inventory. The `Project_Loom_Case_Study_Recovery.zip` contains case-study Markdown and a recovery manifest, not SRCVAL parser/fixture materials or the Manifest §5 Flint inventory.
+
+### 8.2 Repository branches and historical commits inspected
+
+Recursive repository trees were inspected for the active branches available at the time of search: `main`, `fix/research-intake-validation`, `loom-research-system-patch-1`, `ontology/operationalization-v0-4`, and the two Dependabot branches. None contains a selection-expression parser, an executable AT-25 corpus, or a Manifest §5 Flint case-scope inventory. The PR #25 head contains the Flint artifact validator and ordinary repository tests, but no selection-expression implementation.
+
+Historical repository trees were also inspected at these commits:
+
+- `0331505322d0cff5860805e4b2e8221bfa23691c` — initial import of extracted Loom artifacts, schemas, validator, and case studies. It contains older generic adversarial YAML fixtures and validator modules, but no selection-expression parser, AT-25 corpus, or Flint inventory.
+- `742aad372fd8608c0cacd15e676eaa75dba23787` — Phase 1–3 memorialization of schemas, validator, fixtures, errata, and Manifest. Its test fixtures are the general claim/source/evidence/event adversarial fixtures; no AT-25 selection-expression corpus or Flint inventory is present.
+- `2cbe7b370e0331fcd3e0787a0893f8605f6ae54c` — Phase 6 commit describing the first real Flint artifact validation. The tree contains individual Flint claim, evidence, event, and source YAML records, but no Manifest §5 case-scope inventory or selection-expression implementation.
+
+The inspected historical `specifications/MANIFEST.yaml` at the initial import commit is a short predecessor artifact and does not contain the v1.0.1 §5 inventory object. The historical Flint artifact commit therefore does not establish that a Manifest-compliant inventory ever existed in that repository state.
+
+### 8.3 Search conclusion
+
+No authoritative parser implementation, executable AT-25 fixture corpus, original Flint selection expression, or historical Manifest §5 Flint inventory was recovered from the searched Library materials, retained correction archives, active branches, or inspected historical commits.
+
+This is a bounded negative finding, not proof that no external or unindexed project export exists. If another source is later supplied or found, its provenance and exact bytes must be checked before changing this conclusion.
+
+## 9. Controlled new negative fixture
+
+Because the search did not recover historical expression bytes, a new controlled negative grammar vector has been added at:
+
+`tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml`
+
+The vector uses the newly selected test-only sentinel target `record_universe` and the exact UTF-8 expression:
+
+`"CLM-FLINT-001" in record_universe`
+
+The rejected target begins at zero-based Unicode-scalar offset 19. The expected result under the proposed corrected grammar is `INVALID_MEMBERSHIP_TARGET` with `expression_location: 19`. The vector binds to the immutable repository snapshot `e8102ca5c6103138bd1b566dee102a1f777d89cb`.
+
+This vector is explicitly new and is not a recovered legacy expression, a claim that Flint used record-universe membership, or a demonstration that an implementation currently rejects it. No selection-expression parser was found in the inspected repository branches, so parser execution, regression-vector conformance, cross-implementation conformance, and G1-INV-01 operational demonstration remain NOT RUN.
+
+The SRCVAL-1.0.5 draft has been updated to point to this new vector and to distinguish the newly authored sentinel spelling from any historical syntax. The amendment remains a pre-adoption draft and F-3/F-12 remain open pending implementation, conformance, and human approval.
