@@ -44,15 +44,15 @@ The existing AT-25 fixtures E01–E12 remain unchanged. In particular:
 - E11 continues to cover bare-string membership rejection and duplicate/mixed-type literal-set rejection.
 - E12 continues to cover standardized error output and expression location.
 
-Add one required negative fixture, pending recovery of an executable legacy expression:
+Add one required negative fixture. The authoritative-source search did not recover an executable historical Flint expression or a parser/fixture implementation. A controlled **new** test spelling is therefore recorded without representing it as historical syntax:
 
-| Fixture | Scenario | Expected result |
-|---|---|---|
-| AT-25-E13 | An expression attempts the removed record-universe membership construct using exact legacy expression bytes, if recoverable from an authoritative predecessor parser or retained fixture corpus. | Fail closed with INVALID_MEMBERSHIP_TARGET and the exact §5.5 expression_location. |
+| Fixture | Exact expression | Rejected target | Expected result |
+|---|---|---|---|
+| AT-25-E13 | `"CLM-FLINT-001" in record_universe` | Newly selected test-only sentinel identifier `record_universe`; target begins at zero-based Unicode-scalar offset 19. | Fail closed with INVALID_MEMBERSHIP_TARGET and expression_location 19. |
 
-The available SRCVAL-1.0.2 text describes the record-universe operand but does not provide its executable token spelling or a concrete expression. The owner MUST search the authoritative parser and retained fixture corpus. If neither contains a recoverable expression, the owner MUST record that absence and must not invent a token spelling. E13 remains uninstantiable until the owner supplies an authoritative legacy expression or a controlled test artifact that identifies the exact rejected target representation and its byte-for-byte expression. A prose description alone is not an executable fixture.
+The byte-for-byte UTF-8 expression and test vector are stored at `tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml`. The sentinel spelling `record_universe` is newly selected for this controlled negative vector only. It is not claimed to be the lexical spelling used by the predecessor grammar or any historical Flint expression. The vector binds to the immutable snapshot `e8102ca5c6103138bd1b566dee102a1f777d89cb`.
 
-E13 is a proposed fixture definition, not an executed test. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
+E13 is a proposed, not-yet-executed fixture. It establishes a concrete rejection test for the corrected grammar; it does not recover the historical expression, prove that Flint used the construct, or establish G1-INV-01 operation. Parser execution, regression-vector conformance, and cross-implementation conformance remain NOT RUN. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
 
 ## 5. Change register and migration
 
@@ -68,11 +68,12 @@ This is a pre-adoption grammar correction governed by SRCVAL-1.0.2 §7's pre-ado
 
 Before adoption:
 1. Assign the corrected grammar-version identifier.
-2. Recover and preserve the exact legacy expression bytes if an authoritative parser/fixture exists.
-3. Register AT-25-E13 with exact bytes, expected error category, and expression offset.
-4. Regenerate any affected fixture vectors and record the supersession relationship.
-5. Confirm that no implementation or document still treats record-universe membership as permitted.
-6. Obtain human approval of the complete corrected package.
+2. Preserve the search record establishing that no authoritative historical expression or parser/fixture implementation was recovered in the inspected sources.
+3. Retain the newly authored AT-25-E13 vector as a new controlled negative test, not as historical evidence.
+4. Implement and execute E13; verify the exact error category and expression offset.
+5. Regenerate any affected fixture vectors and record the supersession relationship.
+6. Confirm that no implementation or document still treats record-universe membership as permitted.
+7. Obtain human approval of the complete corrected package.
 
 No implementation test, regression-vector pass, cross-implementation pass, or adoption is implied by this amendment.
 
@@ -82,7 +83,8 @@ No implementation test, regression-vector pass, cross-implementation pass, or ad
 |---|---|---|
 | F-12 disposition choice | **Selected in draft: remove record-universe membership** | Human approval of the pre-adoption grammar correction under §7 |
 | Corrected grammar-version identifier | **OPEN — owner assignment required** | Version identifier recorded in document control and change register |
-| Legacy syntax / E13 | **OPEN — source artifact required** | Exact legacy expression bytes from an authoritative parser or fixture, or documented absence plus a controlled negative grammar test |
+| Historical legacy syntax | **NOT RECOVERED in inspected sources** | Any later recovery must be independently preserved and reconciled; the present E13 is not historical syntax |
+| AT-25-E13 controlled negative vector | **DEFINED — NOT RUN** | Execute the exact new vector and verify INVALID_MEMBERSHIP_TARGET at offset 19 |
 | Regression-vector conformance | **NOT RUN** | One implementation passes every retained AT-25 vector, including E13 |
 | Cross-implementation conformance | **NOT RUN** | Two independent engines pass the same AT-25 corpus against identical snapshots with byte-identical outputs |
 | Adoption/freeze | **NOT AUTHORIZED** | Human adoption of the complete publication package |
