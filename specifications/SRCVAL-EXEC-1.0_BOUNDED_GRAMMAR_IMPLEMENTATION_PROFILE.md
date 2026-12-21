@@ -22,17 +22,19 @@ not_expr            = "not", not_expr | atom ;
 atom                = "(", expression, ")"
                     | quantifier
                     | value, comparison_operator, value
-                    | value, "in", membership_target ;
+                    | value, "in", membership_target
+                    | boolean_value ;
 quantifier          = ( "every" | "exists" ), "(", field_path, ",", expression, ")" ;
 comparison_operator = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
 membership_target   = field_path | literal_set ;
 literal_set         = [ "nullable" ], "{", literal, { ",", literal }, "}" ;
+boolean_value       = field_path | "true" | "false" ;
 value               = field_path | literal ;
 field_path          = identifier, { ".", identifier } ;
 literal             = string | integer | "true" | "false" | "null" ;
 ```
 
-not binds more tightly than and, which binds more tightly than or; equal-precedence binary operators associate left-to-right. Parentheses override precedence. A complete parse must consume EOF. Literal sets cannot be empty. Nested quantifiers are prohibited.
+not binds more tightly than and, which binds more tightly than or; equal-precedence binary operators associate left-to-right. Parentheses override precedence. A complete parse must consume EOF. A bare Boolean field path or Boolean literal may serve as a predicate; its resolved value must be an actual Boolean. Other bare values fail with TYPE_MISMATCH. Literal sets cannot be empty. Nested quantifiers are prohibited.
 
 ## 4. Operand and membership semantics
 
