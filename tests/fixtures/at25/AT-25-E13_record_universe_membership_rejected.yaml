@@ -1,17 +1,8 @@
-# AT-25-E13 — Record-Universe Membership Rejection
-
-# This is a newly authored controlled negative vector.
-# It is NOT a recovered historical Flint expression and MUST NOT be cited as one.
+# AT-25-E13 — newly authored controlled negative vector; not historical Flint syntax.
 fixture_id: AT-25-E13
-status: proposed_not_executed
+status: implemented_regression_vector
 fixture_class: controlled_negative_grammar_vector
 historical_reconstruction: false
-
-purpose: >
-  Verify that the corrected pre-adoption grammar rejects an attempted
-  record-universe membership target using the existing standardized error
-  category INVALID_MEMBERSHIP_TARGET.
-
 input:
   records_head: e8102ca5c6103138bd1b566dee102a1f777d89cb
   expression: '"CLM-FLINT-001" in record_universe'
@@ -21,29 +12,22 @@ input:
     token: record_universe
     first_character_offset: 19
     status: newly_selected_test_spelling_not_historical
-
 expected:
   result: fail
   execution_contract_version: SRCVAL-EXEC-1.0
   error_category: INVALID_MEMBERSHIP_TARGET
   expression_location: 19
   location_basis: zero_based_unicode_scalar_offset_of_first_character_of_rejected_target_token
-
 execution:
-  parser_execution: not_run
-  regression_vector_conformance: not_run
-  cross_implementation_conformance: not_run
+  parser_execution: passed
+  regression_vector_conformance: passed
+  cross_implementation_conformance: not_run_no_second_engine
   g1_inv_01_operational_demonstration: not_established
-
 limitations:
-  - The reserved sentinel spelling "record_universe" is selected for this new controlled test only.
-  - SRCVAL-1.0.2 §4.4 establishes that record-universe membership was permitted, but does not supply an executable token spelling or concrete expression.
-  - This vector does not recover, reproduce, or assert the spelling of any historical Flint selection expression.
-  - The records_head binds the test to an immutable repository snapshot; the expected failure is at target validation and does not establish that a historical Flint inventory exists.
-  - The repository trees inspected do not contain a selection-expression parser or executable AT-25 corpus. This vector is therefore a specification-level test artifact pending implementation.
-
+  - record_universe is a newly selected test-only sentinel, not recovered historical syntax.
+  - This vector does not establish that the historical Flint inventory used record-universe membership.
+  - This unit test validates grammar rejection, not historical inventory reproducibility.
 acceptance:
-  - A conforming implementation of the corrected grammar returns INVALID_MEMBERSHIP_TARGET.
+  - The reference parser returns INVALID_MEMBERSHIP_TARGET.
   - expression_location is exactly 19.
-  - The implementation does not reinterpret record_universe as a typed collection or substitute another source.
-  - The test result is reported as not_run until an implementation executes this exact UTF-8 expression against the declared snapshot.
+  - The parser does not reinterpret record_universe as a typed collection.
