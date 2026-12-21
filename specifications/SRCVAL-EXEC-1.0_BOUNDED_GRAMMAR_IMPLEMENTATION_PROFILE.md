@@ -1,0 +1,57 @@
+# SRCVAL-EXEC-1.0 — Bounded Grammar Implementation Profile (Draft)
+
+**Status:** Implementation profile for review; subordinate to the pre-adoption SRCVAL-1.0.5 draft. It does not adopt or freeze either instrument.
+
+## 1. Scope and exclusions
+
+The reference engine preserves SRCVAL-1.0.4 §§5.1–5.5: MISSING differs from null; comparisons are type-strict; strings compare by exact Unicode scalar sequence; integers are signed 64-bit; unary minus is part of an integer literal; strings use JSON escaping; precedence is fixed; quantifier predicates see only the bound item; quantifier evaluation is strict/exhaustive; collections iterate by ascending UTF-8 identifier order; and errors fail closed.
+
+Excluded: arithmetic, floating point, indexing, aggregation, arbitrary function calls, dynamic lookup, external/environment/filesystem access, implicit coercion, nested quantifiers, and record-universe membership. No Python eval/exec is used.
+
+## 2. Lexical rules
+
+Offsets are zero-based Unicode-scalar offsets into the decoded expression. Whitespace outside strings is insignificant. Strings use JSON escaping and preserve decoded content. Integers are 0, a nonzero digit followed by digits, or - followed by one of those forms; values must fit signed 64-bit. Identifiers match [A-Za-z_][A-Za-z0-9_]*; field paths are dot-separated identifiers. Case-sensitive keywords: and, or, not, in, every, exists, true, false, null, nullable. Operators: ==, !=, <, <=, >, >=. Punctuation: (, ), {, }, comma, dot.
+
+## 3. Grammar (EBNF)
+
+```ebnf
+expression          = or_expr ;
+or_expr             = and_expr, { "or", and_expr } ;
+and_expr            = not_expr, { "and", not_expr } ;
+not_expr            = "not", not_expr | atom ;
+atom                = "(", expression, ")"
+                    | quantifier
+                    | value, comparison_operator, value
+                    | value, "in", membership_target ;
+quantifier          = ( "every" | "exists" ), "(", field_path, ",", expression, ")" ;
+comparison_operator = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+membership_target   = field_path | literal_set ;
+literal_set         = [ "nullable" ], "{", literal, { ",", literal }, "}" ;
+value               = field_path | literal ;
+field_path          = identifier, { ".", identifier } ;
+literal             = string | integer | "true" | "false" | "null" ;
+```
+
+not binds more tightly than and, which binds more tightly than or; equal-precedence binary operators associate left-to-right. Parentheses override precedence. A complete parse must consume EOF. Literal sets cannot be empty. Nested quantifiers are prohibited.
+
+## 4. Operand and membership semantics
+
+Field paths resolve against the immutable root snapshot; inside a quantifier predicate, the current record is the sole visible context. Missing path components raise MISSING_FIELD, never null or false.
+
+A literal set has one non-null declared scalar type; null may appear only when the set is prefixed by nullable, e.g. nullable{1, null}. A nullable set must contain at least one non-null value. Duplicate members and mixed non-null types are rejected. A field-path membership target must resolve to a typed array; a bare string is not a collection. Mixed-type arrays fail. The exact bare target record_universe is rejected during parsing as INVALID_MEMBERSHIP_TARGET; its location is the first character of that target token.
+
+Null equality follows SRCVAL-1.0.4 §5.1. Ordered comparisons involving null fail. Non-null comparisons require identical scalar types; ordering is supported only for integers and strings. No normalization or coercion occurs.
+
+## 5. Evaluation and determinism
+
+Evaluation is depth-first, left-to-right. and and or evaluate both operands even if the left operand decides the Boolean result. every and exists evaluate every record in ascending UTF-8 byte order of string id, even after a decisive result; the first error in that traversal is primary. every([]) is true; exists([]) is false. Missing or null quantifier collections are errors. Quantifier predicates and Boolean operators require actual Booleans. Nested quantifiers are prohibited.
+
+## 6. Standardized errors and locations
+
+Only the closed SRCVAL-EXEC-1.0 vocabulary is emitted: PARSE_INVALID_TOKEN, PARSE_INVALID_SYNTAX, PARSE_INVALID_ESCAPE, PARSE_TRAILING_TOKEN, MISSING_FIELD, TYPE_MISMATCH, NULL_ORDERED_COMPARISON, INVALID_COLLECTION, INVALID_MEMBERSHIP_TARGET, INVALID_SET_MEMBER, DUPLICATE_SET_MEMBER, INTEGER_OUT_OF_RANGE, QUANTIFIER_NESTED, and UNSUPPORTED_CONSTRUCT. No engine-specific category is introduced.
+
+expression_location is the zero-based Unicode-scalar offset of the first character of the token where the error is detected; for a field path, it is the first character of that path. INVALID_MEMBERSHIP_TARGET points to the first character of the rejected target, not the in operator, preceding whitespace, or expression end. E13 therefore requires INVALID_MEMBERSHIP_TARGET@19. Standardized error output includes execution_contract_version, error_category, and expression_location.
+
+## 7. Implementation and conformance status
+
+The Python engine is one implementation. Its unit suite and E13 establish regression-vector conformance only for the covered vectors. The complete executable E01–E12 corpus is not present in this repository. No second independent engine is present, so cross-implementation conformance is NOT RUN. This profile remains a review draft: it does not assign the corrected grammar version, authorize adoption, reconstruct historical Flint syntax, or demonstrate G1-INV-01 operation.
