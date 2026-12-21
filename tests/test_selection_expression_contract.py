@@ -24,7 +24,7 @@ class SelectionExpressionContractTests(unittest.TestCase):
 
     def test_boolean_literals_and_unary_not(self):
         self.assertTrue(evaluate_expression("true", {}))
-        self.assertFalse(evaluate_expression("not false", {}))
+        self.assertTrue(evaluate_expression("not false", {}))
         self.assertTrue(evaluate_expression("not (disabled or false)", {"disabled": False}))
 
     def test_all_comparison_operators(self):
