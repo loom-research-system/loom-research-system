@@ -139,3 +139,18 @@ A bounded Python reference parser/evaluator has now been added in `loom_validato
 The newly authored E13 expression was run through the registered test runner. Result: `INVALID_MEMBERSHIP_TARGET` at offset `19`, as expected. The local reference suite passed 16 tests. The E13 result is one-engine regression evidence only; no second independent implementation is present, so cross-implementation conformance remains NOT RUN. The complete AT-25 E01–E12 executable corpus is not present in the repository, so full AT-25 regression conformance is not claimed. G1-INV-01 operational demonstration remains not established.
 
 This implementation does not alter the historical evidence finding: the sentinel `record_universe` and E13 expression are newly authored, not recovered Flint syntax. F-3/F-12 remain open pending grammar-version assignment, owner review, complete corpus coverage, cross-engine conformance, and human approval. The amendment remains PRE-ADOPTION DRAFT.
+
+
+### 10.1 Repository CI result
+
+The Research Pipeline Tests workflow was run against the updated PR head (run #62, commit `1b72ed7c40d505e47f16367235221665573e9d58`):
+
+- Repository unit-test step: **PASS**.
+- AT-25-E13 runner: **PASS**.
+- Complete research repository validator: **PASS**.
+- Persisted inquiry/plan record validation: **FAIL**, because the repository tree contains no JSON records under either `research/inquiries/` or `research/plans/`; the validator is intentionally non-vacuous and refuses an empty-record pass.
+- Overall workflow: **FAIL** solely at the persisted inquiry/plan record gate.
+
+This unrelated persisted-record gate was not bypassed and no placeholder inquiry or plan was fabricated. The selection-expression implementation and E13 checks passed in CI. The full AT-25 E01–E12 corpus and a second independent engine remain unavailable, so neither complete AT-25 regression conformance nor cross-implementation conformance is claimed.
+
+Workflow run: https://github.com/loom-research-system/loom-research-system/actions/runs/50758055891
