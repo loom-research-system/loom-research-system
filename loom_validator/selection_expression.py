@@ -187,10 +187,26 @@ def evaluate(node: Node, snapshot: dict[str, Any]) -> bool:
                 raise SelectionExpressionError("TYPE_MISMATCH", n.location, "Boolean expression requires Boolean value")
             return v
         if n.kind == "compare":
-            a = _value(n.children[0], context); b = _value(n.children[1], context)
+            first_error = None
+            try: a = _value(n.children[0], context)
+            except SelectionExpressionError as exc: first_error, a = exc, None
+            try: b = _value(n.children[1], context)
+            except SelectionExpressionError as exc:
+                if first_error is None: first_error = exc
+                b = None
+            if first_error is not None: raise first_error
             return _compare(n.value, a, b, n.location)
         if n.kind == "membership":
-            candidate, target = _value(n.children[0], context), n.children[1]
+            first_error = None
+            try: candidate = _value(n.children[0], context)
+            except SelectionExpressionError as exc: first_error, candidate = exc, None
+            target = n.children[1]
+            try:
+                members_or_target = None if target.kind in ("set", "nullable_set") else _value(target, context)
+            except SelectionExpressionError as exc:
+                if first_error is None: first_error = exc
+                members_or_target = None
+            if first_error is not None: raise first_error
             if target.kind in ("set", "nullable_set"):
                 members = [_value(x, context) for x in target.children]
                 if not members: raise SelectionExpressionError("INVALID_SET_MEMBER", target.location, "literal set cannot be empty")
@@ -204,7 +220,7 @@ def evaluate(node: Node, snapshot: dict[str, Any]) -> bool:
                 if len({(type(x).__name__, repr(x)) for x in members}) != len(members):
                     raise SelectionExpressionError("DUPLICATE_SET_MEMBER", target.location, "literal set has duplicates")
             else:
-                members = _value(target, context)
+                members = members_or_target
                 if not isinstance(members, (list, tuple)):
                     raise SelectionExpressionError("INVALID_MEMBERSHIP_TARGET", target.location, "target must be literal set or typed collection")
                 if len({_type(x) for x in members if x is not None}) > 1:
