@@ -83,7 +83,7 @@ class SelectionExpressionContractTests(unittest.TestCase):
             '"x" in record_universe',
             {},
             "INVALID_MEMBERSHIP_TARGET",
-            8,
+            7,
         )
 
     def test_missing_null_and_ordered_comparison_are_distinct(self):
