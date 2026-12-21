@@ -27,7 +27,7 @@ No new error category is introduced. The existing 14-category closed vocabulary 
 
 ## 3. Grammar and determinism
 
-The grammar correction removes record-universe membership from the permitted expression surface. All other constructs, precedence rules, binding rules, evaluation order, and determinism requirements remain unchanged.
+The grammar correction removes record-universe membership from the permitted expression surface. The complete bounded implementation profile, including EBNF, tokenization, operand forms, precedence, type/null semantics, quantifier rules, evaluation order, and location rules, is recorded in `SRCVAL-EXEC-1.0_BOUNDED_GRAMMAR_IMPLEMENTATION_PROFILE.md`. The profile is an implementation proposal subordinate to this pre-adoption draft; it does not assign the corrected grammar-version identifier or authorize adoption. The reference parser is implemented as a separate module at `loom_validator/selection_expression.py` without dynamic evaluation. The profile's newly explicit grammar productions are subject to SRCVAL owner review before normative incorporation.
 
 The document-control section of the adoption candidate MUST identify:
 - the predecessor grammar version;
@@ -52,7 +52,7 @@ Add one required negative fixture. The authoritative-source search did not recov
 
 The byte-for-byte UTF-8 expression and test vector are stored at `tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml`. The sentinel spelling `record_universe` is newly selected for this controlled negative vector only. It is not claimed to be the lexical spelling used by the predecessor grammar or any historical Flint expression. The vector binds to the immutable snapshot `e8102ca5c6103138bd1b566dee102a1f777d89cb`.
 
-E13 is a proposed, not-yet-executed fixture. It establishes a concrete rejection test for the corrected grammar; it does not recover the historical expression, prove that Flint used the construct, or establish G1-INV-01 operation. Parser execution, regression-vector conformance, and cross-implementation conformance remain NOT RUN. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
+E13 has been executed against the reference parser. The observed standardized result is `{"execution_contract_version":"SRCVAL-EXEC-1.0","error_category":"INVALID_MEMBERSHIP_TARGET","expression_location":19}`. This establishes one-engine regression-vector conformance for E13 only; it does not recover the historical expression, prove that Flint used the construct, establish conformance for the full E01–E12 corpus, or demonstrate G1-INV-01 operation. Cross-implementation conformance remains NOT RUN because no second independent engine is present. AT-25-E14–E20 from the superseded draft are withdrawn; they tested an unadopted semantic design and MUST NOT be registered.
 
 ## 5. Change register and migration
 
@@ -60,7 +60,7 @@ Add the following entry to the SRCVAL change register:
 
 | Register item | Prior condition | Correction | Status |
 |---|---|---|---|
-| F-12 / SRCVAL-1.0.5 (P1) | SRCVAL-1.0.2 §4.4 expressly listed membership against the record universe; SRCVAL-1.0.4 §5.2 did not define its execution semantics. | Remove record-universe membership from the corrected pre-adoption grammar; retain literal-set and typed-collection membership; reject the removed target with the existing `INVALID_MEMBERSHIP_TARGET` category; add AT-25-E13 once its exact legacy expression is authoritatively identified. | Draft correction; not adopted; E13 and conformance remain open. |
+| F-12 / SRCVAL-1.0.5 (P1) | SRCVAL-1.0.2 §4.4 expressly listed membership against the record universe; SRCVAL-1.0.4 §5.2 did not define its execution semantics. | Remove record-universe membership from the corrected pre-adoption grammar; retain literal-set and typed-collection membership; reject the removed target with the existing `INVALID_MEMBERSHIP_TARGET` category; add AT-25-E13 as a newly authored controlled negative vector; do not represent it as legacy syntax. | Draft correction; not adopted; E13 passes one-engine regression; full AT-25 and cross-engine conformance remain open. |
 
 ## 6. Change-control and migration
 
@@ -70,7 +70,7 @@ Before adoption:
 1. Assign the corrected grammar-version identifier.
 2. Preserve the search record establishing that no authoritative historical expression or parser/fixture implementation was recovered in the inspected sources.
 3. Retain the newly authored AT-25-E13 vector as a new controlled negative test, not as historical evidence.
-4. Implement and execute E13; verify the exact error category and expression offset.
+4. Preserve the E13 one-engine result; run the complete AT-25 corpus when E01–E12 executable vectors are available; obtain an independent second implementation for cross-engine conformance.
 5. Regenerate any affected fixture vectors and record the supersession relationship.
 6. Confirm that no implementation or document still treats record-universe membership as permitted.
 7. Obtain human approval of the complete corrected package.
@@ -84,9 +84,9 @@ No implementation test, regression-vector pass, cross-implementation pass, or ad
 | F-12 disposition choice | **Selected in draft: remove record-universe membership** | Human approval of the pre-adoption grammar correction under §7 |
 | Corrected grammar-version identifier | **OPEN — owner assignment required** | Version identifier recorded in document control and change register |
 | Historical legacy syntax | **NOT RECOVERED in inspected sources** | Any later recovery must be independently preserved and reconciled; the present E13 is not historical syntax |
-| AT-25-E13 controlled negative vector | **DEFINED — NOT RUN** | Execute the exact new vector and verify INVALID_MEMBERSHIP_TARGET at offset 19 |
-| Regression-vector conformance | **NOT RUN** | One implementation passes every retained AT-25 vector, including E13 |
+| AT-25-E13 controlled negative vector | **PASS — one reference implementation** | Retain exact standardized result and CI evidence; no historical syntax claim |
+| Regression-vector conformance | **PARTIAL — E13 only** | Execute all retained AT-25 E01–E13 vectors; E01–E12 executable corpus is not present in this repository |
 | Cross-implementation conformance | **NOT RUN** | Two independent engines pass the same AT-25 corpus against identical snapshots with byte-identical outputs |
 | Adoption/freeze | **NOT AUTHORIZED** | Human adoption of the complete publication package |
 
-**F-12 has a proposed disposition, not closure.** The semantic choice is now explicit: remove the under-specified construct through a documented pre-adoption breaking grammar correction. The corrected grammar version, E13 fixture, implementation coverage, conformance evidence, and human adoption remain outstanding. Regression-vector and cross-implementation results must be reported separately.
+**F-12 has a proposed disposition, not closure.** The semantic choice is now explicit: remove the under-specified construct through a documented pre-adoption breaking grammar correction. The corrected grammar-version identifier, owner review of the implementation profile, full E01–E13 regression corpus, independent second engine, and human adoption remain outstanding. E13 alone passes against the Python reference implementation. Regression-vector and cross-implementation results must be reported separately.
