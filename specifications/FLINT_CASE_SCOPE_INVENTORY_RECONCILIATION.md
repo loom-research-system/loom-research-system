@@ -130,3 +130,12 @@ The rejected target begins at zero-based Unicode-scalar offset 19. The expected 
 This vector is explicitly new and is not a recovered legacy expression, a claim that Flint used record-universe membership, or a demonstration that an implementation currently rejects it. No selection-expression parser was found in the inspected repository branches, so parser execution, regression-vector conformance, cross-implementation conformance, and G1-INV-01 operational demonstration remain NOT RUN.
 
 The SRCVAL-1.0.5 draft has been updated to point to this new vector and to distinguish the newly authored sentinel spelling from any historical syntax. The amendment remains a pre-adoption draft and F-3/F-12 remain open pending implementation, conformance, and human approval.
+
+
+## 10. Reference parser implementation and E13 execution
+
+A bounded Python reference parser/evaluator has now been added in `loom_validator/selection_expression.py`, with its proposed EBNF and semantic profile in `specifications/SRCVAL-EXEC-1.0_BOUNDED_GRAMMAR_IMPLEMENTATION_PROFILE.md`. The implementation uses an explicit tokenizer, recursive-descent parser, typed evaluator, immutable input mapping, and no Python `eval` or `exec`. It enforces the closed SRCVAL-EXEC-1.0 error-category vocabulary and reports zero-based Unicode-scalar offsets.
+
+The newly authored E13 expression was run through the registered test runner. Result: `INVALID_MEMBERSHIP_TARGET` at offset `19`, as expected. The local reference suite passed 16 tests. The E13 result is one-engine regression evidence only; no second independent implementation is present, so cross-implementation conformance remains NOT RUN. The complete AT-25 E01–E12 executable corpus is not present in the repository, so full AT-25 regression conformance is not claimed. G1-INV-01 operational demonstration remains not established.
+
+This implementation does not alter the historical evidence finding: the sentinel `record_universe` and E13 expression are newly authored, not recovered Flint syntax. F-3/F-12 remain open pending grammar-version assignment, owner review, complete corpus coverage, cross-engine conformance, and human approval. The amendment remains PRE-ADOPTION DRAFT.
