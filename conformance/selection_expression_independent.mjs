@@ -68,12 +68,25 @@ function lex(source) {
       let q = p + 1, escaped = false, closed = false;
       while (q < chars.length) {
         const c = chars[q];
-        if (escaped) { escaped = false; q++; continue; }
-        if (c === "\\") { escaped = true; q++; continue; }
+        if (c === "\\") {
+          const slash = q;
+          const next = chars[q + 1];
+          if (next === undefined) fault("PARSE_INVALID_ESCAPE", slash, "incomplete JSON escape");
+          if ('"\\/bfnrt'.includes(next)) { q += 2; continue; }
+          if (next === "u") {
+            const digits = chars.slice(q + 2, q + 6);
+            if (digits.length !== 4 || digits.some(d => !/[0-9A-Fa-f]/.test(d))) {
+              fault("PARSE_INVALID_ESCAPE", slash, "invalid Unicode escape");
+            }
+            q += 6; continue;
+          }
+          fault("PARSE_INVALID_ESCAPE", slash, "invalid JSON escape");
+        }
         if (c === '"') { q++; closed = true; break; }
+        if (c.codePointAt(0) < 0x20) fault("PARSE_INVALID_ESCAPE", q, "unescaped control character");
         q++;
       }
-      if (!closed) fault("PARSE_INVALID_ESCAPE", start, "unterminated JSON string");
+      if (!closed) fault("PARSE_INVALID_ESCAPE", chars.length, "unterminated JSON string");
       const raw = chars.slice(p, q).join("");
       let value;
       try { value = JSON.parse(raw); }
@@ -260,9 +273,9 @@ function run(tree, root) {
       const records=resolve(n.v,root,n.a);
       if(!Array.isArray(records))fault("INVALID_COLLECTION",n.a,"quantifier target is not an array");
       const ordered=[...records].sort((a,b)=>{
-        const ai=a&&typeof a.id==="string"?a.id:"\uFFFF";
-        const bi=b&&typeof b.id==="string"?b.id:"\uFFFF";
-        return utf8Compare(ai,bi);
+        const av=!!(a && typeof a.id==="string"), bv=!!(b && typeof b.id==="string");
+        if(av!==bv) return av ? -1 : 1;
+        return av ? utf8Compare(a.id,b.id) : 0;
       });
       const results=[]; let first;
       for(const record of ordered) {
