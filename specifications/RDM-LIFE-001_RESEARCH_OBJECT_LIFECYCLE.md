@@ -88,7 +88,7 @@ An Artifact identifies the output bytes, media type, version, content hash, size
 7. **Lifecycle validation:** transitions, approval authority, required Event/Review presence, immutability and supersession are valid.
 8. **Publication closure:** Artifact dependencies match the Manifest and the release package; G1/S9 rules remain governing.
 
-The current `rdm_v1.py` implements schema, reference, basic case, Event target and Event sequence checks for a supplied in-memory graph. It does not yet implement hash recomputation, filesystem closure, lifecycle authorization, complete temporal rules, cycle policy, or Manifest/G1/S9 verification. Those remain explicit implementation work, not assumed behavior.
+The current `rdm_v1.py` implements schema, typed-reference, basic case-boundary, Event target and sequence checks; verifies declared original-source and capture-hash agreement; checks Evidence source version, retrieval and preservation eligibility; and applies selected timestamp-order checks to a supplied in-memory graph. It does not yet recompute hashes from filesystem bytes, establish filesystem closure, enforce full lifecycle authorization or PL-307 transitions, implement a complete cycle policy, or verify Manifest/G1/S9 closure. Those remain explicit implementation work, not assumed behavior.
 
 ## 9. Fixture boundary
 
