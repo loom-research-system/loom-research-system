@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Diagnostic",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "ontology_concept_id",
+    "thesis",
+    "supporting_claims",
+    "epistemic_status",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DIAG-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "diagnostic"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "ontology_concept_id": {
+      "type": "string",
+      "pattern": "^PL-[0-9]{3,}$"
+    },
+    "thesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supporting_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "materiality"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+          },
+          "materiality": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "epistemic_status": {
+      "enum": [
+        "proposed",
+        "unknown",
+        "unresolved",
+        "contested",
+        "supported",
+        "known"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "under_review",
+        "system_flagged_for_review",
+        "completed"
+      ]
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^DIAG-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}
