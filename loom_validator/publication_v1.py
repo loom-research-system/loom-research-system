@@ -404,7 +404,7 @@ def validate_manifest_inventory(
         if manifest.get(field, []) != expected:
             errors.append(f"G1-MAN-01: {field} does not declare the rendered Claim set with epistemic_status={epistemic_value}")
 
-    expected_case_counts = _scope_counts(claim_ids, by_id)
+    expected_case_counts = _scope_counts(inventory_claim_ids, by_id)
     expected_rendered_counts = _scope_counts(rendered_ids, by_id)
     if manifest.get("case_scope_summary") != expected_case_counts:
         errors.append("G1-INV-01: case_scope_summary differs from recomputed Claim epistemic-status counts")
@@ -486,13 +486,13 @@ def validate_release_integrity(
     approval_ref = integrity.get("approval_event_ref")
     if approval_event.get("event_id") != approval_ref:
         errors.append("G1-REL-01: approval_event_ref does not resolve to supplied approval event")
+    if approval_event.get("approved_manifest_hash") != integrity.get("manifest_hash"):
+        errors.append("G1-REL-01: approval event approved_manifest_hash differs from release Manifest hash")
+    if approval_event.get("approved_final_artifact_hash") != integrity.get("final_artifact_hash"):
+        errors.append("G1-REL-01: approval event approved_final_artifact_hash differs from released Artifact hash")
     if manifest.get("release_class") == "m7_public":
         if approval_event.get("event_type") != "editorial_approval":
             errors.append("G1-REL-01: m7_public approval_event_ref does not identify an editorial_approval event")
-        if approval_event.get("approved_manifest_hash") != integrity.get("manifest_hash"):
-            errors.append("G1-REL-01: approval event approved_manifest_hash differs from release Manifest hash")
-        if approval_event.get("approved_final_artifact_hash") != integrity.get("final_artifact_hash"):
-            errors.append("G1-REL-01: approval event approved_final_artifact_hash differs from released Artifact hash")
 
     if manifest.get("release_class") == "m7_public":
         receipt = reviewer_package_custody_receipt
