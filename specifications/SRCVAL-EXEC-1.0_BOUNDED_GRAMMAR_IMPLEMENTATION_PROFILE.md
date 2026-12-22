@@ -10,7 +10,7 @@ Excluded: arithmetic, floating point, indexing, aggregation, arbitrary function 
 
 ## 2. Lexical rules
 
-Offsets are zero-based Unicode-scalar offsets into the decoded expression. Whitespace outside strings is insignificant. Strings use JSON escaping and preserve decoded content. Integers are 0, a nonzero digit followed by digits, or - followed by one of those forms; values must fit signed 64-bit. Identifiers match [A-Za-z_][A-Za-z0-9_]*; field paths are dot-separated identifiers. Case-sensitive keywords: and, or, not, in, every, exists, true, false, null, nullable. Operators: ==, !=, <, <=, >, >=. Punctuation: (, ), {, }, comma, dot.
+Offsets are zero-based Unicode-scalar offsets into the decoded expression. Whitespace outside strings is insignificant. Strings use JSON escaping and preserve decoded content only when every decoded character is a Unicode scalar value; unpaired UTF-16 surrogate escapes are rejected as PARSE_INVALID_ESCAPE. Valid surrogate pairs decode to their corresponding scalar value. Integers are 0, a nonzero digit followed by digits, or - followed by one of those forms; values must fit signed 64-bit. Identifiers match [A-Za-z_][A-Za-z0-9_]*; field paths are dot-separated identifiers. Case-sensitive keywords: and, or, not, in, every, exists, true, false, null, nullable. Operators: ==, !=, <, <=, >, >=. Punctuation: (, ), {, }, comma, dot.
 
 ## 3. Grammar (EBNF)
 
