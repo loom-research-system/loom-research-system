@@ -160,6 +160,66 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
                 errors.append(f"{object_id}: invalid Review timestamp")
         if kind == "artifact" and record.get("publication_status") == "published" and not record.get("published_at"):
             errors.append(f"{object_id}: published Artifact requires published_at")
+        if kind == "review":
+            reviewer = by_id.get(record.get("reviewer_id"))
+            if reviewer is not None and reviewer.get("actor_kind") != "human":
+                errors.append(f"{object_id}: Review reviewer must be a human Actor")
+            if record.get("review_type") == "external_adversarial" and reviewer is not None:
+                if reviewer.get("independence_classification") != "external":
+                    errors.append(f"{object_id}: external adversarial Review requires an externally independent reviewer")
+            approval_event = by_id.get(record.get("approval_event_id"))
+            if approval_event is not None and (
+                approval_event.get("target_object_id") != object_id
+                or approval_event.get("target_object_type") != "review"
+            ):
+                errors.append(f"{object_id}: approval_event_id must target this Review")
+        if kind == "artifact" and record.get("publication_status") in {"approved", "published"}:
+            review = by_id.get(record.get("approval_review_id"))
+            if review is None:
+                errors.append(f"{object_id}: approved/published Artifact requires a resolvable approval Review")
+            elif object_id not in review.get("target_object_ids", []) or review.get("disposition") not in {"approved", "approved_with_conditions"}:
+                errors.append(f"{object_id}: approval Review must target this Artifact and have an approving disposition")
+            approval_event = by_id.get(record.get("approval_event_id"))
+            if approval_event is None:
+                errors.append(f"{object_id}: approved/published Artifact requires a resolvable approval Event")
+            elif approval_event.get("target_object_id") != object_id or approval_event.get("target_object_type") != "artifact":
+                errors.append(f"{object_id}: approval Event must target this Artifact")
+            elif by_id.get(approval_event.get("actor_id"), {}).get("actor_kind") != "human":
+                errors.append(f"{object_id}: Artifact approval Event must be performed by a human Actor")
+        if kind == "correction":
+            authorized = by_id.get(record.get("authorized_by"))
+            if authorized is not None and authorized.get("actor_kind") != "human":
+                errors.append(f"{object_id}: Correction authorized_by must be a human Actor")
+            target = by_id.get(record.get("target_object_id"))
+            replacement = by_id.get(record.get("replacement_object_id"))
+            if target is not None and replacement is not None and target.get("type") != replacement.get("type"):
+                errors.append(f"{object_id}: Correction replacement must have the same object type as its target")
+            if record.get("correction_kind") == "supersession" and replacement is None:
+                errors.append(f"{object_id}: supersession Correction requires a resolvable replacement object")
+            review = by_id.get(record.get("approval_review_id"))
+            if review is not None and (
+                object_id not in review.get("target_object_ids", [])
+                or review.get("disposition") not in {"approved", "approved_with_conditions"}
+            ):
+                errors.append(f"{object_id}: Correction approval Review must target this Correction and have an approving disposition")
+            approval_event = by_id.get(record.get("approval_event_id"))
+            if approval_event is not None and (
+                approval_event.get("target_object_id") != object_id
+                or approval_event.get("target_object_type") != "correction"
+            ):
+                errors.append(f"{object_id}: Correction approval Event must target this Correction")
+        if kind == "event":
+            action = str(record.get("action", "")).lower()
+            if any(term in action for term in ("promot", "demot", "approv", "publish", "correct", "retract", "withdraw")):
+                actor = by_id.get(record.get("actor_id"))
+                if actor is not None and actor.get("actor_kind") != "human":
+                    errors.append(f"{object_id}: {action!r} Event requires a human Actor")
+        superseded_id = record.get("supersedes")
+        if superseded_id:
+            predecessor = by_id.get(superseded_id)
+            if predecessor is not None:
+                if record.get("record_version", 0) <= predecessor.get("record_version", 0):
+                    errors.append(f"{object_id}: superseding record_version must exceed predecessor record_version")
         for field, expected_kind, is_array in REFERENCE_FIELDS.get(kind, []):
             values = record.get(field)
             if values is None:
@@ -195,6 +255,22 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
                 actual = target.get("type")
                 if actual != expected:
                     errors.append(f"{object_id}: target_object_type {expected!r} does not match target type {actual!r}")
+
+    # A record may supersede an earlier record, but supersession chains must be acyclic.
+    supersession_edges = {
+        object_id: record.get("supersedes")
+        for object_id, record in by_id.items()
+        if isinstance(record.get("supersedes"), str)
+    }
+    for start_id in supersession_edges:
+        visited: set[str] = set()
+        current = start_id
+        while current in supersession_edges:
+            if current in visited:
+                errors.append(f"{start_id}: supersession cycle detected")
+                break
+            visited.add(current)
+            current = supersession_edges[current]
 
     seen_sequences: set[tuple[str, int]] = set()
     for record in by_id.values():
