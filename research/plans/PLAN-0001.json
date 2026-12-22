@@ -60,9 +60,13 @@
       "evidence_target": "Independent implementation identity and version, reproducible execution procedure, complete shared vector set, and machine-comparable results.",
       "suggested_sources": [
         "SRCVAL-EXEC-1.0 conformance vectors",
-        "independent implementation report"
+        "independent implementation report",
+        "conformance/selection_expression_independent.mjs",
+        "scripts/run_selection_expression_crosscheck.mjs",
+        "scripts/selection_expression_python_oracle.py",
+        "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md"
       ],
-      "status": "pending"
+      "status": "active"
     }
   ],
   "stopping_conditions": [
@@ -75,11 +79,11 @@
   "unresolved_questions": [
     "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
-    "What independent implementation will be used for cross-implementation conformance, and who will attest to its independence?",
     "Does the newly authored owner-authorized E01–E12 replacement suite pass on the resulting branch commit, and do the vectors require correction after CI?",
-    "What independent implementation will execute the same approved vector set, and who will attest to its independence?"
+    "Does the expanded cross-engine CI run pass with E13 included and with exact error-category/location parity?",
+    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T03:00:00Z"
+  "updated": "2026-12-22T05:10:00Z"
 }
