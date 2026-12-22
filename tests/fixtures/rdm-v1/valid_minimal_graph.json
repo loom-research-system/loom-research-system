@@ -92,7 +92,9 @@
           "limitations": []
         }
       ],
-      "limitations": []
+      "limitations": [],
+      "inspection_method": "direct_file_review",
+      "evidence_eligible": true
     }
   },
   "evidence": {
