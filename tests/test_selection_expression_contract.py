@@ -95,6 +95,9 @@ class SelectionExpressionContractTests(unittest.TestCase):
         self.assert_error("x in values", {"x": 1, "values": "123"}, "INVALID_MEMBERSHIP_TARGET")
         self.assert_error("x in values", {"x": 1, "values": [1, "1"]}, "TYPE_MISMATCH")
         self.assert_error("x == 1", {"x": True}, "TYPE_MISMATCH")
+        self.assert_error("x == y", {"x": [1], "y": [1]}, "TYPE_MISMATCH")
+        self.assert_error("x == y", {"x": {"a": 1}, "y": {"a": 1}}, "TYPE_MISMATCH")
+        self.assertTrue(evaluate_expression("x == y", {"x": None, "y": None}))
 
     def test_invalid_sets_and_nested_quantifiers(self):
         for expression in ("x in {}", "x in {1, 1}", 'x in {1, "1"}', "x in {null}"):
