@@ -1,6 +1,6 @@
 # RDM-MAP-001 — Legacy Record and Schema Migration Map
 
-**Status:** Draft implementation companion; no legacy records migrated by this document.
+**Status:** Draft implementation companion; exhaustive file-path inventory and executable legacy-schema audit added; no legacy records migrated by this document.
 **Baseline:** `9e48ff3214bfeba9ae287ff31f7c9f845cb087f2` (active intake branch snapshot)
 **Design baseline:** RDM-ADR-001 v0.1, approved for implementation drafting on 2026-12-22.
 
@@ -55,19 +55,46 @@ For each legacy record considered for migration:
 7. append a migration Event; do not overwrite or delete the legacy record;
 8. validate the complete reference graph and preserve failures as migration blockers.
 
-## 5. Known open migration decisions
 
-- exact canonical case-token grammar and sequence allocator;
-- whether legacy `agent` actor records can be classified without further evidence;
-- per-record mapping of verification-schema entries into VER, EVT, or linked pairs;
-- whether old source capture fields can be deterministically reconstructed into preservation artifact records;
-- exact historical review evidence, if any, and whether it is sufficient to instantiate REV records;
-- complete enumeration of all legacy YAML records and their schema validation status. Inventory counts alone are not a per-record conformance report.
+## 5. Exhaustive artifact audit findings
 
-## 6. File-level inventory follow-up
+The artifact directory contains 73 YAML files at the current work-branch snapshot. The family counts are:
+
+| Filename family | Count | Legacy schema mapping |
+|---|---:|---|
+| ACT | 2 | actor |
+| CLM | 9 | claim |
+| DEP | 3 | dependency |
+| DIAG | 2 | diagnostic |
+| EVD | 16 | evidence |
+| EVT | 18 | provenance-event |
+| LEV | 5 | mechanism schema candidate; ID-family mismatch |
+| MANIFEST | 1 | no dedicated legacy schema |
+| MECH | 4 | mechanism |
+| SRC | 11 | source |
+| TRANS | 2 | transition |
+
+The executable audit is scripts/audit_legacy_artifact_records.py; regression assertions are in tests/test_rdm_legacy_audit.py. CI now runs the audit and uploads its machine-readable report as rdm-legacy-artifact-audit. The script is intentionally non-mutating. Its per-record report includes path, internal ID, type, candidate legacy schema, schema-validation outcome, provisional directory-based case inference, filename/internal-ID mismatch, missing RDM v1 common fields and errors.
+
+Confirmed structural findings from inspection of all 73 record files:
+
+1. **No legacy record has the complete RDM v1 common identity envelope.** The schema_version, case_id, record_version, created_at, recorded_at and created_by fields are absent. Existing created, updated, retrieved_at, timestamp and actor fields are not interchangeable with these fields.
+2. **Case identity is not serialized consistently.** Directory names suggest eros-ndaa219, flint and ndaa; Actor records live in a global actor directory. Directory-derived case labels are provisional migration metadata, not original record fields.
+3. **Two filename/internal-ID mismatches are confirmed:** artifacts/ndaa/CLM-EROS-001.yaml contains CLM-NDAA-001, and artifacts/ndaa/EVT-EROS-001.yaml contains EVT-NDAA-001. Keep both path and internal ID in the migration register.
+4. **Five LEV-EROS-* mechanism records conflict with the existing mechanism schema's ^MECH- ID pattern.** Preserve their IDs and record a legacy schema exception/disposition; do not rename them to MECH.
+5. **The MANIFEST record has no dedicated schema among the 15 legacy schemas.** Keep it distinct from the proposed RDM Artifact object and validate it under the applicable publication-pipeline contract.
+6. **Legacy Events use event_id, actor, and timestamp; prospective v1 Events use id, actor_id, occurred_at and recorded_at.** Preserve legacy serialization and map fields only in a reviewed migration object. EVT types include assessment, verification, promotion, demotion, provenance and correction events; do not infer a separate VER or REV record merely from the event type.
+7. **Dependency and Transition records lack a type discriminator** in the inspected files. They are adjacent domain objects, not members of the 13-object core registry.
+8. **Legacy Actor records use type: human and role/classification fields.** The prospective Actor schema uses type: actor and actor_kind; migration needs an explicit mapping, not a global string replacement.
+9. **Legacy Source and Evidence records use older provenance shapes.** Source has retrieved, document_hash, optional legacy capture fields and source assessment. Evidence has source_id, document_hash, extraction locator/content and extracted_by. New v1 source-version, preservation-artifact and eligibility links cannot be backfilled without checking the actual preserved bytes and extraction history.
+
+The audit report distinguishes legacy-schema validation from RDM v1 conformance. A record can pass its existing schema and still lack every RDM v1 common field. Conversely, an existing schema defect does not authorize silently changing a historical record.
+
+## 6. Known open migration decisions
+## 7. File-level inventory follow-up
 
 The complete 73-path artifact YAML file index is recorded in [RDM-INV-002](RDM-INV-002_ARTIFACT_YAML_FILE_LEVEL_INVENTORY.md). It records family counts and known filename/internal-ID mismatches. It is a path inventory, not a per-record semantic or schema-conformance result.
 
-## 7. Non-claims
+## 8. Non-claims
 
 This map does not certify all 73 baseline artifact YAML records, does not establish that every source file is present, does not prove all references resolve, and does not declare Flint or any other case a complete v1 graph. Those require executable migration inventory and graph validation.
