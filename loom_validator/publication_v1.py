@@ -538,3 +538,18 @@ def validate_release_integrity(
             if not isinstance(receipt.get("custodian_id"), str) or not receipt.get("custodian_id"):
                 errors.append("G1-REL-01: reviewer-package custody receipt lacks custodian identity")
     return errors
+
+
+def validate_manifest_dependency_closure(
+    records: list[dict[str, Any]],
+    manifest: dict[str, Any],
+    inventory: dict[str, Any],
+    release_integrity: dict[str, Any],
+) -> list[str]:
+    """Run the derived RDM dependency-closure gate for a publication candidate."""
+    from loom_validator.dependency_closure_v1 import derive_transitive_dependency_closure
+
+    _closure, errors = derive_transitive_dependency_closure(
+        records, manifest, inventory, release_integrity
+    )
+    return errors
