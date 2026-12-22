@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from loom_validator.selection_expression import (
     SelectionExpressionError,
@@ -15,6 +17,32 @@ class SelectionExpressionContractTests(unittest.TestCase):
         self.assertEqual(caught.exception.category, category)
         if location is not None:
             self.assertEqual(caught.exception.location, location)
+
+
+    def test_owner_authorized_at25_e01_e12_reconstruction_vectors(self):
+        fixture_path = (
+            Path(__file__).parent
+            / "fixtures"
+            / "at25"
+            / "AT-25-E01-E12_owner_authorized_reconstruction.json"
+        )
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        self.assertEqual(fixture["suite_status"], "newly_authored_owner_authorized_reconstruction")
+        self.assertFalse(fixture["historical_reconstruction"])
+        self.assertEqual(len(fixture["vectors"]), 12)
+        for vector in fixture["vectors"]:
+            with self.subTest(vector=vector["id"]):
+                for check in vector["checks"]:
+                    with self.subTest(expression=check["expression"]):
+                        if "expected_error" in check:
+                            with self.assertRaises(SelectionExpressionError) as caught:
+                                evaluate_expression(check["expression"], check["snapshot"])
+                            self.assertEqual(caught.exception.category, check["expected_error"])
+                        else:
+                            self.assertEqual(
+                                evaluate_expression(check["expression"], check["snapshot"]),
+                                check["expected_result"],
+                            )
 
     def test_field_paths_and_parentheses(self):
         self.assertTrue(evaluate_expression("record.status == \"ready\"", {
