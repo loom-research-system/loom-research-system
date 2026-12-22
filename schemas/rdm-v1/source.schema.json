@@ -121,7 +121,8 @@
         "original_hash_status",
         "artifacts",
         "limitations",
-        "inspection_method"
+        "inspection_method",
+        "evidence_eligible"
       ],
       "properties": {
         "policy_version": {
@@ -233,6 +234,9 @@
             "rendered_capture_review",
             "metadata_only"
           ]
+        },
+        "evidence_eligible": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -268,8 +272,15 @@
                     "artifact_type"
                   ]
                 }
+              },
+              "original_sha256": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
               }
-            }
+            },
+            "required": [
+              "original_sha256"
+            ]
           }
         },
         {
