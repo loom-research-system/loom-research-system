@@ -444,3 +444,7 @@ The prospective v1 schemas and graph validator now add the following constraints
 - Event actions labelled with promotion, demotion, approval, publication, correction, retraction or withdrawal require a human Actor.
 
 These checks are implemented as draft validation rules; they do not amend PL-307 v1.0 or replace the publication pipeline's approval gates.
+
+## 14. Global Actor scope
+
+The canonical Actor registry is global. A new RDM v1 Actor record must use the literal case_id value GLOBAL; it must not be assigned to a case merely because it is referenced by that case. All other research-object records remain case-scoped. The graph validator exempts Actor references from ordinary same-case matching while still requiring the referenced Actor to exist and have type actor.
