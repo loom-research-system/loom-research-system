@@ -93,5 +93,24 @@
       }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "correction_kind": {
+            "const": "supersession"
+          }
+        },
+        "required": [
+          "correction_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "replacement_object_id"
+        ]
+      }
+    }
+  ]
 }
