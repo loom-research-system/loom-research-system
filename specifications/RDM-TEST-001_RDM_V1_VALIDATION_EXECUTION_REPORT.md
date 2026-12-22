@@ -10,7 +10,7 @@
 
 | Check | Result |
 |---|---|
-| Python unit suite | 164 tests passed |
+| Python unit suite | 166 tests passed |
 | All 13 RDM Draft-07 schemas | Validated within unit suite |\n| Three publication-control Draft-07 schemas (Manifest, inventory, release integrity) | Validated within unit suite |
 | Positive synthetic 13-object graph | Passed |
 | Negative schema/reference/lifecycle tests | Passed |\n| Publication canonicalization, self-hash, event-envelope chain, and S9 binding tests | Passed |\n| Manifest/inventory selection-expression re-execution and claim-selection tests | Passed |\n| M7 reviewer-package custody and approval-hash binding tests | Passed |
