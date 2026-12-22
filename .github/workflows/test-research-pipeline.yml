@@ -35,6 +35,14 @@ jobs:
         run: python scripts/run_at25_selection_expression.py
       - name: Validate persisted inquiry and plan records
         run: python scripts/validate_research_records.py
+      - name: Audit all legacy artifact YAML records
+        run: python scripts/audit_legacy_artifact_records.py --output /tmp/rdm-legacy-audit.json
+      - name: Upload legacy artifact audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdm-legacy-artifact-audit
+          path: /tmp/rdm-legacy-audit.json
+          if-no-files-found: error
       - name: Validate complete research repository
         if: always()
         run: python -m loom_validator.validator .
