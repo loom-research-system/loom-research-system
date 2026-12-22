@@ -18,17 +18,20 @@
       "scripts/run_selection_expression_crosscheck.mjs",
       "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md",
       "CI run #94",
-      "197d49ace30c1ac2099e0b6258ce846e9a0e41af"
+      "197d49ace30c1ac2099e0b6258ce846e9a0e41af",
+      "CI run #96",
+      "de9eee5e64251971ef4b1cdb1402647c8b90dae0",
+      "conformance/SRCVAL-EXEC-1.0_EXTERNAL_BLIND_IMPLEMENTATION_PACKET.md"
     ]
   },
   "requested_depth": "full_loom_audit",
   "status": "researching",
   "routing_rationale": "Updated with CI run #94 and exact two-engine E01–E13 comparison results. Maintains distinction between implementation diversity and independent third-party authorship.",
   "assessment": {
-    "status": "CI run #94 passed on commit 197d49ace30c1ac2099e0b6258ce846e9a0e41af. The Python and JavaScript engines produced identical results, standardized error categories, and expression locations across 12 newly authored owner-authorized E01–E12 vectors plus E13 (47 checks). E13 matched INVALID_MEMBERSHIP_TARGET at location 19 in both engines. The same run passed 115 Python unit tests, the separate E13 workflow check, persisted inquiry/plan validation, and the complete repository validator. This is implementation diversity, not independent third-party authorship: both engines and the harness were prepared in the same project work session. Historical E01–E12 were not recovered; the grammar profile remains a review draft; normative adoption and G1-INV-01 operational reproducibility are not established.",
+    "status": "CI run #96 passed on the latest PR commit de9eee5e64251971ef4b1cdb1402647c8b90dae0. All workflow steps passed, including the Python research-pipeline tests, independent JavaScript/Python cross-check, AT-25 E13 validation, persisted inquiry/plan validation, and complete repository validator. The cross-engine comparison remains the previously documented 47 checks across 12 newly authored owner-authorized E01–E12 vectors plus E13. The Python and JavaScript engines were developed in the same project work session, so this is implementation diversity, not external independent authorship. An external blind implementation packet has now been prepared; no external implementer has yet been engaged and no external conformance result exists. Historical E01–E12 were not recovered; the grammar profile remains a review draft; normative adoption and G1-INV-01 operational reproducibility are not established.",
     "epistemic_status": "supported",
     "as_of": "2026-12-22"
   },
   "created": "2026-12-22T01:11:55Z",
-  "updated": "2026-12-22T05:20:00Z"
+  "updated": "2026-12-22T"
 }
