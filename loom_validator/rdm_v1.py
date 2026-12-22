@@ -104,8 +104,55 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
         if kind not in SCHEMA_BY_KIND:
             continue
         if record.get("created_at") and record.get("recorded_at"):
-            if record["created_at"] > record["recorded_at"]:
-                errors.append(f"{object_id}: created_at is after recorded_at")
+            try:
+                created = datetime.fromisoformat(record["created_at"].replace("Z", "+00:00"))
+                recorded = datetime.fromisoformat(record["recorded_at"].replace("Z", "+00:00"))
+                if created > recorded:
+                    errors.append(f"{object_id}: created_at is after recorded_at")
+            except (TypeError, ValueError):
+                errors.append(f"{object_id}: invalid created_at/recorded_at timestamp")
+        if kind == "evidence":
+            source = by_id.get(record.get("source_id"))
+            if source is not None:
+                if source.get("retrieval_status") != "retrieved":
+                    errors.append(f"{object_id}: Evidence source is not in retrieved state")
+                if record.get("source_version") != source.get("record_version"):
+                    errors.append(f"{object_id}: source_version does not match referenced Source record_version")
+                preservation = source.get("preservation", {})
+                if preservation.get("evidence_eligible") is not True:
+                    errors.append(f"{object_id}: Source preservation level is not evidence-eligible")
+                artifact_ids = [item.get("artifact_id") for item in preservation.get("artifacts", [])]
+                if record.get("preservation_artifact_id") not in artifact_ids:
+                    errors.append(f"{object_id}: preservation_artifact_id is not present on referenced Source")
+                if preservation.get("original_hash_status") == "verified":
+                    if record.get("source_sha256") != preservation.get("original_sha256"):
+                        errors.append(f"{object_id}: source_sha256 does not match verified original Source hash")
+                if record.get("retrieved_at") and record.get("extracted_at"):
+                    try:
+                        if datetime.fromisoformat(record["retrieved_at"].replace("Z","+00:00")) > datetime.fromisoformat(record["extracted_at"].replace("Z","+00:00")):
+                            errors.append(f"{object_id}: extracted_at precedes retrieved_at")
+                    except (TypeError, ValueError):
+                        errors.append(f"{object_id}: invalid retrieval/extraction timestamp")
+        if kind == "event":
+            try:
+                if datetime.fromisoformat(record["occurred_at"].replace("Z","+00:00")) > datetime.fromisoformat(record["recorded_at"].replace("Z","+00:00")):
+                    errors.append(f"{object_id}: Event occurred_at is after recorded_at")
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{object_id}: invalid Event occurrence/recording timestamp")
+        if kind == "verification" and record.get("assessed_at"):
+            try:
+                if datetime.fromisoformat(record["assessed_at"].replace("Z","+00:00")) > datetime.fromisoformat(record["recorded_at"].replace("Z","+00:00")):
+                    errors.append(f"{object_id}: Verification assessed_at is after recorded_at")
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{object_id}: invalid Verification timestamp")
+        if kind == "review" and record.get("reviewed_at"):
+            try:
+                if datetime.fromisoformat(record["reviewed_at"].replace("Z","+00:00")) > datetime.fromisoformat(record["recorded_at"].replace("Z","+00:00")):
+                    errors.append(f"{object_id}: Review reviewed_at is after recorded_at")
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{object_id}: invalid Review timestamp")
+        if kind == "artifact" and record.get("publication_status") == "published" and not record.get("published_at"):
+            errors.append(f"{object_id}: published Artifact requires published_at")
         for field, expected_kind, is_array in REFERENCE_FIELDS.get(kind, []):
             values = record.get(field)
             if values is None:
