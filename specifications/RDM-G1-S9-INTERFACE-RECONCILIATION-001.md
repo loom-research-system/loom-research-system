@@ -129,7 +129,7 @@ One Source may have multiple preservation artifacts; every artifact relied on by
 
 The adapter deliberately maps P2/P3 Sources to `capture_hash_verified` when it has verified the capture bytes; it does not call those bytes original-source bytes, even where a Source separately records an original hash as verified. P1 requires exactly one complete original-source-bytes artifact whose declared digest equals `original_sha256`. P2 artifacts must be marked complete; P3 partial/unknown captures require an explicit limitation. A Source marked with `original_hash_status: verified` must carry `original_sha256`; pending/not-applicable states must not carry a digest. P0 remains `preservation_unavailable`.
 
-**Still open:** the adapter cannot prove that Manifest.sources is the complete transitive dependency closure. That remains a separate G1-MAN-01 implementation gate. No real case preservation files have yet been certified by this new adapter; tests use synthetic files.
+**Dependency-closure implementation added (draft):** `loom_validator/dependency_closure_v1.py` derives the candidate closure from rendered Claims and typed RDM links. It includes direct, contradictory, and resolution Evidence; all Verifications linked to rendered Claims and their Evidence; Observations linked to derived Evidence and their complete Evidence sets; and each required Evidence's Source. It compares the derived Claim/Evidence/Source/Observation sets against the Manifest, checks the inventory against the complete case snapshot, checks Evidence source-version freshness, and requires every preservation artifact declared by each required Source to appear in S9 with matching Source identity and digest. `validate_manifest_dependency_closure` exposes this check from `publication_v1.py`. Synthetic adversarial tests cover omissions, extras, wrong types, dangling/cross-case references, stale Source versions, digest substitution, and incomplete S9 bindings. This remains a draft validator: it has not yet been wired into a real case release invocation, and no real case preservation files have been certified.
 
 ## 6. Event-history bridge — implementation mapping added; anchor integration remains open
 
@@ -199,7 +199,7 @@ The dry-run validator therefore applies this provisional interpretation: both re
 ## 9. Implementation order and acceptance criteria
 
 1. Freeze the RDM-to-Manifest identity and Claim-only inventory-state bridge as pre-adoption clarifications.
-2. Complete dependency-closure proof for Manifest.sources, then run the Source preservation adapter against real case files and bind every closure artifact into the S9 integrity record.
+2. Run the draft transitive dependency-closure validator against a complete real-case snapshot; wire it into the S7/S9 release invocation; then run the Source preservation adapter against real case files and bind every closure artifact into the S9 integrity record.
 3. Integrate the RDM Event/SRCVAL chain head with gate-result, reviewer-package custody, and release-integrity anchors; define and test their ordering and invalidation behavior.
 4. Extend Review/Artifact/Event representation for M7 finding disposition, researcher response, review ordering, and exact editorial candidate binding.
 5. Implement Manifest and inventory schema validation, canonical hash verification, claim-selection equality, state-summary recomputation, and dependency closure.
