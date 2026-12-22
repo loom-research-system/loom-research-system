@@ -111,6 +111,10 @@ def derive_preservation_summary(
 
         original_status = preservation.get("original_hash_status")
         original_hash = preservation.get("original_sha256")
+        if original_status == "verified" and not isinstance(original_hash, str):
+            errors.append(f"G1-PRES-01 {source_id}: verified original_hash_status requires original_sha256")
+        if original_status in {"pending", "not_applicable"} and original_hash is not None:
+            errors.append(f"G1-PRES-01 {source_id}: {original_status} original_hash_status must not carry original_sha256")
         artifacts = preservation.get("artifacts")
         if not isinstance(artifacts, list):
             errors.append(f"G1-PRES-01 {source_id}: preservation.artifacts must be an array")
@@ -133,6 +137,14 @@ def derive_preservation_summary(
             if not isinstance(artifact, dict):
                 errors.append(f"G1-PRES-01 {source_id}: malformed preservation artifact")
                 continue
+            completeness = artifact.get("completeness")
+            artifact_limitations = artifact.get("limitations")
+            if publication_level == "P2" and completeness != "complete":
+                errors.append(f"G1-PRES-01 {source_id}: P2 archival captures must be marked complete")
+            if publication_level == "P3" and completeness in {"partial", "unknown"} and not artifact_limitations:
+                errors.append(f"G1-PRES-01 {source_id}: partial/unknown P3 capture requires an explicit limitation")
+            if publication_level == "P1" and completeness != "complete":
+                errors.append(f"G1-PRES-01 {source_id}: P1 original-source bytes must be marked complete")
             artifact_id = artifact.get("artifact_id")
             if not isinstance(artifact_id, str) or not artifact_id:
                 errors.append(f"G1-PRES-01 {source_id}: preservation artifact lacks artifact_id")
