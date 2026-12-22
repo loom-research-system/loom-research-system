@@ -411,6 +411,12 @@ def validate_manifest_inventory(
     if manifest.get("rendered_scope_summary") != expected_rendered_counts:
         errors.append("G1-INV-01: rendered_scope_summary differs from recomputed Claim epistemic-status counts")
 
+    # S7: derive complete closure from the snapshot, never from Manifest declarations.
+    # S9 preservation-artifact binding is checked when the integrity record exists.
+    from loom_validator.dependency_closure_v1 import derive_transitive_dependency_closure
+    _closure, closure_errors = derive_transitive_dependency_closure(records, manifest, inventory)
+    errors.extend(closure_errors)
+
     return errors
 
 
@@ -544,9 +550,9 @@ def validate_manifest_dependency_closure(
     records: list[dict[str, Any]],
     manifest: dict[str, Any],
     inventory: dict[str, Any],
-    release_integrity: dict[str, Any],
+    release_integrity: dict[str, Any] | None = None,
 ) -> list[str]:
-    """Run the derived RDM dependency-closure gate for a publication candidate."""
+    """Run S7 closure derivation and, when supplied, S9 preservation binding."""
     from loom_validator.dependency_closure_v1 import derive_transitive_dependency_closure
 
     _closure, errors = derive_transitive_dependency_closure(
