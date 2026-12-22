@@ -1,6 +1,6 @@
 # RDM-TEST-001 — RDM v1 Validation Execution Report
 
-**Result:** <span>PASS</span> for the tested draft implementation and repository checks.
+**Result:** PASS for the tested draft implementation and repository checks.
 **Tested commit:** `9863fbba418301afc1330a862b82c4ff69b5a961`
 **GitHub Actions run:** [51106673284](https://github.com/loom-research-system/loom-research-system/actions/runs/51106673284)
 **Branch:** `work/research-data-model-v1-current`
