@@ -18,7 +18,7 @@ def make_snapshot():
         },
         {
             "id": "EVD-FLINT-001", "type": "evidence", "case_id": "FLINT",
-            "source_id": "SRC-FLINT-001"
+            "source_id": "SRC-FLINT-001", "source_version": 1
         },
         {
             "id": "EVT-FLINT-001", "type": "event", "case_id": "FLINT",
@@ -29,7 +29,8 @@ def make_snapshot():
             "evidence_ids": ["EVD-FLINT-001"]
         },
         {
-            "id": "SRC-FLINT-001", "type": "source", "case_id": "FLINT"
+            "id": "SRC-FLINT-001", "type": "source", "case_id": "FLINT",
+            "record_version": 1, "preservation": {"artifacts": []}
         }
     ]
     inventory = {
