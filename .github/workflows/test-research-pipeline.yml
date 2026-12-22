@@ -1,0 +1,40 @@
+name: Research Pipeline Tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "loom_validator/**"
+      - "research/**"
+      - "schemas/**"
+      - "tests/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install test dependencies
+        run: python -m pip install pyyaml jsonschema
+      - name: Run research pipeline tests
+        run: python -m unittest discover -s tests -v
+      - name: Run independent JavaScript/Python selection-expression cross-check
+        run: node scripts/run_selection_expression_crosscheck.mjs
+      - name: Run AT-25 E13 grammar vector
+        run: python scripts/run_at25_selection_expression.py
+      - name: Validate persisted inquiry and plan records
+        run: python scripts/validate_research_records.py
+      - name: Validate complete research repository
+        if: always()
+        run: python -m loom_validator.validator .

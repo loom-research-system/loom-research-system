@@ -1,13 +1,22 @@
 id: SRC-EROS-003
 type: source
-title: "Placeholder Source 3 for NDAA Section 219"
-publisher: "U.S. Congress / Independent Analysis"
-date: "2026-07-22"
+title: "The Myths and Real Risks of Section 219: Unpacking the NDAA Provision on US-Israel Cooperative Projects"
+publisher: "Stimson Center"
+author: "Elias Yousif"
+date: "2026-08-10"
 primary_secondary: "secondary"
 independence: true
-retrieved: false
+retrieved: true
+retrieval_method: "web_page"
+source_format: "html"
+url: "https://www.stimson.org/2026/the-myths-and-real-risks-of-section-219-unpacking-the-ndaa-provision-on-us-israel-cooperative-projects/"
+document_hash: null
+hash_status: "pending_binary_download"
 copyright_status: "copyrighted"
 source_assessment:
-  quality_rating: "pending"
-  factors: ["pending_retrieval"]
-  rationale: "Document not yet retrieved or hashed. Hash chain pending."
+  quality_rating: "high"
+  factors:
+    - "provenance: named policy researcher and established research institution"
+    - "scope: focused analysis of Section 219 and cooperative defense projects"
+    - "analytical_balance: distinguishes statutory effects, existing authorities, funding pathways, and risks"
+  rationale: "The complete article text was opened and inspected. It discusses existing cooperative-project authorities, annual defense appropriations, potential interdependencies, and oversight risks. The original HTML bytes could not be downloaded into the working environment, so no source-file SHA-256 is asserted."

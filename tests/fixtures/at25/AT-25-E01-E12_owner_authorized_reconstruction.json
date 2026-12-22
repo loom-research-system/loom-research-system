@@ -1,0 +1,468 @@
+{
+  "suite_id": "AT-25-E01-E12-RECONSTRUCTED",
+  "suite_status": "newly_authored_owner_authorized_reconstruction",
+  "historical_reconstruction": false,
+  "normative_status": "implementation_conformance_vectors_for_review_only",
+  "authorization": {
+    "authority": "project_owner",
+    "authorization_record": "User instruction in the Project Loom conversation dated 2026-12-21: “reconstruct E01–E12 as explicitly new, owner-approved vectors”.",
+    "scope": "Authorize creation of new executable vectors E01–E12. Does not assert recovery of historical expressions, approve SRCVAL-1.0.5 adoption, assign a grammar version, or authorize publication/freeze."
+  },
+  "basis": {
+    "implementation_profile": "specifications/SRCVAL-EXEC-1.0_BOUNDED_GRAMMAR_IMPLEMENTATION_PROFILE.md",
+    "reference_implementation": "loom_validator/selection_expression.py",
+    "note": "Cases are authored against the current bounded implementation profile. They must be reconciled with the final adopted execution contract before normative conformance can be claimed."
+  },
+  "vectors": [
+    {
+      "id": "AT-25-E01",
+      "title": "Nested field-path resolution and scalar equality",
+      "checks": [
+        {
+          "expression": "record.status == \"ready\"",
+          "snapshot": {
+            "record": {
+              "status": "ready"
+            }
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "record.status == \"blocked\"",
+          "snapshot": {
+            "record": {
+              "status": "ready"
+            }
+          },
+          "expected_result": false
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E02",
+      "title": "JSON string decoding and exact string comparison",
+      "checks": [
+        {
+          "expression": "label == \"two words\\n\"",
+          "snapshot": {
+            "label": "two words\n"
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "label == \"Two words\\n\"",
+          "snapshot": {
+            "label": "two words\n"
+          },
+          "expected_result": false
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E03",
+      "title": "Signed integer literals and ordered comparison",
+      "checks": [
+        {
+          "expression": "minimum == -9007199254740991",
+          "snapshot": {
+            "minimum": -9007199254740991
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "maximum >= 9007199254740991",
+          "snapshot": {
+            "maximum": 9007199254740991
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n < 0",
+          "snapshot": {
+            "n": -1
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n != 4",
+          "snapshot": {
+            "n": 3
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n <= 3",
+          "snapshot": {
+            "n": 3
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n > 2",
+          "snapshot": {
+            "n": 3
+          },
+          "expected_result": true
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E04",
+      "title": "Boolean values and unary negation",
+      "checks": [
+        {
+          "expression": "enabled and not archived",
+          "snapshot": {
+            "enabled": true,
+            "archived": false
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "not (enabled or archived)",
+          "snapshot": {
+            "enabled": false,
+            "archived": false
+          },
+          "expected_result": true
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E05",
+      "title": "Boolean precedence and left associativity",
+      "checks": [
+        {
+          "expression": "a or b and c",
+          "snapshot": {
+            "a": false,
+            "b": true,
+            "c": true
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "(a or b) and c",
+          "snapshot": {
+            "a": false,
+            "b": true,
+            "c": false
+          },
+          "expected_result": false
+        },
+        {
+          "expression": "a or b or c",
+          "snapshot": {
+            "a": false,
+            "b": false,
+            "c": false
+          },
+          "expected_result": false
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E06",
+      "title": "Parenthesized expressions and grouped predicates",
+      "checks": [
+        {
+          "expression": "(status == \"ready\" or status == \"review\") and active == true",
+          "snapshot": {
+            "status": "review",
+            "active": true
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "(status == \"ready\" or status == \"review\") and active == true",
+          "snapshot": {
+            "status": "review",
+            "active": false
+          },
+          "expected_result": false
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E07",
+      "title": "Literal-set membership, nullable sets, and typed arrays",
+      "checks": [
+        {
+          "expression": "role in {\"admin\", \"editor\"}",
+          "snapshot": {
+            "role": "editor"
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "value in nullable{1, null}",
+          "snapshot": {
+            "value": null
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "value in permitted",
+          "snapshot": {
+            "value": 2,
+            "permitted": [
+              1,
+              2,
+              3
+            ]
+          },
+          "expected_result": true
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E08",
+      "title": "Universal quantification and empty-set identity",
+      "checks": [
+        {
+          "expression": "every(records, active == true)",
+          "snapshot": {
+            "records": [
+              {
+                "id": "r-2",
+                "active": true
+              },
+              {
+                "id": "r-1",
+                "active": true
+              }
+            ]
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "every(records, active == true)",
+          "snapshot": {
+            "records": []
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "every(records, active == true)",
+          "snapshot": {
+            "records": [
+              {
+                "id": "r-1",
+                "active": true
+              },
+              {
+                "id": "r-2",
+                "active": false
+              }
+            ]
+          },
+          "expected_result": false
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E09",
+      "title": "Existential quantification, item-only scope, and empty-set identity",
+      "checks": [
+        {
+          "expression": "exists(records, active == true)",
+          "snapshot": {
+            "records": [
+              {
+                "id": "r-2",
+                "active": false
+              },
+              {
+                "id": "r-1",
+                "active": true
+              }
+            ]
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "exists(records, active == true)",
+          "snapshot": {
+            "records": []
+          },
+          "expected_result": false
+        },
+        {
+          "expression": "every(records, root_flag == true)",
+          "snapshot": {
+            "root_flag": true,
+            "records": [
+              {
+                "id": "r-1",
+                "active": true
+              }
+            ]
+          },
+          "expected_error": "MISSING_FIELD"
+        },
+        {
+          "expression": "every(records, active == true)",
+          "snapshot": {
+            "records": null
+          },
+          "expected_error": "INVALID_COLLECTION"
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E10",
+      "title": "Null equality, missing fields, and ordered-null rejection",
+      "checks": [
+        {
+          "expression": "value == null",
+          "snapshot": {
+            "value": null
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "value != null",
+          "snapshot": {
+            "value": 4
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "value == null",
+          "snapshot": {},
+          "expected_error": "MISSING_FIELD"
+        },
+        {
+          "expression": "value < 1",
+          "snapshot": {
+            "value": null
+          },
+          "expected_error": "NULL_ORDERED_COMPARISON"
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E11",
+      "title": "Type strictness and invalid membership targets",
+      "checks": [
+        {
+          "expression": "value == \"1\"",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "TYPE_MISMATCH"
+        },
+        {
+          "expression": "value in records",
+          "snapshot": {
+            "value": 1,
+            "records": "123"
+          },
+          "expected_error": "INVALID_MEMBERSHIP_TARGET"
+        },
+        {
+          "expression": "value in records",
+          "snapshot": {
+            "value": 1,
+            "records": [
+              1,
+              "1"
+            ]
+          },
+          "expected_error": "TYPE_MISMATCH"
+        },
+        {
+          "expression": "left == right",
+          "snapshot": {
+            "left": [
+              1
+            ],
+            "right": [
+              1
+            ]
+          },
+          "expected_error": "TYPE_MISMATCH"
+        }
+      ]
+    },
+    {
+      "id": "AT-25-E12",
+      "title": "Strict evaluation order, malformed syntax, and prohibited nested quantifiers",
+      "checks": [
+        {
+          "expression": "false and absent == 1",
+          "snapshot": {},
+          "expected_error": "MISSING_FIELD"
+        },
+        {
+          "expression": "true or absent == 1",
+          "snapshot": {},
+          "expected_error": "MISSING_FIELD"
+        },
+        {
+          "expression": "every(records, exists(children, active == true))",
+          "snapshot": {
+            "records": []
+          },
+          "expected_error": "QUANTIFIER_NESTED"
+        },
+        {
+          "expression": "value + 1 == 2",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "PARSE_INVALID_TOKEN"
+        },
+        {
+          "expression": "every(records, active == true",
+          "snapshot": {
+            "records": []
+          },
+          "expected_error": "PARSE_INVALID_SYNTAX"
+        },
+        {
+          "expression": "value == 1 trailing",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "PARSE_TRAILING_TOKEN"
+        },
+        {
+          "expression": "value == \"\\q\"",
+          "snapshot": {
+            "value": "q"
+          },
+          "expected_error": "PARSE_INVALID_ESCAPE"
+        },
+        {
+          "expression": "value == 9223372036854775808",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INTEGER_OUT_OF_RANGE"
+        },
+        {
+          "expression": "value in {}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INVALID_SET_MEMBER"
+        },
+        {
+          "expression": "value in {1, 1}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "DUPLICATE_SET_MEMBER"
+        },
+        {
+          "expression": "value in {1, \"1\"}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INVALID_SET_MEMBER"
+        }
+      ]
+    }
+  ]
+}

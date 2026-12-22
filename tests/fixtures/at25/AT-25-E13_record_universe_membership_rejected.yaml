@@ -1,0 +1,33 @@
+# AT-25-E13 — newly authored controlled negative vector; not historical Flint syntax.
+fixture_id: AT-25-E13
+status: implemented_regression_vector
+fixture_class: controlled_negative_grammar_vector
+historical_reconstruction: false
+input:
+  records_head: e8102ca5c6103138bd1b566dee102a1f777d89cb
+  expression: '"CLM-FLINT-001" in record_universe'
+  exact_expression_bytes_utf8: '"CLM-FLINT-001" in record_universe'
+  rejected_target:
+    representation: reserved_sentinel_identifier
+    token: record_universe
+    first_character_offset: 19
+    status: newly_selected_test_spelling_not_historical
+expected:
+  result: fail
+  execution_contract_version: SRCVAL-EXEC-1.0
+  error_category: INVALID_MEMBERSHIP_TARGET
+  expression_location: 19
+  location_basis: zero_based_unicode_scalar_offset_of_first_character_of_rejected_target_token
+execution:
+  parser_execution: passed
+  regression_vector_conformance: passed
+  cross_implementation_conformance: not_run_no_second_engine
+  g1_inv_01_operational_demonstration: not_established
+limitations:
+  - record_universe is a newly selected test-only sentinel, not recovered historical syntax.
+  - This vector does not establish that the historical Flint inventory used record-universe membership.
+  - This unit test validates grammar rejection, not historical inventory reproducibility.
+acceptance:
+  - The reference parser returns INVALID_MEMBERSHIP_TARGET.
+  - expression_location is exactly 19.
+  - The parser does not reinterpret record_universe as a typed collection.

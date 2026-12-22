@@ -1,7 +1,16 @@
 id: EVD-EROS-004
 type: evidence
-source_id: "SRC-EROS-002"
-extracted_content: "Placeholder text. Actual Section 219 text and secondary analysis quotes must be inserted here upon retrieval."
-location: "Pending"
-retrieved_at: "2026-10-20T12:00:00Z"
-extracted_by: "human:founder"
+source_id: "SRC-EROS-001"
+extracted_content: "None of the funds authorized to be appropriated by this Act or otherwise made available to the Secretary of Defense for fiscal year 2027 may be made available to the Badr Organization or any affiliates or successors of the Badr Organization."
+location: "H.R. 8800 (Engrossed in House), Division A, Title XII, Section 1217"
+retrieved_at: "2026-12-15T22:00:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Exact clause copied from the official GovInfo HTML text by the assistant. Section 1217 concerns transfers to the Badr Organization; it is not the United States-Israel Defense Technology Cooperation Initiative and does not corroborate the Section 219 claim."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: exact statutory clause"
+    - "provenance: official legislative text"
+  rationale: "Direct primary-source evidence used to disambiguate the erroneous Section 1217 reference in the original EROS claim."

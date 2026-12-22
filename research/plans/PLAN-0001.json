@@ -1,0 +1,93 @@
+{
+  "id": "PLAN-0001",
+  "type": "research_plan",
+  "inquiry_id": "INQ-AT25-0001",
+  "question_type": "implementation_status",
+  "depth": "full_loom_audit",
+  "objective": "Establish the exact, evidence-backed implementation and validation status of SRCVAL-EXEC-1.0 without conflating unit-test success, repository validation, specification conformance, or independent implementation agreement.",
+  "research_steps": [
+    {
+      "id": "01-specification",
+      "purpose": "Reconstruct the normative contract governing the expression language, including tokenization, precedence, supported operands, evaluation semantics, null/type behavior, and rejection locations.",
+      "evidence_target": "Applicable SRCVAL edition, execution-contract text, amendment disposition, and the exact grammar/semantics recorded in repository artifacts.",
+      "suggested_sources": [
+        "specifications/SRCVAL-1.0.5_RECORD_UNIVERSE_AMENDMENT_DRAFT.md",
+        "specifications/MANIFEST.yaml",
+        "schemas/"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "02-implementation",
+      "purpose": "Compare the parser and evaluator implementation against each normative grammar production and semantic rule; identify unsupported, ambiguous, or over-permissive behavior.",
+      "evidence_target": "Source code, parser/evaluator tests, contract tests, and code-review findings.",
+      "suggested_sources": [
+        "loom_validator/selection_expression.py",
+        "tests/test_selection_expression.py",
+        "tests/test_selection_expression_contract.py"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "03-regression",
+      "purpose": "Verify AT-25 positive and negative vectors, especially INVALID_MEMBERSHIP_TARGET and its exact expression_location, plus malformed input, type mismatch, null handling, and quantifier behavior.",
+      "evidence_target": "Fixture definitions, executable test output, and the CI run associated with the reviewed commit.",
+      "suggested_sources": [
+        "tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml",
+        "scripts/run_at25_selection_expression.py",
+        "GitHub Actions run #67",
+        "tests/fixtures/at25/AT-25-E01-E12_owner_authorized_reconstruction.json",
+        "specifications/AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "04-repository-validation",
+      "purpose": "Validate persisted inquiry and plan records against their schemas and confirm that the complete repository validator and all required CI jobs pass on the resulting commit.",
+      "evidence_target": "Persisted JSON records, schema-validation output, complete CI run and job logs.",
+      "suggested_sources": [
+        "schemas/inquiry.schema.yaml",
+        "schemas/research_plan.schema.yaml",
+        "scripts/validate_research_records.py",
+        "research/inquiries/",
+        "research/plans/"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "05-independent-conformance",
+      "purpose": "Determine whether an independently developed implementation has executed the same normative vectors and produced matching results; keep this status unverified until such evidence exists.",
+      "evidence_target": "Second implementation, reproducible execution procedure, shared vector corpus, and machine-comparable results; distinguish implementation diversity from independent third-party authorship.",
+      "suggested_sources": [
+        "SRCVAL-EXEC-1.0 conformance vectors",
+        "independent implementation report",
+        "conformance/selection_expression_independent.mjs",
+        "scripts/run_selection_expression_crosscheck.mjs",
+        "scripts/selection_expression_python_oracle.py",
+        "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md",
+        "GitHub Actions run #94",
+        "conformance/SRCVAL-EXEC-1.0_EXTERNAL_BLIND_IMPLEMENTATION_PACKET.md",
+        "GitHub Actions run #96"
+      ],
+      "status": "active"
+    }
+  ],
+  "stopping_conditions": [
+    "Do not treat passing unit tests as proof of normative specification conformance.",
+    "Do not treat the repository validator as passed until at least one persisted inquiry and one persisted plan are validated on the current commit.",
+    "Do not claim cross-implementation conformance without results from an independently developed implementation using the same normative vectors.",
+    "Do not resolve historical or normative ambiguities by silently changing the implementation or test expectations; record the governing decision and its authority.",
+    "Keep unsupported claims and unresolved findings explicit in the final status."
+  ],
+  "unresolved_questions": [
+    "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
+    "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
+    "Does the newly authored owner-authorized E01–E12 replacement suite pass on the resulting branch commit, and do the vectors require correction after CI?",
+    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?",
+    "What final normative decision assigns the corrected grammar version and adopts or rejects the pre-adoption SRCVAL-1.0.5 grammar/profile?",
+    "Will a separately engaged implementer accept the blind packet and produce a clean-room implementation with reviewable source, execution logs, and exact vector outcomes?"
+  ],
+  "status": "ready",
+  "created": "2026-12-22T01:12:02Z",
+  "updated": "2026-12-22T21:00:00Z"
+}

@@ -1,0 +1,17 @@
+event_id: EVT-EROS-006
+type: "demotion_event"
+action: "correct_claim_scope_and_demote_epistemic_and_promotion_states"
+actor: "model:chatgpt"
+timestamp: "2026-12-15T22:00:00Z"
+target_object_id: "CLM-EROS-001"
+target_object_type: "claim"
+inputs:
+  - "SRC-EROS-001"
+  - "EVD-EROS-001"
+  - "EVD-EROS-004"
+result: "The claim was narrowed to the proposition directly stated in Section 219(a)(3); epistemic_status changed from supported to proposed, verification_level from cross_verified to source_backed, and promotion_stage from accepted to candidate. The Section 1217 reference was removed because that section concerns transfers to the Badr Organization."
+method: "Comparison of the claim's full scope against the retrieved official Engrossed-in-House text and PL-307 v1.0 verification requirements."
+rationale: "The source contains no evidence that the initiative migrates cooperation from annually appropriated foreign aid, creates a procurement dependency chain, or causes escalating reversal costs. Section 1217 is a separate prohibition on transfers to the Badr Organization. Only the narrower Section 219(a)(3) procurement-transition direction is source-backed. No independent second source was available."
+previous_stage: "supported / cross_verified / accepted"
+new_stage: "proposed / source_backed / candidate"
+model_identifier: "GPT-6"

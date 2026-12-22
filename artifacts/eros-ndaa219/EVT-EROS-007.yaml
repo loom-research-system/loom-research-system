@@ -1,0 +1,13 @@
+event_id: EVT-EROS-007
+type: "provenance_event"
+action: "retrieve_and_inspect_official_primary_source"
+actor: "model:chatgpt"
+timestamp: "2026-12-15T22:00:00Z"
+target_object_id: "SRC-EROS-001"
+target_object_type: "source"
+inputs:
+  - "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+result: "Official GovInfo HTML rendering retrieved and Section 219(a)(1), (a)(3), and (a)(4) inspected."
+method: "Open official GovInfo HTML source and inspect Section 219 text at lines 4608-4644."
+rationale: "The official primary text is sufficient to establish what Section 219 directs, but not the broader causal or fiscal propositions in the original claim."
+model_identifier: "GPT-6"

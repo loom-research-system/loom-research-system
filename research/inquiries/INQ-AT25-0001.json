@@ -1,0 +1,37 @@
+{
+  "id": "INQ-AT25-0001",
+  "type": "inquiry",
+  "question": "What is the verified implementation status of the SRCVAL-EXEC-1.0 selection-expression engine, including its bounded grammar, evaluation and rejection semantics, AT-25 regression coverage, repository validation, and independent cross-implementation conformance?",
+  "question_type": "implementation_status",
+  "scope": {
+    "jurisdiction": "Project Loom research repository",
+    "subject": "SRCVAL-EXEC-1.0 selection-expression parser/evaluator and AT-25 conformance",
+    "as_of": "2026-12-22",
+    "identifiers": [
+      "SRCVAL-EXEC-1.0",
+      "AT-25-E13",
+      "PR #25",
+      "779f4193cf3be3ac14b856bb41cc7cc7c8caf3a1",
+      "AT-25-E01-E12-RECONSTRUCTED",
+      "AT-25_E01-E12_RECONSTRUCTION_RECORD.md",
+      "conformance/selection_expression_independent.mjs",
+      "scripts/run_selection_expression_crosscheck.mjs",
+      "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md",
+      "CI run #94",
+      "197d49ace30c1ac2099e0b6258ce846e9a0e41af",
+      "CI run #96",
+      "de9eee5e64251971ef4b1cdb1402647c8b90dae0",
+      "conformance/SRCVAL-EXEC-1.0_EXTERNAL_BLIND_IMPLEMENTATION_PACKET.md"
+    ]
+  },
+  "requested_depth": "full_loom_audit",
+  "status": "researching",
+  "routing_rationale": "Updated with CI run #94 and exact two-engine E01–E13 comparison results. Maintains distinction between implementation diversity and independent third-party authorship.",
+  "assessment": {
+    "status": "CI run #96 passed on the latest PR commit de9eee5e64251971ef4b1cdb1402647c8b90dae0. All workflow steps passed, including the Python research-pipeline tests, independent JavaScript/Python cross-check, AT-25 E13 validation, persisted inquiry/plan validation, and complete repository validator. The cross-engine comparison remains the previously documented 47 checks across 12 newly authored owner-authorized E01–E12 vectors plus E13. The Python and JavaScript engines were developed in the same project work session, so this is implementation diversity, not external independent authorship. An external blind implementation packet has now been prepared; no external implementer has yet been engaged and no external conformance result exists. Historical E01–E12 were not recovered; the grammar profile remains a review draft; normative adoption and G1-INV-01 operational reproducibility are not established.",
+    "epistemic_status": "supported",
+    "as_of": "2026-12-22"
+  },
+  "created": "2026-12-22T01:11:55Z",
+  "updated": "2026-12-22T21:00:00Z"
+}

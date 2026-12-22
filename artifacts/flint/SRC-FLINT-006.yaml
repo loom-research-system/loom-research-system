@@ -8,7 +8,12 @@ independence: true
 retrieved: true
 retrieval_method: "web_page"
 source_format: "web_page"
-document_hash: null
+document_hash: "sha256:58525c1acd39cf08c0981902f24f20cf3175e41f42a6e799e97a681dd8f8f9da"
+capture_format: "pdf_print_capture"
+capture_filename: "Leaked internal memo shows federal regulator’s concerns about lead in Flint’s water.pdf"
+capture_bytes: 1807687
+capture_timestamp: "2026-12-15T19:28:00-05:00"
+capture_note: "SHA-256 identifies the user-supplied PDF print capture of the publisher webpage. It does not identify or authenticate the publisher's original 2015 server-side file or establish that the current webpage is byte-identical to its 2015 state."
 url: "https://www.michiganpublic.org/health/2015-07-13/leaked-internal-memo-shows-federal-regulators-concerns-about-lead-in-flints-water"
 copyright_status: "unknown"
 source_assessment:

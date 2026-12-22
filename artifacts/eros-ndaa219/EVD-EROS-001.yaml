@@ -1,7 +1,16 @@
 id: EVD-EROS-001
 type: evidence
 source_id: "SRC-EROS-001"
-extracted_content: "Placeholder text. Actual Section 219 text and secondary analysis quotes must be inserted here upon retrieval."
-location: "Pending"
-retrieved_at: "2026-10-20T12:00:00Z"
-extracted_by: "human:founder"
+extracted_content: "facilitating the transition of technologies from research and development into procurement and acquisition pathways"
+location: "H.R. 8800 (Engrossed in House), Division A, Title II, Section 219(a)(3)"
+retrieved_at: "2026-12-15T22:00:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Exact clause copied from the official GovInfo HTML text by the assistant. The excerpt establishes the transition pathway named in the statute; it does not establish a transfer from foreign-aid appropriations or rising reversal costs."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: exact statutory clause"
+    - "provenance: official legislative text"
+  rationale: "Direct primary-source language for the narrow procurement-transition proposition."

@@ -1,9 +1,16 @@
-﻿id: EVD-NDAA-001
+id: EVD-NDAA-001
 type: evidence
 source_id: "SRC-NDAA-001"
-extracted_content: |-
-  Placeholder: Actual Section 219 text to be inserted here.
-location: "H.R. 8800 (Engrossed in House), Title II, Section 219"
-retrieved_at: "2026-10-15T10:00:00Z"
-document_hash: "sha256:f0d864285be33e12984debe892e722d3ce563a14cc751f9e6ec3efaabeede304"
-extracted_by: "human:founder"
+extracted_content: "facilitating the transition of technologies from research and development into procurement and acquisition pathways"
+location: "H.R. 8800 (Engrossed in House), Division A, Title II, Section 219(a)(3)"
+retrieved_at: "2026-12-15T22:00:00Z"
+document_hash: null
+extracted_by: "model:chatgpt"
+extraction_method: "manual_copy"
+extraction_note: "Exact clause copied from the official GovInfo HTML rendering by the assistant. This clause supports a technology-transition direction, not a demonstrated migration from foreign-aid appropriations into statutory procurement or an increase in reversal costs."
+source_assessment:
+  quality_rating: "high"
+  factors:
+    - "directness: exact statutory clause"
+    - "provenance: official legislative text"
+  rationale: "Direct primary-source evidence for the limited proposition stated in Section 219(a)(3)."

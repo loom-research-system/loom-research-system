@@ -1,0 +1,15 @@
+event_id: EVT-FLINT-008
+type: "assessment_event"
+claim_id: "CLM-FLINT-002"
+target_object_id: "CLM-FLINT-002"
+target_object_type: "claim"
+action: "atomicity_verification"
+actor: "human:founder"
+timestamp: "2026-12-16T00:26:02.426Z"
+inputs:
+  - "CLM-FLINT-002"
+  - "EVD-FLINT-006"
+  - "SRC-FLINT-006"
+result: "confirmed_atomic"
+method: "Human review approved by the project founder of the complete claim statement against its linked evidence and source record, applying the PL-307 v1.0 single-discrete-falsifiable-assertion rule."
+rationale: "The claim concerns one identifiable publication report of one spokesperson's public reassurance on a specified date. The quotation supplies the content of that reported reassurance. The claim does not separately assert that the reassurance was accurate or that the water was safe."
