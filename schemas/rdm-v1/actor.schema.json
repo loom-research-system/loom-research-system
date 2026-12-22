@@ -28,8 +28,8 @@
       "const": "RDM-1.0-draft"
     },
     "case_id": {
-      "type": "string",
-      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+      "const": "GLOBAL",
+      "description": "Actor registry entries are globally scoped; do not assign a research case to an Actor."
     },
     "record_version": {
       "type": "integer",
