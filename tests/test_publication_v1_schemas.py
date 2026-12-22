@@ -233,6 +233,11 @@ class PublicationSchemaTests(unittest.TestCase):
             "publication_status": "draft"
         }
         self.assertEqual(list(validator.iter_errors(draft)), [])
+        candidate = dict(draft)
+        candidate["publication_status"] = "candidate"
+        self.assertTrue(list(validator.iter_errors(candidate)))
+        candidate["manifest_hash"] = "sha256:" + "b" * 64
+        self.assertEqual(list(validator.iter_errors(candidate)), [])
         approved = dict(draft)
         approved.update({
             "publication_status": "approved",
