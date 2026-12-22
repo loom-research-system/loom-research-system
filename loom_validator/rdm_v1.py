@@ -68,6 +68,98 @@ def _load_schema(kind: str) -> dict[str, Any]:
     Draft7Validator.check_schema(schema)
     return schema
 
+EVENT_TYPE_VALUES = {
+    "claim_review", "atomicity_review", "triage_decision", "human_examination",
+    "promotion", "correction", "demotion", "g2_disposition", "editorial_approval",
+    "external_review", "researcher_response", "correction_evaluation", "erratum_notice",
+    "superseding_render", "no_change_decision", "hash_verification",
+}
+EVENT_TARGET_TYPES = {
+    "inquiry": "inquiry", "research_protocol": "research_protocol", "source": "source",
+    "evidence": "evidence", "observation": "observation", "claim": "claim",
+    "verification": "verification", "review": "review", "diagnostic": "diagnostic",
+    "artifact": "artifact", "correction": "correction", "event": "event", "actor": "actor",
+}
+
+
+def _event_envelope(record: dict[str, Any]) -> dict[str, Any]:
+    """Project an RDM Event onto the exact SRCVAL v1.0.2 hash envelope."""
+    return {
+        "event_id": record["id"],
+        "event_type": record["event_type"],
+        "actor": record["actor_id"],
+        "timestamp": record["occurred_at"],
+        "references": record["references"],
+        "rationale": record["rationale"],
+        "prev_event_hash": record["prev_event_hash"],
+        "event_hash": record["event_hash"],
+    }
+
+
+def validate_rdm_event_chain(events: list[dict[str, Any]]) -> list[str]:
+    """Validate one case's RDM Events against the SRCVAL v1.0.2 hash envelope."""
+    errors: list[str] = []
+    ordered = sorted(events, key=lambda item: item.get("sequence", -1))
+    if not ordered:
+        return errors
+    sequences = [item.get("sequence") for item in ordered]
+    if sequences != list(range(1, len(ordered) + 1)):
+        errors.append(f"{ordered[0].get('case_id')}: Event sequence must be contiguous from 1")
+    envelopes: list[dict[str, Any]] = []
+    for index, event in enumerate(ordered):
+        refs = event.get("references", [])
+        if not isinstance(refs, list):
+            errors.append(f"{event.get('id')}: Event references must be an array")
+            continue
+        ref_keys: list[tuple[str, str]] = []
+        for ref in refs:
+            if not isinstance(ref, dict):
+                errors.append(f"{event.get('id')}: malformed typed Event reference")
+                continue
+            target_type, target_id = ref.get("target_type"), ref.get("target_id")
+            if target_type not in EVENT_TARGET_TYPES or not isinstance(target_id, str):
+                errors.append(f"{event.get('id')}: invalid typed Event reference {ref!r}")
+                continue
+            ref_keys.append((target_type, target_id))
+        if ref_keys != sorted(ref_keys, key=lambda pair: (pair[0].encode("utf-8"), pair[1].encode("utf-8"))):
+            errors.append(f"{event.get('id')}: Event references must be byte-wise sorted")
+        if len(ref_keys) != len(set(ref_keys)):
+            errors.append(f"{event.get('id')}: duplicate typed Event reference")
+        target = (event.get("target_object_type"), event.get("target_object_id"))
+        if target not in ref_keys:
+            errors.append(f"{event.get('id')}: typed references must include the primary target_object")
+        input_ids = set(event.get("input_object_ids", []))
+        referenced_ids = {target_id for _, target_id in ref_keys}
+        if not input_ids.issubset(referenced_ids):
+            errors.append(f"{event.get('id')}: typed references omit one or more input_object_ids")
+        if index == 0:
+            if event.get("previous_event_id") is not None or event.get("prev_event_hash") is not None:
+                errors.append(f"{event.get('id')}: genesis Event must have no previous event ID or hash")
+        else:
+            previous = ordered[index - 1]
+            if event.get("previous_event_id") != previous.get("id"):
+                errors.append(f"{event.get('id')}: previous_event_id does not match preceding Event")
+            if event.get("prev_event_hash") != previous.get("event_hash"):
+                errors.append(f"{event.get('id')}: prev_event_hash does not match preceding Event hash")
+        try:
+            envelopes.append(_event_envelope(event))
+        except KeyError as exc:
+            errors.append(f"{event.get('id')}: missing SRCVAL envelope field {exc.args[0]}")
+    if len(envelopes) == len(ordered):
+        for event, envelope in zip(ordered, envelopes):
+            payload = dict(envelope)
+            supplied_hash = payload.pop("event_hash", None)
+            try:
+                encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+                actual_hash = "sha256:" + hashlib.sha256(encoded).hexdigest()
+            except (TypeError, ValueError) as exc:
+                errors.append(f"{event.get('id')}: SRCVAL envelope cannot be canonically serialized: {exc}")
+                continue
+            if supplied_hash != actual_hash:
+                errors.append(f"{event.get('id')}: event_hash does not match canonical SRCVAL envelope")
+    return errors
+
+
 def validate_record(record: dict[str, Any]) -> list[str]:
     kind = record.get("type")
     schema_name = SCHEMA_BY_KIND.get(kind)
@@ -274,12 +366,16 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
             current = supersession_edges[current]
 
     seen_sequences: set[tuple[str, int]] = set()
+    events_by_case: dict[str, list[dict[str, Any]]] = {}
     for record in by_id.values():
         if record.get("type") == "event" and isinstance(record.get("sequence"), int):
             key = (record.get("case_id", ""), record["sequence"])
             if key in seen_sequences:
                 errors.append(f"{record['id']}: duplicate event sequence {key[1]} in case {key[0]}")
             seen_sequences.add(key)
+            events_by_case.setdefault(record.get("case_id", ""), []).append(record)
+    for case_id, case_events in events_by_case.items():
+        errors.extend(validate_rdm_event_chain(case_events))
     return errors
 
 def validate_filesystem(records: list[dict[str, Any]], repo_root: Path = ROOT) -> list[str]:
