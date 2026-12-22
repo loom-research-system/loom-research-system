@@ -6,24 +6,27 @@
   "scope": {
     "jurisdiction": "Project Loom research repository",
     "subject": "SRCVAL-EXEC-1.0 selection-expression parser/evaluator and AT-25 conformance",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "identifiers": [
       "SRCVAL-EXEC-1.0",
       "AT-25-E13",
       "PR #25",
       "779f4193cf3be3ac14b856bb41cc7cc7c8caf3a1",
       "AT-25-E01-E12-RECONSTRUCTED",
-      "AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
+      "AT-25_E01-E12_RECONSTRUCTION_RECORD.md",
+      "conformance/selection_expression_independent.mjs",
+      "scripts/run_selection_expression_crosscheck.mjs",
+      "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md"
     ]
   },
   "requested_depth": "full_loom_audit",
   "status": "researching",
-  "routing_rationale": "Updated to record the project owner's explicit authorization to create new E01–E12 replacement vectors, while preserving the distinction from historical corpus recovery and pending CI.",
+  "routing_rationale": "Updated to record the second-language implementation, the passing E01–E12 cross-check, and the pending CI run for the expanded E01–E13 cross-check. The record explicitly limits the independence claim to implementation diversity.",
   "assessment": {
-    "status": "A newly authored, explicitly owner-authorized E01–E12 reconstruction suite has been added and wired into the parser contract tests. It is not a recovered historical corpus. CI execution on the resulting commit is pending; the E13 controlled negative vector remains separate. The grammar profile remains a review draft, the corrected grammar-version identifier is unassigned, and independent cross-implementation conformance remains unverified.",
-    "epistemic_status": "unresolved",
-    "as_of": "2026-12-21"
+    "status": "A separate JavaScript implementation and a Python/JavaScript outcome-comparison harness have been added. The harness compares Boolean results or standardized error category and Unicode-scalar location across the owner-authorized E01–E12 suite and the separately maintained E13 negative vector. CI run #88 passed for the E01–E12 cross-check (12 vectors, 46 checks), with E13 still separately validated by the Python workflow at that commit. The cross-check has since been extended to include E13; validation of that extension and the latest documentation/record commits is pending. Both implementations were prepared in the same project work session, so this is implementation diversity, not independent third-party authorship or external certification. The grammar remains a review draft; no adoption, grammar-version assignment, or G1-INV-01 operational proof is claimed.",
+    "epistemic_status": "supported",
+    "as_of": "2026-12-22"
   },
   "created": "2026-12-22T01:11:55Z",
-  "updated": "2026-12-22T03:00:00Z"
+  "updated": "2026-12-22T05:10:00Z"
 }
