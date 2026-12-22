@@ -105,7 +105,7 @@ class RDMV1SchemaTests(unittest.TestCase):
         event = next(r for r in graph if r["type"] == "event")
         event["references"] = []
         errors = validate_graph(graph)
-        self.assertTrue(any("omit" in error and "primary target" in error for error in errors))
+        self.assertTrue(any("typed references must include the primary target_object" in error for error in errors))
 
     def test_evidence_rejects_non_evidence_eligible_source(self):
         graph = [dict(record) for record in self.graph]
