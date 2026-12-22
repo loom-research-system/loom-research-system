@@ -1,0 +1,27 @@
+{
+  "id": "INQ-AT25-0001",
+  "type": "inquiry",
+  "question": "What is the verified implementation status of the SRCVAL-EXEC-1.0 selection-expression engine, including its bounded grammar, evaluation and rejection semantics, AT-25 regression coverage, repository validation, and independent cross-implementation conformance?",
+  "question_type": "implementation_status",
+  "scope": {
+    "jurisdiction": "Project Loom research repository",
+    "subject": "SRCVAL-EXEC-1.0 selection-expression parser/evaluator and AT-25 conformance",
+    "as_of": "2026-12-21",
+    "identifiers": [
+      "SRCVAL-EXEC-1.0",
+      "AT-25-E13",
+      "PR #25",
+      "779f4193cf3be3ac14b856bb41cc7cc7c8caf3a1"
+    ]
+  },
+  "requested_depth": "full_loom_audit",
+  "status": "researching",
+  "routing_rationale": "New, explicitly scoped repository inquiry created to track the active parser implementation and conformance work. The inquiry is not a claim of completed verification.",
+  "assessment": {
+    "status": "Implementation and unit-test work is present; persisted-record validation has not yet passed, and independent cross-implementation conformance remains unverified.",
+    "epistemic_status": "unresolved",
+    "as_of": "2026-12-21"
+  },
+  "created": "2026-12-22T01:11:55Z",
+  "updated": "2026-12-22T01:11:55Z"
+}
