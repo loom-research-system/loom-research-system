@@ -18,10 +18,10 @@
   "status": "researching",
   "routing_rationale": "New, explicitly scoped repository inquiry created to track the active parser implementation and conformance work. The inquiry is not a claim of completed verification.",
   "assessment": {
-    "status": "Implementation and unit-test work is present; persisted-record validation has not yet passed, and independent cross-implementation conformance remains unverified.",
+    "status": "The reference parser and its current regression suite pass in CI; AT-25-E13 passes; one persisted inquiry and one persisted plan pass schema validation; the complete repository validator passes. The grammar profile remains a review draft, the complete executable E01-E12 corpus is absent, and independent cross-implementation conformance remains unverified.",
     "epistemic_status": "unresolved",
     "as_of": "2026-12-21"
   },
   "created": "2026-12-22T01:11:55Z",
-  "updated": "2026-12-22T01:11:55Z"
+  "updated": "2026-12-22T01:50:13Z"
 }
