@@ -9,7 +9,7 @@ def derive_transitive_dependency_closure(
     records: list[dict[str, Any]],
     manifest: dict[str, Any],
     inventory: dict[str, Any],
-    release_integrity: dict[str, Any],
+    release_integrity: dict[str, Any] | None = None,
 ) -> tuple[dict[str, set[str]], list[str]]:
     """Derive closure from rendered Claims; compare inventory, Manifest and S9.
 
@@ -24,8 +24,8 @@ def derive_transitive_dependency_closure(
     errors: list[str] = []
     if not isinstance(records, list) or not all(isinstance(x, dict) for x in records):
         return closure, ["G1-MAN-01: records must be an array of objects"]
-    if not all(isinstance(x, dict) for x in (manifest, inventory, release_integrity)):
-        return closure, ["G1-MAN-01: Manifest, inventory and release-integrity must be objects"]
+    if not all(isinstance(x, dict) for x in (manifest, inventory)) or (release_integrity is not None and not isinstance(release_integrity, dict)):
+        return closure, ["G1-MAN-01: Manifest and inventory must be objects; release-integrity must be an object when supplied"]
 
     by_id: dict[str, dict[str, Any]] = {}
     for record in records:
@@ -159,6 +159,9 @@ def derive_transitive_dependency_closure(
     if manifest.get("events") != event_ids:
         errors.append("G1-HIST-01: Manifest.events does not equal the complete case Event chain in sequence order")
     closure["event"].update(event_ids)
+
+    if release_integrity is None:
+        return closure, errors
 
     # S9 rows bind every capture artifact for each derived Source. Compare the
     # schema's source_id and artifact_sha256 fields; actual bytes are checked by
