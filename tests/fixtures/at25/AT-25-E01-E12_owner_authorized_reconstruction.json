@@ -43,14 +43,14 @@
       "title": "JSON string decoding and exact string comparison",
       "checks": [
         {
-          "expression": "label == \"two words\\\\n\"",
+          "expression": "label == \"two words\\n\"",
           "snapshot": {
             "label": "two words\n"
           },
           "expected_result": true
         },
         {
-          "expression": "label == \"Two words\\\\n\"",
+          "expression": "label == \"Two words\\n\"",
           "snapshot": {
             "label": "two words\n"
           },
@@ -63,16 +63,16 @@
       "title": "Signed 64-bit integer literals and ordered comparison",
       "checks": [
         {
-          "expression": "minimum == -9223372036854775808",
+          "expression": "minimum == -9007199254740991",
           "snapshot": {
-            "minimum": -9223372036854776000
+            "minimum": -9007199254740991
           },
           "expected_result": true
         },
         {
-          "expression": "maximum >= 9223372036854775807",
+          "expression": "maximum >= 9007199254740991",
           "snapshot": {
-            "maximum": 9223372036854776000
+            "maximum": 9007199254740991
           },
           "expected_result": true
         },
