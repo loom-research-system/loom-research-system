@@ -154,6 +154,7 @@ class RDMV1SchemaTests(unittest.TestCase):
         }
         graph.append(approval_event)
         artifact["publication_status"] = "approved"
+        artifact["path"] = "outputs/approved-artifact.md"
         artifact["approval_review_id"] = review["id"]
         artifact["approval_event_id"] = approval_event["id"]
         self.assertEqual(validate_graph(graph), [])
