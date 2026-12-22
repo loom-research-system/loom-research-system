@@ -43,6 +43,13 @@ def tokenize(source: str) -> list[Token]:
                 raise SelectionExpressionError("PARSE_INVALID_ESCAPE", i + exc.pos, "invalid JSON string literal") from exc
             if not isinstance(value, str):
                 raise SelectionExpressionError("PARSE_INVALID_SYNTAX", i, "expected string literal")
+            # Python strings can contain lone UTF-16 surrogate code points after
+            # decoding JSON escapes. They are not Unicode scalar values and
+            # therefore cannot participate in this contract's scalar offsets.
+            if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+                raise SelectionExpressionError(
+                    "PARSE_INVALID_ESCAPE", i, "string contains an unpaired surrogate"
+                )
             out.append(Token("LITERAL", value, i, i + consumed)); i += consumed; continue
         if ch in "(),{}.":
             out.append(Token(ch, ch, i, i + 1)); i += 1; continue
