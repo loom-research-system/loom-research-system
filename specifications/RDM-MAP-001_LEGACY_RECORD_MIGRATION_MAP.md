@@ -64,6 +64,10 @@ For each legacy record considered for migration:
 - exact historical review evidence, if any, and whether it is sufficient to instantiate REV records;
 - complete enumeration of all legacy YAML records and their schema validation status. Inventory counts alone are not a per-record conformance report.
 
-## 6. Non-claims
+## 6. File-level inventory follow-up
+
+The complete 73-path artifact YAML file index is recorded in [RDM-INV-002](RDM-INV-002_ARTIFACT_YAML_FILE_LEVEL_INVENTORY.md). It records family counts and known filename/internal-ID mismatches. It is a path inventory, not a per-record semantic or schema-conformance result.
+
+## 7. Non-claims
 
 This map does not certify all 73 baseline artifact YAML records, does not establish that every source file is present, does not prove all references resolve, and does not declare Flint or any other case a complete v1 graph. Those require executable migration inventory and graph validation.
