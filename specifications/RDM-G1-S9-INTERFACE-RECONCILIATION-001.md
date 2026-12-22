@@ -199,8 +199,8 @@ The dry-run validator therefore applies this provisional interpretation: both re
 ## 9. Implementation order and acceptance criteria
 
 1. Freeze the RDM-to-Manifest identity and Claim-only inventory-state bridge as pre-adoption clarifications.
-2. Reconcile RDM Source preservation fields with the P1/P2/P3/P0 and hash-state contract.
-3. Resolve the Event envelope and canonical hash-chain representation; implement genesis and three-anchor checks.
+2. Complete dependency-closure proof for Manifest.sources, then run the Source preservation adapter against real case files and bind every closure artifact into the S9 integrity record.
+3. Integrate the RDM Event/SRCVAL chain head with gate-result, reviewer-package custody, and release-integrity anchors; define and test their ordering and invalidation behavior.
 4. Extend Review/Artifact/Event representation for M7 finding disposition, researcher response, review ordering, and exact editorial candidate binding.
 5. Implement Manifest and inventory schema validation, canonical hash verification, claim-selection equality, state-summary recomputation, and dependency closure.
 6. Implement S7 G1 rules and S9 G1-REV-01, G1-EDIT-01, and G1-REL-01 as separate stage-specific validators.
