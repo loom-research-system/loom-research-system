@@ -2,7 +2,7 @@
 
 **Document ID:** RDM-ARCH-001  
 **Version:** 0.1  
-**Status:** Draft architecture decision — not adopted or frozen  
+**Status:** Approved architecture baseline for implementation drafting — 2026-12-22. Not normatively adopted or frozen.
 **Work branch:** `work/research-data-model-v1-current`  
 **Baseline:** `fix/research-intake-validation` at `9e48ff3214bfeba9ae287ff31f7c9f845cb087f2`  
 **Authority:** Subordinate to PL-307 v1.0 (LOCKED), PL-001 v1.1, and the applicable preservation/G1 contracts.
