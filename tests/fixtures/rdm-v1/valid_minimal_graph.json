@@ -279,7 +279,16 @@
     "target_object_type": "claim",
     "result": "synthetic",
     "method": "fixture",
-    "rationale": "Test only."
+    "rationale": "Test only.",
+    "event_type": "human_examination",
+    "references": [
+      {
+        "target_type": "claim",
+        "target_id": "CLM-FLINT-001"
+      }
+    ],
+    "prev_event_hash": null,
+    "event_hash": "sha256:8e94c011d6f9d10c3e1a23e4d38a47dc7265b9a5d0b649aeb9dc4e65cd315a0e"
   },
   "actor": {
     "id": "ACT-0001",
