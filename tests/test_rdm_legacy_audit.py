@@ -34,6 +34,23 @@ class LegacyArtifactAuditTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["classification"], "unmapped_manifest")
 
+    def test_executed_legacy_schema_classification_counts(self):
+        self.assertEqual(
+            self.report["classification_counts"],
+            {"legacy_schema_valid": 55, "legacy_schema_invalid": 17, "unmapped_manifest": 1},
+        )
+        self.assertEqual(self.report["duplicate_ids"], {})
+
+    def test_all_seventeen_invalid_records_are_explicitly_identified(self):
+        invalid_paths = {
+            record["path"] for record in self.report["records"]
+            if record["classification"] == "legacy_schema_invalid"
+        }
+        self.assertEqual(len(invalid_paths), 17)
+        self.assertIn("artifacts/flint/EVT-FLINT-008.yaml", invalid_paths)
+        self.assertIn("artifacts/ndaa/MECH-PROC-001.yaml", invalid_paths)
+        self.assertIn("artifacts/eros-ndaa219/DIAG-EROS-001.yaml", invalid_paths)
+
     def test_legacy_case_and_version_fields_are_not_fabricated(self):
         self.assertEqual(self.report["records_missing_rdm_v1_common_fields"], 73)
         for record in self.report["records"]:
