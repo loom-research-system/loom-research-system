@@ -133,7 +133,7 @@ class RDMV1SchemaTests(unittest.TestCase):
     def test_published_artifact_requires_approval_fields(self):
         artifact = dict(next(r for r in self.graph if r["type"] == "artifact"))
         artifact["publication_status"] = "published"
-        self.assertTrue(any("approval_review_id" in error for error in validate_record(artifact)))
+        self.assertTrue(any("approval_event_id" in error for error in validate_record(artifact)))
         self.assertTrue(any("published_at" in error for error in validate_record(artifact)))
 
     def test_artifact_approval_must_bind_approved_review_and_human_event(self):
@@ -167,8 +167,11 @@ class RDMV1SchemaTests(unittest.TestCase):
 
     def test_supersession_requires_monotonic_version_and_acyclic_chain(self):
         graph = [dict(record) for record in self.graph]
-        claims = [r for r in graph if r["type"] == "claim"]
-        first, second = claims[0], claims[1]
+        first = next(r for r in graph if r["type"] == "claim")
+        second = dict(first)
+        second["id"] = "CLM-FLINT-002"
+        second["record_version"] = 1
+        graph.append(second)
         first["supersedes"] = second["id"]
         second["supersedes"] = first["id"]
         first["record_version"] = 2
