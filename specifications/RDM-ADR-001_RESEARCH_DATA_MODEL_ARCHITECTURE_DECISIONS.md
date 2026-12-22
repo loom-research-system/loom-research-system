@@ -2,7 +2,9 @@
 
 **Document ID:** RDM-ADR-001  
 **Version:** 0.1  
-**Status:** Proposed decisions — pending human approval  
+**Status:** Approved v1 design baseline for implementation drafting — 2026-12-22. Not a normative adoption or schema freeze.
+
+**Approval record:** The user approved all ten recommendations in this ADR on 2026-12-22. Approval authorizes drafting and implementation against these decisions on the work branch. It does not authorize merging to main, merging PR #25, changing locked PL-307 v1.0, or declaring the completed data model normatively adopted.
 **Parent:** RDM-ARCH-001 v0.1; RDM-DMS-001 v0.1  
 **Work branch:** `work/research-data-model-v1-current`
 
