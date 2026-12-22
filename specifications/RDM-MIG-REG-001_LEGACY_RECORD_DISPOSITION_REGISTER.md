@@ -1,7 +1,7 @@
 # RDM-MIG-REG-001 — Legacy Record Disposition Register
 
 **Status:** Initial exhaustive disposition register; no record migration authorized or performed.
-**Audit source:** RDM-LEGACY-AUDIT-001; workflow run 51104420997 (code and record audit passed).
+**Audit source:** RDM-LEGACY-AUDIT-001; workflow run 51105530146 (code and record audit passed).
 **Scope:** 73 artifact YAML files at branch snapshot `1bfaa252c78c79955a1f8f5e18f1776ec60a8957`. Later commits changed audit documentation and regression assertions only.
 
 ## 1. Summary
