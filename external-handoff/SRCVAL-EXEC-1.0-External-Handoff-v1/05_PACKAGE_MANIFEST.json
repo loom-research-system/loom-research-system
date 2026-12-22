@@ -1,0 +1,76 @@
+{
+  "package_id": "SRCVAL-EXEC-1.0-EXTERNAL-HANDOFF-v1",
+  "package_status": "frozen_input_snapshot",
+  "created_utc": "2026-12-22",
+  "source_repository": "loom-research-system/loom-research-system",
+  "source_commit": "9e48ff3214bfeba9ae287ff31f7c9f845cb087f2",
+  "source_commit_url": "https://github.com/loom-research-system/loom-research-system/commit/9e48ff3214bfeba9ae287ff31f7c9f845cb087f2",
+  "source_branch_at_preparation": "fix/research-intake-validation",
+  "purpose": "External blind implementation of SRCVAL-EXEC-1.0 bounded selection-expression parser/evaluator",
+  "hash_algorithm": "SHA-256",
+  "hash_encoding": "Exact UTF-8 bytes of each packaged file as retrieved from the source commit and copied into this package; byte counts are UTF-8 byte lengths.",
+  "files": [
+    {
+      "file": "00_START_HERE.md",
+      "sha256": "9c026d2931f0adeffd5140b24eccfb717261009069d54b814944b830ae1fc7be",
+      "bytes": 2817,
+      "role": "Handoff overview and implementer instructions"
+    },
+    {
+      "file": "01_EXTERNAL_IMPLEMENTATION_PACKET.md",
+      "source_path": "conformance/SRCVAL-EXEC-1.0_EXTERNAL_BLIND_IMPLEMENTATION_PACKET.md",
+      "source_blob_sha": "db399098c4c19f9a4db962a935f6e829ef510ea4",
+      "sha256": "b21a141b30b1eab6f504a53252b367314f8fb29f1f46692d15d41f416186a21f",
+      "bytes": 6345,
+      "role": "Formal independence and acceptance packet"
+    },
+    {
+      "file": "02_BOUNDED_GRAMMAR_PROFILE.md",
+      "source_path": "specifications/SRCVAL-EXEC-1.0_BOUNDED_GRAMMAR_IMPLEMENTATION_PROFILE.md",
+      "source_blob_sha": "303eea8d320e0b8a6eae655edbd65054480c0878",
+      "sha256": "4e8359bec87dc5d787c44a72f03e5e2b57f3878b7d3158c5bec347b7e5c70734",
+      "bytes": 7886,
+      "role": "Grammar and execution semantics; draft, not adopted"
+    },
+    {
+      "file": "03_AT-25_E01-E12_VECTORS.json",
+      "source_path": "tests/fixtures/at25/AT-25-E01-E12_owner_authorized_reconstruction.json",
+      "source_blob_sha": "11e6541bdfa408c3d8ce13a1ff0290de23eac085",
+      "sha256": "a7f37fdde076da70a66935364a7fda13f980856b3fd607b3d3acd88c34626514",
+      "bytes": 11951,
+      "role": "Newly authored owner-authorized vectors; not historical recovery"
+    },
+    {
+      "file": "04_AT-25_E13_NEGATIVE_VECTOR.yaml",
+      "source_path": "tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml",
+      "source_blob_sha": "f25a626e6be27b1e35bb52906b5990ed925f21b2",
+      "sha256": "54043c2cfdff2211231aecfd2bd43263fee52bdb35d6444c1b739059b2e0305b",
+      "bytes": 1512,
+      "role": "Newly authored controlled negative vector; not historical Flint syntax"
+    },
+    {
+      "file": "06_IMPLEMENTER_ASSIGNMENT.md",
+      "sha256": "e9eabec7754fc4f89482cf53634ff063f59feafc118d49e407b8170b204a4708",
+      "bytes": 3964,
+      "role": "Detailed technical assignment and deliverables"
+    }
+  ],
+  "excluded_materials": [
+    "loom_validator/selection_expression.py",
+    "conformance/selection_expression_independent.mjs",
+    "scripts/selection_expression_python_oracle.py",
+    "scripts/run_selection_expression_crosscheck.mjs",
+    "Existing implementation-specific tests"
+  ],
+  "known_open_portability_questions": [
+    "The exact Unicode whitespace set outside strings is not fully specified.",
+    "A canonical interchange representation for signed 64-bit integers outside JavaScript's safe-integer range is not specified."
+  ],
+  "limitations": [
+    "E01-E12 are newly authored owner-authorized vectors, not recovered historical AT-25 tests.",
+    "E13 is a newly authored negative test and does not establish historical Flint syntax.",
+    "This package does not adopt or freeze the grammar normatively.",
+    "A successful external implementation would establish agreement only for the supplied finite corpus, subject to review."
+  ],
+  "authorization_boundary": "No repository write access, source inspection, specification amendment, fixture amendment, normative adoption, PR merge, public conformance claim, or payment is authorized by this package."
+}
