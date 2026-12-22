@@ -60,7 +60,7 @@
     },
     {
       "id": "AT-25-E03",
-      "title": "Signed 64-bit integer literals and ordered comparison",
+      "title": "Signed integer literals and ordered comparison",
       "checks": [
         {
           "expression": "minimum == -9007199254740991",
@@ -80,6 +80,27 @@
           "expression": "n < 0",
           "snapshot": {
             "n": -1
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n != 4",
+          "snapshot": {
+            "n": 3
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n <= 3",
+          "snapshot": {
+            "n": 3
+          },
+          "expected_result": true
+        },
+        {
+          "expression": "n > 2",
+          "snapshot": {
+            "n": 3
           },
           "expected_result": true
         }
@@ -278,6 +299,13 @@
             ]
           },
           "expected_error": "MISSING_FIELD"
+        },
+        {
+          "expression": "every(records, active == true)",
+          "snapshot": {
+            "records": null
+          },
+          "expected_error": "INVALID_COLLECTION"
         }
       ]
     },
@@ -384,6 +412,55 @@
             "value": 1
           },
           "expected_error": "PARSE_INVALID_TOKEN"
+        },
+        {
+          "expression": "every(records, active == true",
+          "snapshot": {
+            "records": []
+          },
+          "expected_error": "PARSE_INVALID_SYNTAX"
+        },
+        {
+          "expression": "value == 1 trailing",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "PARSE_TRAILING_TOKEN"
+        },
+        {
+          "expression": "value == \"\\q\"",
+          "snapshot": {
+            "value": "q"
+          },
+          "expected_error": "PARSE_INVALID_ESCAPE"
+        },
+        {
+          "expression": "value == 9223372036854775808",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INTEGER_OUT_OF_RANGE"
+        },
+        {
+          "expression": "value in {}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INVALID_SET_MEMBER"
+        },
+        {
+          "expression": "value in {1, 1}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "DUPLICATE_SET_MEMBER"
+        },
+        {
+          "expression": "value in {1, \"1\"}",
+          "snapshot": {
+            "value": 1
+          },
+          "expected_error": "INVALID_SET_MEMBER"
         }
       ]
     }
