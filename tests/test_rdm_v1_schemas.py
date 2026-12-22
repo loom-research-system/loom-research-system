@@ -80,5 +80,26 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("duplicate event sequence" in error for error in errors))
 
+    def test_evidence_rejects_non_evidence_eligible_source(self):
+        graph = [dict(record) for record in self.graph]
+        source = next(r for r in graph if r["type"] == "source")
+        source["preservation"]["evidence_eligible"] = False
+        errors = validate_graph(graph)
+        self.assertTrue(any("not evidence-eligible" in error for error in errors))
+
+    def test_evidence_source_hash_must_match_original_hash(self):
+        graph = [dict(record) for record in self.graph]
+        evidence = next(r for r in graph if r["type"] == "evidence")
+        evidence["source_sha256"] = "sha256:" + "c" * 64
+        errors = validate_graph(graph)
+        self.assertTrue(any("does not match verified original Source hash" in error for error in errors))
+
+    def test_event_cannot_be_recorded_before_it_occurs(self):
+        graph = [dict(record) for record in self.graph]
+        event = next(r for r in graph if r["type"] == "event")
+        event["occurred_at"] = "2026-12-23T09:00:00Z"
+        errors = validate_graph(graph)
+        self.assertTrue(any("occurred_at is after recorded_at" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()
