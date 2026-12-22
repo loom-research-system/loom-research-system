@@ -11,17 +11,19 @@
       "SRCVAL-EXEC-1.0",
       "AT-25-E13",
       "PR #25",
-      "779f4193cf3be3ac14b856bb41cc7cc7c8caf3a1"
+      "779f4193cf3be3ac14b856bb41cc7cc7c8caf3a1",
+      "AT-25-E01-E12-RECONSTRUCTED",
+      "AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
     ]
   },
   "requested_depth": "full_loom_audit",
   "status": "researching",
-  "routing_rationale": "New, explicitly scoped repository inquiry created to track the active parser implementation and conformance work. The inquiry is not a claim of completed verification.",
+  "routing_rationale": "Updated to record the project owner's explicit authorization to create new E01–E12 replacement vectors, while preserving the distinction from historical corpus recovery and pending CI.",
   "assessment": {
-    "status": "The reference parser and its current regression suite pass in CI; AT-25-E13 passes; one persisted inquiry and one persisted plan pass schema validation; the complete repository validator passes. The grammar profile remains a review draft, the complete executable E01-E12 corpus is absent, and independent cross-implementation conformance remains unverified.",
+    "status": "A newly authored, explicitly owner-authorized E01–E12 reconstruction suite has been added and wired into the parser contract tests. It is not a recovered historical corpus. CI execution on the resulting commit is pending; the E13 controlled negative vector remains separate. The grammar profile remains a review draft, the corrected grammar-version identifier is unassigned, and independent cross-implementation conformance remains unverified.",
     "epistemic_status": "unresolved",
     "as_of": "2026-12-21"
   },
   "created": "2026-12-22T01:11:55Z",
-  "updated": "2026-12-22T01:50:13Z"
+  "updated": "2026-12-22T03:00:00Z"
 }
