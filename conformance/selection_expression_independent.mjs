@@ -168,7 +168,7 @@ class Reader {
     if (this.t.kind === "CMP") { const op=this.take("CMP"); return {k:"cmp",a:op.start,v:op.value,c:[left,this.value()]}; }
     if (this.t.kind === "IN") {
       const op=this.take("IN"); const target=this.membershipTarget();
-      if (target.k==="path" && target.v==="record_universe") fault("INVALID_MEMBERSHIP_TARGET",target.a,"record_universe is not a supported target");
+      if (target.k==="path" && target.v.length===1 && target.v[0]==="record_universe") fault("INVALID_MEMBERSHIP_TARGET",target.a,"record_universe is not a supported target");
       return {k:"in",a:op.start,c:[left,target]};
     }
     return {k:"truth",a:left.a,c:[left]};
