@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Source",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "title",
+    "publisher",
+    "primary_secondary",
+    "independence",
+    "retrieval_status",
+    "retrieval_method",
+    "copyright_status",
+    "source_assessment",
+    "preservation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "source"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "string"
+    },
+    "primary_secondary": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "independence": {
+      "type": "boolean"
+    },
+    "independence_basis": {
+      "type": "string"
+    },
+    "retrieval_status": {
+      "enum": [
+        "discovered",
+        "retrieved",
+        "inaccessible",
+        "withdrawn"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retrieval_method": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "copyright_status": {
+      "enum": [
+        "public_domain",
+        "creative_commons",
+        "fair_use",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "source_assessment": {
+      "type": "object"
+    },
+    "preservation": {
+      "type": "object",
+      "required": [
+        "policy_version",
+        "level",
+        "original_hash_status",
+        "artifacts",
+        "limitations"
+      ],
+      "properties": {
+        "policy_version": {
+          "const": "LOOM-PRES-1.0"
+        },
+        "level": {
+          "enum": [
+            "original_bytes",
+            "archival_capture",
+            "rendered_capture",
+            "metadata_only"
+          ]
+        },
+        "original_hash_status": {
+          "enum": [
+            "verified",
+            "pending",
+            "not_applicable"
+          ]
+        },
+        "original_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "artifact_id",
+              "artifact_type",
+              "path",
+              "media_type",
+              "byte_length",
+              "sha256",
+              "captured_at",
+              "capture_method",
+              "completeness",
+              "limitations"
+            ],
+            "properties": {
+              "artifact_id": {
+                "type": "string",
+                "pattern": "^CAP-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+              },
+              "artifact_type": {
+                "enum": [
+                  "original_source_bytes",
+                  "warc_capture",
+                  "web_archive_export",
+                  "pdf_capture",
+                  "full_page_screenshot",
+                  "screenshot_set",
+                  "other_capture"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "media_type": {
+                "type": "string"
+              },
+              "byte_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "capture_method": {
+                "type": "string"
+              },
+              "completeness": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "unknown"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
