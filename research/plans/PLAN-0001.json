@@ -35,9 +35,11 @@
       "suggested_sources": [
         "tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml",
         "scripts/run_at25_selection_expression.py",
-        "GitHub Actions run #67"
+        "GitHub Actions run #67",
+        "tests/fixtures/at25/AT-25-E01-E12_owner_authorized_reconstruction.json",
+        "specifications/AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "04-repository-validation",
@@ -74,9 +76,10 @@
     "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
     "What independent implementation will be used for cross-implementation conformance, and who will attest to its independence?",
-    "Can the complete historical AT-25-E01–E12 executable vector corpus be recovered or formally re-authored and approved?"
+    "Does the newly authored owner-authorized E01–E12 replacement suite pass on the resulting branch commit, and do the vectors require correction after CI?",
+    "What independent implementation will execute the same approved vector set, and who will attest to its independence?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T01:50:13Z"
+  "updated": "2026-12-22T03:00:00Z"
 }
