@@ -176,7 +176,6 @@ class PublicationManifestInventoryTests(unittest.TestCase):
             "reason": "Not rendered in this candidate.",
             "disposition": "excluded_from_rendered"
         }]
-        manifest["claims"] = []
         errors = validate_manifest_inventory(manifest, inventory, records, "MANIFEST-FLINT-001")
         self.assertTrue(any("Manifest claims do not equal" in error for error in errors))
 
