@@ -88,7 +88,7 @@ An Artifact identifies the output bytes, media type, version, content hash, size
 7. **Lifecycle validation:** transitions, approval authority, required Event/Review presence, immutability and supersession are valid.
 8. **Publication closure:** Artifact dependencies match the Manifest and the release package; G1/S9 rules remain governing.
 
-The current `rdm_v1.py` implements schema and typed-reference validation, case boundaries, Event target/sequence checks, source/evidence preservation-link checks, selected timestamp ordering, human reviewer and correction-authority checks, external-adversarial reviewer classification, approval binding for approved/published Artifacts, human actor requirements for authority-bearing Event action labels, and acyclic/increasing-version supersession. It does not yet recompute hashes from filesystem bytes, establish filesystem closure, enforce the complete PL-307 transition and actor-authority/capacity rules, verify all temporal relationships, or verify Manifest/G1/S9 closure. Those remain explicit implementation work, not assumed behavior.
+The current `rdm_v1.py` implements schema and typed-reference validation, case boundaries, Event target/sequence checks, source/evidence preservation-link checks, selected timestamp ordering, human reviewer and correction-authority checks, external-adversarial reviewer classification, approval binding for approved/published Artifacts, human actor requirements for authority-bearing Event action labels, and acyclic/increasing-version supersession. A separate validate_filesystem() function now recomputes declared SHA-256 hashes and byte lengths for Source preservation artifacts and Artifact output files when explicitly invoked. It is not yet wired into the repository-wide release validator. The system does not yet establish complete filesystem closure, enforce the full PL-307 transition and Actor authority/capacity rules, verify every temporal relationship, or verify Manifest/G1/S9 closure. Those remain explicit implementation work, not assumed behavior.
 
 ## 9. Fixture boundary
 
@@ -112,3 +112,13 @@ The prospective v1 schema/validator layer now enforces these additional rules:
 - Event actions whose labels contain promotion, demotion, approval, publication, correction, retraction or withdrawal require a human Actor.
 
 These are structural and authority safeguards, not a complete implementation of PL-307, the Publication Pipeline, G1 or S9. The validator does not yet verify an Actor's authority scope, auditor agreement, capacity limit, or full independence-distance requirements.
+
+## 12. Filesystem integrity helper
+
+The validator now provides validate_filesystem(records, repo_root), which:
+- rejects absolute and parent-traversal paths and paths resolving outside the supplied repository root;
+- requires each declared Source preservation artifact to exist and verifies exact byte length and SHA-256;
+- verifies an Artifact output file's exact byte length and content_sha256 when a path is supplied;
+- requires an output path for approved/published Artifacts.
+
+This helper is exercised by temporary-directory positive and negative tests. It is not yet automatically run by the legacy repository validator or release pipeline. The synthetic fixture does not contain the referenced real-world bytes, so it is not a filesystem-preservation proof.
