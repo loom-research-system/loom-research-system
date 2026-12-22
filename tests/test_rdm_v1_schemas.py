@@ -168,6 +168,7 @@ class RDMV1SchemaTests(unittest.TestCase):
         artifact["path"] = "outputs/approved-artifact.md"
         artifact["approval_review_id"] = review["id"]
         artifact["approval_event_id"] = approval_event["id"]
+        artifact["manifest_hash"] = "sha256:" + "c" * 64
         self.assertEqual(validate_graph(graph), [])
         review["disposition"] = "no_opinion"
         self.assertTrue(any("approval Review must target this Artifact" in e for e in validate_graph(graph)))
