@@ -131,9 +131,17 @@
     {
       "if": {
         "properties": {
+          "publication_status": {"const": "candidate"}
+        },
+        "required": ["publication_status"]
+      },
+      "then": {"required": ["manifest_hash"]}
+    },
+    {
+      "if": {
+        "properties": {
           "publication_status": {
             "enum": [
-              "candidate",
               "approved",
               "published"
             ]
