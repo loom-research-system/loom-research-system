@@ -171,7 +171,12 @@ def _compare(op, a, b, location):
         if a is None or b is None:
             eq = a is None and b is None
             return eq if op == "==" else not eq
-        _same_type(a, b, location); eq = a == b
+        _same_type(a, b, location)
+        if _type(a) not in ("boolean", "integer", "string"):
+            raise SelectionExpressionError(
+                "TYPE_MISMATCH", location, "equality requires scalar operands"
+            )
+        eq = a == b
         return eq if op == "==" else not eq
     if a is None or b is None:
         raise SelectionExpressionError("NULL_ORDERED_COMPARISON", location, "ordered comparison involving null")
