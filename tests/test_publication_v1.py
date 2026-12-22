@@ -14,7 +14,8 @@ def make_snapshot():
         {
             "id": "CLM-FLINT-001", "type": "claim", "case_id": "FLINT",
             "status": "under_review", "epistemic_status": "proposed",
-            "verification_level": "none", "promotion_stage": "candidate"
+            "verification_level": "none", "promotion_stage": "candidate",
+            "evidence_ids": ["EVD-FLINT-001"]
         },
         {
             "id": "EVD-FLINT-001", "type": "evidence", "case_id": "FLINT",
