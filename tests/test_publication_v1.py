@@ -262,6 +262,96 @@ class PublicationReleaseIntegrityTests(unittest.TestCase):
         )
         self.assertTrue(any("final_artifact_hash does not match" in error for error in errors))
 
+    def test_m7_requires_review_package_custody_receipt(self):
+        manifest, inventory, _ = make_snapshot()
+        manifest["release_class"] = "m7_public"
+        package = b"reviewer access package"
+        package_hash = bytes_sha256(package)
+        manifest["external_review_reference"] = {
+            "reviewer_id": "ACT-9001",
+            "independence_disclosure_ref": "EVT-FLINT-090",
+            "review_event_ref": "EVT-FLINT-091",
+            "report_ref": "reports/review.md",
+            "access_package_ref": package_hash
+        }
+        artifact_bytes = b"final M7 artifact"
+        manifest_hash = canonical_sha256(manifest)
+        approval = {
+            "event_id": "EVT-FLINT-092",
+            "event_type": "editorial_approval",
+            "approved_manifest_hash": manifest_hash,
+            "approved_final_artifact_hash": bytes_sha256(artifact_bytes)
+        }
+        integrity = {
+            "records_head": manifest["records_head"],
+            "manifest_hash": manifest_hash,
+            "case_scope_inventory_hash": inventory["inventory_hash"],
+            "preservation_artifact_hashes": [],
+            "event_head_hash": "sha256:" + "e" * 64,
+            "approval_event_ref": approval["event_id"],
+            "build_identifier": "build-m7",
+            "build_inputs": {
+                "renderer_version": "renderer/1.0",
+                "template_hash": "sha256:" + "f" * 64,
+                "toolchain_ids": ["python/3"]
+            },
+            "final_artifact_hash": bytes_sha256(artifact_bytes),
+            "generated_at": "2026-12-22T12:05:00Z",
+            "generated_by": "ACT-0001",
+            "integrity_record_hash": "sha256:" + "0" * 64
+        }
+        integrity["integrity_record_hash"] = canonical_sha256(integrity, "integrity_record_hash")
+        receipt = {
+            "custodian_id": "ACT-9002",
+            "package_sha256": package_hash,
+            "event_head_hash": integrity["event_head_hash"]
+        }
+        errors = validate_release_integrity(
+            integrity, manifest, inventory, artifact_bytes, {},
+            integrity["event_head_hash"], approval, package, receipt
+        )
+        self.assertEqual(errors, [])
+        errors = validate_release_integrity(
+            integrity, manifest, inventory, artifact_bytes, {},
+            integrity["event_head_hash"], approval
+        )
+        self.assertTrue(any("custody receipt" in error for error in errors))
+
+    def test_release_integrity_rejects_approval_hash_mismatch(self):
+        manifest, inventory, _ = make_snapshot()
+        artifact_bytes = b"synthetic final artifact"
+        manifest_hash = canonical_sha256(manifest)
+        approval = {
+            "event_id": "EVT-FLINT-092",
+            "event_type": "build_approval",
+            "approved_manifest_hash": "sha256:" + "9" * 64,
+            "approved_final_artifact_hash": bytes_sha256(artifact_bytes)
+        }
+        integrity = {
+            "records_head": manifest["records_head"],
+            "manifest_hash": manifest_hash,
+            "case_scope_inventory_hash": inventory["inventory_hash"],
+            "preservation_artifact_hashes": [],
+            "event_head_hash": "sha256:" + "e" * 64,
+            "approval_event_ref": approval["event_id"],
+            "build_identifier": "build-1",
+            "build_inputs": {
+                "renderer_version": "renderer/1.0",
+                "template_hash": "sha256:" + "f" * 64,
+                "toolchain_ids": ["python/3"]
+            },
+            "final_artifact_hash": bytes_sha256(artifact_bytes),
+            "generated_at": "2026-12-22T12:05:00Z",
+            "generated_by": "ACT-0001",
+            "integrity_record_hash": "sha256:" + "0" * 64
+        }
+        integrity["integrity_record_hash"] = canonical_sha256(integrity, "integrity_record_hash")
+        errors = validate_release_integrity(
+            integrity, manifest, inventory, artifact_bytes, {},
+            integrity["event_head_hash"], approval
+        )
+        self.assertTrue(any("approved_manifest_hash differs" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
