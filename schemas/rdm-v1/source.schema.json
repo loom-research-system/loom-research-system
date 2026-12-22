@@ -120,7 +120,8 @@
         "level",
         "original_hash_status",
         "artifacts",
-        "limitations"
+        "limitations",
+        "inspection_method"
       ],
       "properties": {
         "policy_version": {
@@ -224,9 +225,135 @@
           "items": {
             "type": "string"
           }
+        },
+        "inspection_method": {
+          "enum": [
+            "direct_file_review",
+            "archive_capture_review",
+            "rendered_capture_review",
+            "metadata_only"
+          ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": "original_bytes"
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "original_hash_status": {
+                "const": "verified"
+              },
+              "evidence_eligible": {
+                "const": true
+              },
+              "artifacts": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "artifact_type": {
+                      "const": "original_source_bytes"
+                    }
+                  },
+                  "required": [
+                    "artifact_type"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "original_hash_status": {
+                "const": "pending"
+              }
+            },
+            "required": [
+              "original_hash_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "archival_capture",
+                  "rendered_capture"
+                ]
+              },
+              "evidence_eligible": {
+                "const": true
+              },
+              "artifacts": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": "metadata_only"
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "original_hash_status": {
+                "enum": [
+                  "pending",
+                  "not_applicable"
+                ]
+              },
+              "evidence_eligible": {
+                "const": false
+              },
+              "inspection_method": {
+                "const": "metadata_only"
+              },
+              "artifacts": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "archival_capture",
+                  "rendered_capture"
+                ]
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "artifacts": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "additionalProperties": false
