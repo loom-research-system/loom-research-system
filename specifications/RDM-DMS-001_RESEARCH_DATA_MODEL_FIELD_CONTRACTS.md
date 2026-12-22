@@ -2,7 +2,7 @@
 
 **Document ID:** RDM-DMS-001  
 **Version:** 0.1  
-**Status:** Draft for architecture review; not adopted  
+**Status:** Draft implementation contract; v1 prospective schemas have been added under `schemas/rdm-v1/`. Not normatively adopted or frozen.
 **Parent:** RDM-ARCH-001 v0.1  
 **Work branch:** `work/research-data-model-v1-current`  
 **Normative boundary:** Subordinate to PL-307 v1.0 and applicable project/preservation/publication governance.
@@ -425,3 +425,8 @@ This draft is ready to move to schema authoring only after:
 - the migration approach preserves historical records.
 
 **Status:** Draft field contract. It does not replace current schemas, validate current artifacts, or authorize publication/release.
+
+
+## 12. Implementation addendum — 2026-12-22
+
+Prospective Draft-07 JSON Schema files now exist under `schemas/rdm-v1/` for all 13 canonical objects. They are a draft implementation layer and do not replace legacy schemas or grandfathered records. Each prospective v1 record currently requires `id`, `type`, `schema_version`, `case_id`, `record_version`, `created_at`, `recorded_at`, and `created_by`; the per-object required fields are defined in the corresponding schema. This is stricter than the initial common-field table above and must be treated as the current prospective serialization rule, not applied retroactively to legacy records. See RDM-LIFE-001 for temporal semantics, RDM-MAP-001 for migration boundaries, and the schema README for implemented validator scope.
