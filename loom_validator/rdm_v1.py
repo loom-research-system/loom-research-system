@@ -111,6 +111,13 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
                     errors.append(f"{object_id}: created_at is after recorded_at")
             except (TypeError, ValueError):
                 errors.append(f"{object_id}: invalid created_at/recorded_at timestamp")
+        if kind == "source":
+            preservation = record.get("preservation", {})
+            if preservation.get("level") == "original_bytes":
+                original_hash = preservation.get("original_sha256")
+                original_artifacts = [item for item in preservation.get("artifacts", []) if item.get("artifact_type") == "original_source_bytes"]
+                if not original_artifacts or any(item.get("sha256") != original_hash for item in original_artifacts):
+                    errors.append(f"{object_id}: original-source artifact hash does not match original_sha256")
         if kind == "evidence":
             source = by_id.get(record.get("source_id"))
             if source is not None:
