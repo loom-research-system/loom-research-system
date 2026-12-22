@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Event",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "sequence",
+    "action",
+    "actor_id",
+    "occurred_at",
+    "recorded_at",
+    "target_object_id",
+    "target_object_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "event"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target_object_id": {
+      "type": "string",
+      "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART|COR|ACT)-[A-Z0-9-]+$"
+    },
+    "target_object_type": {
+      "enum": [
+        "request",
+        "protocol",
+        "source",
+        "evidence",
+        "observation",
+        "claim",
+        "verification",
+        "review",
+        "diagnostic",
+        "artifact",
+        "correction",
+        "actor"
+      ]
+    },
+    "input_object_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART|COR|EVT|ACT)-[A-Z0-9-]+$"
+      }
+    },
+    "result": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "tool_or_model": {
+      "type": "string"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "previous_event_id": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "event_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "correction_id": {
+      "type": "string",
+      "pattern": "^COR-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}
