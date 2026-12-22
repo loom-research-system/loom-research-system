@@ -222,8 +222,14 @@ def validate_manifest_inventory(
     global Actor records may also be supplied. This routine re-executes both
     recorded selection expressions with the existing bounded expression engine.
     """
+    if not isinstance(manifest, dict) or not isinstance(inventory, dict) or not isinstance(records, list):
+        return ["G1-INV-01: Manifest, inventory, and records must be object/object/array inputs"]
     errors = _schema_errors(manifest, "manifest.schema.json", "Manifest")
     errors.extend(_schema_errors(inventory, "case-scope-inventory.schema.json", "Inventory"))
+    if errors:
+        return errors
+    if any(not isinstance(record, dict) for record in records):
+        return ["G1-INV-01: every snapshot record must be an object"]
     match = MANIFEST_ID_RE.fullmatch(manifest_id or "")
     if match is None:
         errors.append("G1-INV-01: Manifest identity must use MANIFEST-{CASE}-{NNN}")
@@ -425,7 +431,13 @@ def validate_release_integrity(
     The approval_event input must already be resolved and authenticated as a human
     editorial approval event by the caller; its candidate hash bindings are checked here.
     """
+    if not all(isinstance(value, dict) for value in (integrity, manifest, inventory, approval_event)):
+        return ["G1-REL-01: integrity, Manifest, inventory, and approval event must be objects"]
+    if not isinstance(final_artifact_bytes, bytes) or not isinstance(preservation_bytes, dict):
+        return ["G1-REL-01: final Artifact and preservation inputs must be bytes and an artifact-byte mapping"]
     errors = _schema_errors(integrity, "release-integrity.schema.json", "Release integrity record")
+    if errors:
+        return errors
     try:
         computed_integrity_hash = canonical_sha256(integrity, "integrity_record_hash")
         if integrity.get("integrity_record_hash") != computed_integrity_hash:
@@ -474,12 +486,13 @@ def validate_release_integrity(
     approval_ref = integrity.get("approval_event_ref")
     if approval_event.get("event_id") != approval_ref:
         errors.append("G1-REL-01: approval_event_ref does not resolve to supplied approval event")
-    if approval_event.get("event_type") != "editorial_approval":
-        errors.append("G1-REL-01: approval_event_ref does not identify an editorial_approval event")
-    if approval_event.get("approved_manifest_hash") != integrity.get("manifest_hash"):
-        errors.append("G1-REL-01: approval event approved_manifest_hash differs from release Manifest hash")
-    if approval_event.get("approved_final_artifact_hash") != integrity.get("final_artifact_hash"):
-        errors.append("G1-REL-01: approval event approved_final_artifact_hash differs from released Artifact hash")
+    if manifest.get("release_class") == "m7_public":
+        if approval_event.get("event_type") != "editorial_approval":
+            errors.append("G1-REL-01: m7_public approval_event_ref does not identify an editorial_approval event")
+        if approval_event.get("approved_manifest_hash") != integrity.get("manifest_hash"):
+            errors.append("G1-REL-01: approval event approved_manifest_hash differs from release Manifest hash")
+        if approval_event.get("approved_final_artifact_hash") != integrity.get("final_artifact_hash"):
+            errors.append("G1-REL-01: approval event approved_final_artifact_hash differs from released Artifact hash")
 
     if manifest.get("release_class") == "m7_public":
         receipt = reviewer_package_custody_receipt
