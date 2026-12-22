@@ -288,20 +288,21 @@
             "properties": {
               "original_hash_status": {
                 "const": "pending"
-              }
-            },
-            "required": [
-              "original_hash_status"
-            ]
-          },
-          "then": {
-            "properties": {
+              },
               "level": {
                 "enum": [
                   "archival_capture",
                   "rendered_capture"
                 ]
-              },
+              }
+            },
+            "required": [
+              "original_hash_status",
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
               "evidence_eligible": {
                 "const": true
               },
