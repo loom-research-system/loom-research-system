@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Publication Artifact",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "title",
+    "artifact_version",
+    "media_type",
+    "content_sha256",
+    "byte_length",
+    "manifest_id",
+    "dependency_object_ids",
+    "publication_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ART-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "artifact"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "media_type": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^MANIFEST-[A-Z0-9-]+$"
+    },
+    "dependency_object_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|COR|EVT|ACT)-[A-Z0-9-]+$"
+      }
+    },
+    "build_id": {
+      "type": "string"
+    },
+    "built_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_review_id": {
+      "type": "string",
+      "pattern": "^REV-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "approval_event_id": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "publication_status": {
+      "enum": [
+        "draft",
+        "candidate",
+        "approved",
+        "published",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "public_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^ART-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}
