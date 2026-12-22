@@ -88,7 +88,7 @@ An Artifact identifies the output bytes, media type, version, content hash, size
 7. **Lifecycle validation:** transitions, approval authority, required Event/Review presence, immutability and supersession are valid.
 8. **Publication closure:** Artifact dependencies match the Manifest and the release package; G1/S9 rules remain governing.
 
-The current `rdm_v1.py` implements schema, typed-reference, basic case-boundary, Event target and sequence checks; verifies declared original-source and capture-hash agreement; checks Evidence source version, retrieval and preservation eligibility; and applies selected timestamp-order checks to a supplied in-memory graph. It does not yet recompute hashes from filesystem bytes, establish filesystem closure, enforce full lifecycle authorization or PL-307 transitions, implement a complete cycle policy, or verify Manifest/G1/S9 closure. Those remain explicit implementation work, not assumed behavior.
+The current `rdm_v1.py` implements schema and typed-reference validation, case boundaries, Event target/sequence checks, source/evidence preservation-link checks, selected timestamp ordering, human reviewer and correction-authority checks, external-adversarial reviewer classification, approval binding for approved/published Artifacts, human actor requirements for authority-bearing Event action labels, and acyclic/increasing-version supersession. It does not yet recompute hashes from filesystem bytes, establish filesystem closure, enforce the complete PL-307 transition and actor-authority/capacity rules, verify all temporal relationships, or verify Manifest/G1/S9 closure. Those remain explicit implementation work, not assumed behavior.
 
 ## 9. Fixture boundary
 
@@ -97,3 +97,18 @@ The current `rdm_v1.py` implements schema, typed-reference, basic case-boundary,
 ## 10. Completion gate
 
 RDM v1 is not complete until every requested object has a valid schema and positive/negative examples; cross-object validation covers all defined references and temporal constraints; file hashes are checked against actual bytes; lifecycle transitions and human authority are enforced; Manifest and Artifact closure is tested; all existing records have explicit conformant/legacy/migration dispositions; and at least one real case graph is validated without fabricated records or undocumented manual interpretation.
+
+
+## 11. Additional lifecycle conformance rules — 2026-12-22
+
+The prospective v1 schema/validator layer now enforces these additional rules:
+
+- Every Review carries an explicit conflict disclosure and independence basis. The reviewer reference must resolve to a human Actor.
+- An external-adversarial Review requires a SHA-256 hash of the exact reviewer package and the reviewer Actor must be classified as externally independent.
+- An Artifact cannot be marked approved or published without a resolvable approving Review and an approval Event. The Review must identify that Artifact among its targets and have disposition approved or approved_with_conditions. The Event must target the Artifact and be performed by a human Actor.
+- A published Artifact additionally requires published_at and public_url.
+- A Correction's authorized_by must resolve to a human Actor. A supersession Correction must identify a resolvable replacement object of the same type as its target. Optional approval Review/Event links must bind to the Correction.
+- A record's supersedes reference must resolve to the same object type and case, and its record_version must exceed the predecessor's. Supersession chains must be acyclic.
+- Event actions whose labels contain promotion, demotion, approval, publication, correction, retraction or withdrawal require a human Actor.
+
+These are structural and authority safeguards, not a complete implementation of PL-307, the Publication Pipeline, G1 or S9. The validator does not yet verify an Actor's authority scope, auditor agreement, capacity limit, or full independence-distance requirements.
