@@ -11,9 +11,12 @@ Run the schema and graph tests:
 ```bash
 python -m unittest tests.test_rdm_v1_schemas -v
 python -m loom_validator.rdm_v1
+python scripts/validate_rdm_v1_graph.py --records tests/fixtures/rdm-v1/valid_minimal_graph.json
+# For a real graph with retained bytes:
+python scripts/validate_rdm_v1_graph.py --records path/to/rdm-graph.yaml --repo-root . --check-files
 ```
 
-The synthetic graph fixture is a contract test only. It is not a historical or evidentiary record. The graph validator checks schema shape, typed references, case boundaries, Event target types and per-case Event sequence uniqueness; source/evidence preservation links; selected temporal ordering; human review and correction authority; external-adversarial reviewer independence; Artifact approval bindings; and acyclic, version-increasing supersession. It exposes a separate validate_filesystem() helper that recomputes declared Source preservation and Artifact output hashes/byte lengths when invoked; this helper is tested but not yet wired into the repository-wide release validator. Manifest/G1/S9 closure, complete PL-307 state transitions, Actor authority/capacity rules and all temporal relationships remain open.
+The synthetic graph fixture is a contract test only. It is not a historical or evidentiary record. The graph validator checks schema shape, typed references, case boundaries, Event target types and per-case Event sequence uniqueness; source/evidence preservation links; selected temporal ordering; human review and correction authority; external-adversarial reviewer independence; Artifact approval bindings; and acyclic, version-increasing supersession. It exposes a separate validate_filesystem() helper and a CLI with --check-files that recompute declared Source preservation and Artifact output hashes/byte lengths when invoked; these checks are tested but not yet wired into the repository-wide release validator. Manifest/G1/S9 closure, complete PL-307 state transitions, Actor authority/capacity rules and all temporal relationships remain open.
 
 See:
 - `specifications/RDM-ADR-001_RESEARCH_DATA_MODEL_ARCHITECTURE_DECISIONS.md`
