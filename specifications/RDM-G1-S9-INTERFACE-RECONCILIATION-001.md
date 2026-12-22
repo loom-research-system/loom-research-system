@@ -171,6 +171,12 @@ The integrity record references the approval event. The approval event never ref
 
 Any change after validation or approval to `records_head`, Manifest content, relevant dependencies, the case-scope inventory, the event log relative to its anchors, or any bound preservation artifact invalidates prior G1/G2 results and approvals. A full re-run is required. Repository commit identity alone does not protect external preservation bytes; those bytes must be re-hashed at S9 and later verification.
 
+### 8.2 Interim approval-event ambiguity
+
+The Manifest release-class table says a human editorial approval record is not required for `interim_dev`, while the release-integrity record requires `approval_event_ref` for both classes and G1-REL-01 requires that reference to resolve to an event carrying the approved Manifest and final-Artifact hashes. The source contract does not clearly name the interim event type or its authority.
+
+The dry-run validator therefore applies this provisional interpretation: both release classes must resolve `approval_event_ref` to an event carrying matching `approved_manifest_hash` and `approved_final_artifact_hash`; only `m7_public` is required to use the `editorial_approval` event type and satisfy G1-EDIT-01. This is an implementation assumption, not a settled normative rule. The pre-adoption contract set must state what event authorizes an `interim_dev` release and who may create it before the behavior is frozen.
+
 ## 9. Implementation order and acceptance criteria
 
 1. Freeze the RDM-to-Manifest identity and Claim-only inventory-state bridge as pre-adoption clarifications.
