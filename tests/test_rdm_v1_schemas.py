@@ -93,6 +93,20 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("duplicate event sequence" in error for error in errors))
 
+    def test_event_hash_is_bound_to_exact_srcval_envelope(self):
+        graph = [dict(record) for record in self.graph]
+        event = next(r for r in graph if r["type"] == "event")
+        event["rationale"] = "Changed after hashing."
+        errors = validate_graph(graph)
+        self.assertTrue(any("event_hash does not match canonical SRCVAL envelope" in error for error in errors))
+
+    def test_event_references_must_include_primary_target(self):
+        graph = [dict(record) for record in self.graph]
+        event = next(r for r in graph if r["type"] == "event")
+        event["references"] = []
+        errors = validate_graph(graph)
+        self.assertTrue(any("omit" in error and "primary target" in error for error in errors))
+
     def test_evidence_rejects_non_evidence_eligible_source(self):
         graph = [dict(record) for record in self.graph]
         source = next(r for r in graph if r["type"] == "source")
@@ -161,8 +175,26 @@ class RDMV1SchemaTests(unittest.TestCase):
             "created_at": "2026-12-22T09:00:00Z", "recorded_at": "2026-12-22T09:00:00Z",
             "created_by": "ACT-0001", "sequence": 2, "action": "artifact_approved",
             "actor_id": "ACT-0001", "occurred_at": "2026-12-22T09:00:00Z",
-            "target_object_id": artifact["id"], "target_object_type": "artifact"
+            "target_object_id": artifact["id"], "target_object_type": "artifact",
+            "event_type": "editorial_approval",
+            "references": [{"target_type": "artifact", "target_id": artifact["id"]}],
+            "rationale": "Synthetic test approval only.",
+            "previous_event_id": "EVT-FLINT-001",
+            "prev_event_hash": next(r for r in graph if r["type"] == "event")["event_hash"],
+            "event_hash": ""
         }
+        envelope = {
+            "event_id": approval_event["id"],
+            "event_type": approval_event["event_type"],
+            "actor": approval_event["actor_id"],
+            "timestamp": approval_event["occurred_at"],
+            "references": approval_event["references"],
+            "rationale": approval_event["rationale"],
+            "prev_event_hash": approval_event["prev_event_hash"]
+        }
+        approval_event["event_hash"] = "sha256:" + hashlib.sha256(
+            json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
         graph.append(approval_event)
         artifact["publication_status"] = "approved"
         artifact["path"] = "outputs/approved-artifact.md"
