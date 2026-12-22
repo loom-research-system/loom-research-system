@@ -109,6 +109,22 @@ class SourcePreservationAdapterTests(unittest.TestCase):
         self.assertEqual(summary["sources"][0]["hash_state"], "preservation_unavailable")
         self.assertEqual(blobs, {})
 
+    def test_p2_requires_complete_archival_capture(self):
+        artifact = {**self.artifact, "completeness": "partial", "limitations": ["Missing pages."]}
+        source = make_source("SRC-TEST-011", "archival_capture", [artifact])
+        _, _, errors = derive_preservation_summary([source], self.root)
+        self.assertTrue(any("P2 archival captures must be marked complete" in item for item in errors))
+
+    def test_verified_original_hash_status_requires_original_digest(self):
+        source = make_source("SRC-TEST-012", "archival_capture", [self.artifact], "verified", None)
+        _, _, errors = derive_preservation_summary([source], self.root)
+        self.assertTrue(any("verified original_hash_status requires original_sha256" in item for item in errors))
+
+    def test_pending_original_hash_cannot_carry_a_digest(self):
+        source = make_source("SRC-TEST-013", "archival_capture", [self.artifact], "pending", digest(b"unverified"))
+        _, _, errors = derive_preservation_summary([source], self.root)
+        self.assertTrue(any("must not carry original_sha256" in item for item in errors))
+
     def test_byte_substitution_fails_closed(self):
         source = make_source("SRC-TEST-005", "archival_capture", [self.artifact])
         (self.root / "capture.warc").write_bytes(b"substituted")
