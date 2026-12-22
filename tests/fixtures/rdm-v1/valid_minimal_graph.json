@@ -202,7 +202,9 @@
     ],
     "disposition": "no_opinion",
     "rationale": "Not an actual research review.",
-    "reviewed_at": "2026-12-22T09:00:00Z"
+    "reviewed_at": "2026-12-22T09:00:00Z",
+    "conflict_disclosure": "No known conflicts; synthetic fixture only.",
+    "independence_basis": "Synthetic test actor; not an independent reviewer."
   },
   "diagnostic": {
     "id": "DIAG-FLINT-001",
