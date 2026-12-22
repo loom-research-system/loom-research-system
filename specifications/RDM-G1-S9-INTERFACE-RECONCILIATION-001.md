@@ -125,15 +125,34 @@ Hash-state mapping must inspect both original-hash status and the actual preserv
 
 One Source may have multiple preservation artifacts; every artifact relied on by the rendered closure must appear exactly once in the release-integrity record. One artifact belongs to exactly one Source. Capture hashes must never be represented as original-source hashes.
 
-**Implementation gate:** the adapter must validate the mapping and recompute bytes where available. It must not silently upgrade `original_hash_status` or infer a hash from absence.
+**Implemented dry-run adapter:** `loom_validator/source_preservation_v1.py` maps the four RDM levels to P1/P2/P3/P0, validates each Source against the RDM schema, recomputes SHA-256 and byte length for every declared artifact, rejects unsafe paths and duplicate artifact assignments, and derives the publication `preservation_summary`. `validate_manifest_preservation` additionally requires the supplied Source IDs to equal Manifest.sources and compares the derived summary with the Manifest value. The adapter returns the verified bytes for downstream S9 binding.
 
-## 6. Event-history bridge — blocking schema reconciliation
+The adapter deliberately maps P2/P3 Sources to `capture_hash_verified` when it has verified the capture bytes; it does not call those bytes original-source bytes, even where a Source separately records an original hash as verified. P1 requires exactly one original-source-bytes artifact whose declared digest equals `original_sha256`. P0 remains `preservation_unavailable`.
 
-SRCVAL v1.0.2 requires an append-only event envelope with `event_id`, `event_type`, `actor`, `timestamp`, typed `references`, `rationale`, `prev_event_hash`, and `event_hash`. The hash payload excludes only `event_hash`; exactly one genesis event has a null `prev_event_hash`; each subsequent event links to the immediately preceding event hash.
+**Still open:** the adapter cannot prove that Manifest.sources is the complete transitive dependency closure. That remains a separate G1-MAN-01 implementation gate. No real case preservation files have yet been certified by this new adapter; tests use synthetic files.
 
-The current RDM Event schema instead uses `action`, `actor_id`, `occurred_at`, `target_object_id`, `target_object_type`, `input_object_ids`, `previous_event_id`, and optional `event_sha256`. These fields are not a complete or self-evidently equivalent representation of the frozen event envelope.
+## 6. Event-history bridge — implementation mapping added; anchor integration remains open
 
-No adapter may infer `event_type` from free-form `action`, infer a missing hash, or claim hash-chain conformance from sequence uniqueness alone. Before G1-HIST-01/02 can be implemented, the RDM Event schema and the SRCVAL envelope need an explicit, lossless mapping or a documented pre-adoption contract amendment. Event genesis, canonical payload, append order, and the three anchor points (gate result, reviewer-package custody receipt, release integrity record) must be preserved.
+SRCVAL v1.0.2 requires an append-only event envelope with `event_id`, `event_type`, `actor`, `timestamp`, typed `references`, `rationale`, `prev_event_hash`, and `event_hash`. The hash payload excludes only `event_hash`; exactly one genesis event per chain has a null `prev_event_hash`; each subsequent event links to the immediately preceding event hash.
+
+The RDM Event draft schema now carries the envelope fields directly. The lossless field mapping is:
+
+| SRCVAL envelope field | RDM Event field |
+|---|---|
+| `event_id` | `id` |
+| `event_type` | `event_type` |
+| `actor` | `actor_id` |
+| `timestamp` | `occurred_at` |
+| `references` | `references` |
+| `rationale` | `rationale` |
+| `prev_event_hash` | `prev_event_hash` |
+| `event_hash` | `event_hash` |
+
+RDM-specific `sequence`, `action`, `target_object_id`, `target_object_type`, `input_object_ids`, and `previous_event_id` remain supplementary fields. They do not enter the SRCVAL event hash payload. The graph validator checks that the primary target and all input IDs are represented in typed `references`, that typed references resolve to the declared object types and case, and that `previous_event_id` agrees with the preceding Event in the chain. The canonical hash is computed over exactly the eight SRCVAL envelope fields with `event_hash` omitted.
+
+`loom_validator.rdm_v1.validate_rdm_event_chain` now checks contiguous sequence numbering, one genesis Event, predecessor ID/hash linkage, canonical envelope hashes, typed-reference ordering, and target/input reference coverage. The RDM Event schema rejects missing envelope fields. The old ambiguous `event_sha256` field has been replaced by `event_hash`.
+
+**Still open:** the three-anchor requirement is not yet integrated. Gate-result records, reviewer-package custody receipts, and release-integrity records must bind the same verified event-chain head, with ordering and invalidation behavior checked at S9. The current graph validator validates a case chain; it does not establish those external anchor records or prove their custody.
 
 ## 7. Review and approval bridge — blocking schema reconciliation
 
