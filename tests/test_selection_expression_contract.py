@@ -105,6 +105,16 @@ class SelectionExpressionContractTests(unittest.TestCase):
             parse("every(rows, exists(children, active == true))")
         self.assertEqual(caught.exception.category, "QUANTIFIER_NESTED")
 
+    def test_json_strings_reject_unpaired_surrogates(self):
+        for expression in (String := '"\\ud800"', '"\\udfff"'):
+            with self.subTest(expression=expression):
+                with self.assertRaises(SelectionExpressionError) as caught:
+                    parse(expression)
+                self.assertEqual(caught.exception.category, "PARSE_INVALID_ESCAPE")
+                self.assertEqual(caught.exception.location, 0)
+        # A valid UTF-16 surrogate pair decodes to one Unicode scalar.
+        self.assertTrue(evaluate_expression('"\\ud83d\\ude00" == "😀"', {}))
+
     def test_lexer_offsets_and_malformed_expressions(self):
         tokens = tokenize('name == "é"')
         string_token = next(token for token in tokens if token.kind == "LITERAL")
