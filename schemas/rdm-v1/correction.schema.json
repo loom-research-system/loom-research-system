@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Correction",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "target_object_id",
+    "correction_kind",
+    "reason",
+    "authorized_by",
+    "effective_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^COR-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "correction"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "target_object_id": {
+      "type": "string",
+      "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART)-[A-Z0-9-]+$"
+    },
+    "correction_kind": {
+      "enum": [
+        "correction",
+        "retraction",
+        "supersession",
+        "clarification",
+        "withdrawal"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorized_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "replacement_object_id": {
+      "type": "string",
+      "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART)-[A-Z0-9-]+$"
+    },
+    "approval_review_id": {
+      "type": "string",
+      "pattern": "^REV-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "approval_event_id": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "affected_object_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART)-[A-Z0-9-]+$"
+      }
+    }
+  },
+  "additionalProperties": false
+}
