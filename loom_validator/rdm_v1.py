@@ -348,6 +348,18 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
                 actual = target.get("type")
                 if actual != expected:
                     errors.append(f"{object_id}: target_object_type {expected!r} does not match target type {actual!r}")
+            for typed_ref in record.get("references", []):
+                if not isinstance(typed_ref, dict):
+                    continue
+                ref_id = typed_ref.get("target_id")
+                ref_kind = typed_ref.get("target_type")
+                referenced = by_id.get(ref_id)
+                if referenced is None:
+                    errors.append(f"{object_id}: dangling typed Event reference {ref_id!r}")
+                elif referenced.get("type") != ref_kind:
+                    errors.append(f"{object_id}: typed Event reference {ref_id!r} declares {ref_kind!r}, actual type is {referenced.get('type')!r}")
+                elif ref_kind != "actor" and referenced.get("case_id") != record.get("case_id"):
+                    errors.append(f"{object_id}: typed Event reference crosses case boundary to {ref_id!r}")
 
     # A record may supersede an earlier record, but supersession chains must be acyclic.
     supersession_edges = {
