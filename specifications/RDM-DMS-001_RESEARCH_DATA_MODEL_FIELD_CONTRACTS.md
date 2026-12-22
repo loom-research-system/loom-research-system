@@ -430,3 +430,17 @@ This draft is ready to move to schema authoring only after:
 ## 12. Implementation addendum — 2026-12-22
 
 Prospective Draft-07 JSON Schema files now exist under `schemas/rdm-v1/` for all 13 canonical objects. They are a draft implementation layer and do not replace legacy schemas or grandfathered records. Each prospective v1 record currently requires `id`, `type`, `schema_version`, `case_id`, `record_version`, `created_at`, `recorded_at`, and `created_by`; the per-object required fields are defined in the corresponding schema. This is stricter than the initial common-field table above and must be treated as the current prospective serialization rule, not applied retroactively to legacy records. See RDM-LIFE-001 for temporal semantics, RDM-MAP-001 for migration boundaries, and the schema README for implemented validator scope.
+
+
+## 13. Implementation addendum — lifecycle constraints
+
+The prospective v1 schemas and graph validator now add the following constraints to the field contracts above:
+
+- Review requires conflict_disclosure and independence_basis; reviewer_id resolves to a human Actor.
+- Review type external_adversarial requires package_sha256 and an Actor whose independence_classification is external.
+- Artifact statuses approved and published require approval_review_id and approval_event_id. The Review must target the Artifact and have an approving disposition; the Event must target the Artifact and be performed by a human Actor. Published additionally requires published_at and public_url.
+- Correction authorized_by resolves to a human Actor. correction_kind supersession requires replacement_object_id, which must resolve to the same object type as target_object_id. Optional approval links must bind to the Correction.
+- Supersession references must be same-type, same-case, version-increasing and acyclic.
+- Event actions labelled with promotion, demotion, approval, publication, correction, retraction or withdrawal require a human Actor.
+
+These checks are implemented as draft validation rules; they do not amend PL-307 v1.0 or replace the publication pipeline's approval gates.
