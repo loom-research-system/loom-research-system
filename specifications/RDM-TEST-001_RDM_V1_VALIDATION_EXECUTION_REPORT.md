@@ -1,20 +1,24 @@
 # RDM-TEST-001 — RDM v1 Validation Execution Report
 
-**Result:** PASS for the tested draft implementation and repository checks.
-**Tested commit:** `54cf8ecc20e4ea4702fc8010e306f10087840ca6`
-**GitHub Actions run:** [51130423709](https://github.com/loom-research-system/loom-research-system/actions/runs/51130423709)
-**Branch:** `work/research-data-model-v1-current`
+**Result:** PASS for the tested draft implementation and repository checks.  
+**Tested commit:** `fe6a1760c6214cd87736f051714d7dbd24c2be3f`  
+**GitHub Actions run:** [#167](https://github.com/loom-research-system/loom-research-system/actions/runs/51131579882)  
+**Branch:** `work/research-data-model-v1-current`  
 **Execution date:** 2026-12-22
 
 ## 1. Executed checks
 
 | Check | Result |
 |---|---|
-| Python unit suite | 166 tests passed |
-| All 13 RDM Draft-07 schemas | Validated within unit suite |\n| Three publication-control Draft-07 schemas (Manifest, inventory, release integrity) | Validated within unit suite |
+| Python unit suite | 178 tests passed |
+| All 13 RDM Draft-07 schemas | Validated |
+| Three publication-control Draft-07 schemas | Validated |
 | Positive synthetic 13-object graph | Passed |
-| Negative schema/reference/lifecycle tests | Passed |\n| Publication canonicalization, self-hash, event-envelope chain, and S9 binding tests | Passed |\n| Manifest/inventory selection-expression re-execution and claim-selection tests | Passed |\n| M7 reviewer-package custody and approval-hash binding tests | Passed |
-| Source/Artifact filesystem hash and byte-length helper tests | Passed using temporary test files |
+| Negative schema/reference/lifecycle tests | Passed |
+| Source preservation adapter: level mapping, artifact hashes, byte lengths, unsafe paths, duplicate assignments, exact Source-set binding | Passed using synthetic files |
+| RDM Event/SRCVAL envelope: canonical event hashes, genesis, sequence, predecessor ID/hash, typed reference coverage and resolution | Passed using synthetic events |
+| Publication canonicalization, self-hash, Manifest/inventory selection re-execution and S9 integrity tests | Passed |
+| M7 reviewer-package custody and approval-hash binding tests | Passed |
 | RDM v1 graph CLI | Passed; 13 synthetic objects |
 | Independent Python/JavaScript selection-expression cross-check | Passed |
 | AT-25 E13 grammar vector | Passed |
@@ -36,25 +40,45 @@ Record-level findings are in RDM-LEGACY-AUDIT-001 and RDM-MIG-REG-001.
 
 ## 3. Scope of this PASS
 
-This run establishes that the tested draft schemas are syntactically valid, the synthetic 13-object graph conforms to the current schema and graph rules, the tested positive/negative cases behave as expected, the new CLI executes, the legacy audit covers all 73 files, and the existing repository validation pipeline passes.
+This run establishes that the tested draft schemas are syntactically valid, the synthetic 13-object graph conforms to the current schema and graph rules, the Source preservation adapter correctly validates synthetic preserved files and derives a publication summary, the RDM Event validator checks the SRCVAL envelope on synthetic events, the publication-control tests pass, the legacy audit covers all 73 files, and the existing repository validation pipeline passes.
 
 It does **not** establish:
+
 - that any real research case has been migrated to RDM v1;
 - that the synthetic Flint fixture contains historical evidence;
-- that hashes of real Source or Artifact files have been verified through the new filesystem CLI;
+- that real Source or Artifact preservation files have been certified by the new adapter;
+- that Manifest.sources is the complete transitive dependency closure of every rendered Claim;
+- that the three external event-chain anchors (gate result, reviewer-package custody receipt, release-integrity record) are integrated and verified together;
 - that all 17 legacy schema-invalid records should be repaired or migrated;
-- that full Manifest/G1/S9 publication closure is implemented; the new publication validator is a partial dry-run implementation only;\n- that RDM Event, Review, and Source records have a lossless mapping to SRCVAL v1.0.2;\n- that external-review finding completeness, per-finding disposition, researcher response, or reviewer independence is mechanically validated;\n- that release-integrity preservation enumeration is complete against the full rendered dependency closure;\n- that the event-chain adapter is integrated with the current RDM Event schema;
+- that external-review finding completeness, per-finding disposition, researcher response, or reviewer independence is mechanically validated;
 - that all PL-307 transition and Actor authority/capacity rules are implemented;
-- that the data model is normatively adopted or frozen.
+- that the data model or publication contracts are normatively adopted or frozen.
 
 ## 4. Remaining gates
 
 1. Resolve or explicitly grandfather each of the 17 legacy schema-invalid records without altering originals.
 2. Define the canonical case registry and case-token/ID allocation rules.
-3. Resolve the pre-adoption Manifest/Inventory state mapping and complete typed dependency-closure validation.\n4. Reconcile RDM Event, Review, and Source representations with SRCVAL v1.0.2 before claiming G1/S9 conformance.
-5. Wire filesystem integrity checking into the actual release/import pipeline for real RDM v1 records.
-6. Complete PL-307 transition, Actor authority, reviewer independence/capacity and temporal conformance checks.
-7. Map one real case end-to-end, preserving all original provenance and explicitly recording missing objects rather than inventing them.
-8. Obtain the required human editorial and independent review before normative adoption or freeze.
+3. Complete typed transitive dependency-closure validation from rendered Claims through Evidence, Sources, and all required preservation artifacts.
+4. Integrate the verified Event chain head with gate-result, reviewer-package custody, and release-integrity anchors, including ordering and invalidation behavior.
+5. Extend Review/Artifact/Event representation for M7 finding-level dispositions, researcher responses, reviewer independence evidence, and exact editorial candidate-hash binding.
+6. Wire the Source and Artifact byte checks into the actual import/release pipeline and validate them against real case files.
+7. Complete PL-307 transition, Actor authority, reviewer independence/capacity, and temporal conformance checks.
+8. Map one real case end-to-end, preserving original provenance and explicitly recording missing objects rather than inventing them.
+9. Obtain required human editorial and independent review before normative adoption or freeze.
 
-## 5. Publication integration implemented in this run\n\nThe dry-run implementation now includes:\n\n- `schemas/publication-v1/manifest.schema.json`, `case-scope-inventory.schema.json`, and `release-integrity.schema.json`;\n- `loom_validator/publication_v1.py` for canonical JSON-subset hashing, Manifest/inventory validation, recorded selection-expression re-execution, exact rendered/excluded claim-set checks, Claim-only state-summary recomputation, SRCVAL event-envelope chain checks, and S9 release-integrity hash/custody checks;\n- an RDM Artifact `manifest_hash` binding, required for candidate, approved, and published Artifacts;\n- the reconciliation draft `RDM-G1-S9-INT-001` recording unresolved cross-contract mismatches.\n\nThe current implementation is deliberately not wired as a complete release gate. The Source preservation adapter, RDM Event envelope mapping, Review finding/disposition structure, complete dependency-closure proof, external reviewer independence, editorial ordering, and interim approval-event semantics remain open. The tests use synthetic records and bytes only.\n\nThis is an implementation test report, not an adoption, certification or publication approval.
+## 5. Publication integration implemented
+
+The dry-run implementation now includes:
+
+- Three publication-control schemas: Manifest, case-scope inventory, and release-integrity record.
+- `loom_validator/source_preservation_v1.py`: RDM Source level/hash-state mapping, Source schema validation, repository-contained path checks, SHA-256 and byte-length recomputation for every declared preservation artifact, duplicate artifact assignment rejection, and derived publication preservation summaries.
+- `validate_manifest_preservation`: exact equality between supplied Source IDs and Manifest.sources, plus comparison of the derived preservation summary with the Manifest declaration.
+- RDM Event schema fields that map directly to the SRCVAL v1.0.2 envelope: `id` to `event_id`, `event_type`, `actor_id` to `actor`, `occurred_at` to `timestamp`, typed `references`, `rationale`, `prev_event_hash`, and `event_hash`.
+- `validate_rdm_event_chain`: genesis, contiguous sequence, predecessor linkage, canonical envelope hash, typed reference ordering, target/input coverage, reference resolution, type matching, and case-boundary checks.
+- `loom_validator/publication_v1.py`: canonical JSON-subset hashing, Manifest/inventory validation, selection-expression re-execution, Claim selection/state-summary checks, and S9 integrity/custody checks.
+- An RDM Artifact `manifest_hash` binding, required for candidate, approved, and published Artifacts.
+- Updated reconciliation draft `RDM-G1-S9-INTERFACE-RECONCILIATION-001.md` documenting implemented mappings and unresolved gates.
+
+These are draft dry-run checks, not a complete operational release gate. In particular, transitive dependency closure and the three external event-chain anchors remain unimplemented. Tests use synthetic records and bytes only.
+
+This is an implementation test report, not an adoption, certification, or publication approval.
