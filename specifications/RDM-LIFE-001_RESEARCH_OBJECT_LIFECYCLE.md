@@ -30,7 +30,7 @@ Every object has an immutable `id`, a `case_id`, a positive `record_version`, `s
 
 The new schema set is prospective. Legacy IDs and legacy schemas remain valid within their existing version boundary. No global renumbering is authorized. Case-token grammar and sequence allocation are open decisions and must be settled before production ID generation.
 
-Actor IDs are global and exempt from same-case reference restrictions. Other object references must resolve to the expected object type and remain within the same case unless a future adopted rule explicitly permits cross-case references.
+Actor IDs are global and exempt from same-case reference restrictions. New RDM v1 Actor records use case_id = GLOBAL; they are not assigned to a research case. Other object references must resolve to the expected object type and remain within the same case unless a future adopted rule explicitly permits cross-case references.
 
 ## 3. Time model
 
