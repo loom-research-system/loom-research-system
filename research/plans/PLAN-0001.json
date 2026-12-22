@@ -39,7 +39,7 @@
         "tests/fixtures/at25/AT-25-E01-E12_owner_authorized_reconstruction.json",
         "specifications/AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
       ],
-      "status": "in_progress"
+      "status": "active"
     },
     {
       "id": "04-repository-validation",
