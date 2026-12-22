@@ -1,11 +1,13 @@
 """Schema and graph contract tests for the draft RDM v1 object set."""
+import hashlib
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
 from jsonschema import Draft7Validator
 
-from loom_validator.rdm_v1 import SCHEMA_DIR, load_fixture, validate_graph, validate_record
+from loom_validator.rdm_v1 import SCHEMA_DIR, load_fixture, validate_filesystem, validate_graph, validate_record
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = {"id", "type", "schema_version", "case_id", "record_version",
@@ -179,6 +181,52 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("supersession cycle detected" in error for error in errors))
         self.assertTrue(any("superseding record_version must exceed predecessor" in error for error in errors))
+
+    def test_filesystem_hashes_and_lengths_match_source_and_artifact_bytes(self):
+        graph = load_fixture()
+        source = next(r for r in graph if r["type"] == "source")
+        artifact = next(r for r in graph if r["type"] == "artifact")
+        source_bytes = b"synthetic source capture"
+        artifact_bytes = b"synthetic artifact output"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "captures").mkdir()
+            (root / "outputs").mkdir()
+            (root / "captures" / "source.bin").write_bytes(source_bytes)
+            (root / "outputs" / "artifact.md").write_bytes(artifact_bytes)
+            source_capture = source["preservation"]["artifacts"][0]
+            source_capture.update({
+                "path": "captures/source.bin",
+                "byte_length": len(source_bytes),
+                "sha256": "sha256:" + hashlib.sha256(source_bytes).hexdigest(),
+            })
+            artifact.update({
+                "path": "outputs/artifact.md",
+                "byte_length": len(artifact_bytes),
+                "content_sha256": "sha256:" + hashlib.sha256(artifact_bytes).hexdigest(),
+            })
+            self.assertEqual(validate_filesystem(graph, root), [])
+
+    def test_filesystem_validation_rejects_hash_and_length_mismatch(self):
+        graph = load_fixture()
+        source = next(r for r in graph if r["type"] == "source")
+        capture = source["preservation"]["artifacts"][0]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "capture.bin").write_bytes(b"actual bytes")
+            capture["path"] = "capture.bin"
+            capture["byte_length"] = 999
+            capture["sha256"] = "sha256:" + "0" * 64
+            errors = validate_filesystem(graph, root)
+            self.assertTrue(any("byte_length does not match" in error for error in errors))
+            self.assertTrue(any("sha256 does not match" in error for error in errors))
+
+    def test_filesystem_validation_rejects_path_traversal(self):
+        graph = load_fixture()
+        source = next(r for r in graph if r["type"] == "source")
+        source["preservation"]["artifacts"][0]["path"] = "../outside.bin"
+        errors = validate_filesystem(graph, Path("/tmp"))
+        self.assertTrue(any("unsafe filesystem path" in error for error in errors))
 
 if __name__ == "__main__":
     unittest.main()
