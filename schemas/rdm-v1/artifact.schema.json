@@ -133,6 +133,7 @@
         "properties": {
           "publication_status": {
             "enum": [
+              "candidate",
               "approved",
               "published"
             ]
