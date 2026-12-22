@@ -19,6 +19,8 @@ The publication pipeline stages remain:
 | S9 | Run post-render release validation: M7 external-review and editorial-approval checks, plus release-integrity validation for both release classes. |
 | S10 | Release the candidate only after the applicable S9 requirements pass. |
 
+The build-time G1 rule set is: `G1-PRO-01`, `G1-PROV-01`, `G1-VER-01`, `G1-CON-01`, `G1-HIST-01`, `G1-HIST-02`, `G1-MAN-01`, `G1-PRES-01`, `G1-SRC-01`, `G1-INV-01`, and `G1-SEL-01`. The release-time rules are `G1-REV-01` and `G1-EDIT-01` for `m7_public`, plus `G1-REL-01` for both `interim_dev` and `m7_public`. The release-time rules validate existence, linkage, ordering, and integrity; they do not certify the quality of the human judgments recorded.
+
 G1 is fail-closed for procedural integrity. G2 is fail-honest about epistemic presentation. Neither gate decides whether evidence is authentic, a reviewer is genuinely independent, a scope definition is intellectually sound, or an editorial judgment is reasonable.
 
 ## 2. Source contracts and implementation status
