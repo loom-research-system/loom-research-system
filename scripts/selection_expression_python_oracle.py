@@ -24,4 +24,18 @@ for vector in fixture["vectors"]:
                 "location": exc.location,
             }
         outcomes.append(outcome)
+# E13 is read from its separately maintained YAML fixture so the exact
+# expression is not duplicated as an independent hard-coded spelling here.
+import yaml
+e13 = yaml.safe_load(Path("tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml").read_text(encoding="utf-8"))
+try:
+    evaluate_expression(e13["input"]["expression"], {})
+    outcomes.append({"vector": "AT-25-E13", "index": 0, "result": True})
+except SelectionExpressionError as exc:
+    outcomes.append({
+        "vector": "AT-25-E13",
+        "index": 0,
+        "error": exc.category,
+        "location": exc.location,
+    })
 print(json.dumps(outcomes, ensure_ascii=False, separators=(",", ":")))
