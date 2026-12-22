@@ -65,6 +65,17 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("crosses case boundary" in error for error in errors))
 
+    def test_actor_registry_is_global_and_not_case_scoped(self):
+        actor = next(r for r in self.graph if r["type"] == "actor")
+        self.assertEqual(actor["case_id"], "GLOBAL")
+        self.assertEqual(validate_record(actor), [])
+        self.assertEqual(validate_graph(self.graph), [])
+
+    def test_actor_rejects_a_research_case_as_its_scope(self):
+        actor = dict(next(r for r in self.graph if r["type"] == "actor"))
+        actor["case_id"] = "FLINT"
+        self.assertTrue(any("GLOBAL" in error for error in validate_record(actor)))
+
     def test_event_target_type_must_match_referenced_object(self):
         graph = [dict(record) for record in self.graph]
         event = next(r for r in graph if r["type"] == "event")
