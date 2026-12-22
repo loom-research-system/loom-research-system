@@ -165,6 +165,12 @@ class PublicationManifestInventoryTests(unittest.TestCase):
             []
         )
 
+    def test_transitive_dependency_closure_is_enforced_by_s7_inventory_gate(self):
+        manifest, inventory, records = make_snapshot()
+        manifest["evidence"] = []
+        errors = validate_manifest_inventory(manifest, inventory, records, "MANIFEST-FLINT-001")
+        self.assertTrue(any("Manifest.evidence missing derived dependencies" in error for error in errors))
+
     def test_changed_claim_selection_or_inventory_membership_fails(self):
         manifest, inventory, records = make_snapshot()
         inventory["claims"][0]["selection_category"] = "excluded_from_rendered"
