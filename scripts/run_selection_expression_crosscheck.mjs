@@ -34,5 +34,24 @@ for (const vector of fixture.vectors) {
     checks++;
   }
 }
+const e13Text = readFileSync("tests/fixtures/at25/AT-25-E13_record_universe_membership_rejected.yaml", "utf8");
+const e13Match = e13Text.match(/^\s+expression:\s+'(.*)'\s*$/m);
+if (!e13Match) throw new Error("Could not read E13 expression from its YAML fixture");
+let e13Actual;
+try {
+  e13Actual = {vector:"AT-25-E13",index:0,result:evaluateExpression(e13Match[1],{})};
+} catch (error) {
+  if (!(error instanceof ExpressionFault)) throw error;
+  e13Actual = {vector:"AT-25-E13",index:0,error:error.category,location:error.location};
+}
+const e13Expected = oracle[cursor++];
+if (!e13Expected || JSON.stringify(e13Actual)!==JSON.stringify(e13Expected)) {
+  console.error("E13 cross-engine divergence:", {python:e13Expected,javascript:e13Actual});
+  process.exit(1);
+}
+if (e13Actual.error!=="INVALID_MEMBERSHIP_TARGET" || e13Actual.location!==19) {
+  throw new Error("E13 did not preserve INVALID_MEMBERSHIP_TARGET at location 19");
+}
+checks++;
 if (cursor!==oracle.length) throw new Error("Python oracle emitted "+(oracle.length-cursor)+" extra outcomes");
-console.log("Independent JavaScript/Python cross-check: PASS ("+fixture.vectors.length+" vectors, "+checks+" checks; result/error category/location identical).");
+console.log("Independent JavaScript/Python cross-check: PASS ("+fixture.vectors.length+" reconstructed vectors + E13, "+checks+" checks; result/error category/location identical).");
