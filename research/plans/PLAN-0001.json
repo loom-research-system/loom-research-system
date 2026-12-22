@@ -39,7 +39,7 @@
         "tests/fixtures/at25/AT-25-E01-E12_owner_authorized_reconstruction.json",
         "specifications/AT-25_E01-E12_RECONSTRUCTION_RECORD.md"
       ],
-      "status": "active"
+      "status": "complete"
     },
     {
       "id": "04-repository-validation",
@@ -57,14 +57,15 @@
     {
       "id": "05-independent-conformance",
       "purpose": "Determine whether an independently developed implementation has executed the same normative vectors and produced matching results; keep this status unverified until such evidence exists.",
-      "evidence_target": "Independent implementation identity and version, reproducible execution procedure, complete shared vector set, and machine-comparable results.",
+      "evidence_target": "Second implementation, reproducible execution procedure, shared vector corpus, and machine-comparable results; distinguish implementation diversity from independent third-party authorship.",
       "suggested_sources": [
         "SRCVAL-EXEC-1.0 conformance vectors",
         "independent implementation report",
         "conformance/selection_expression_independent.mjs",
         "scripts/run_selection_expression_crosscheck.mjs",
         "scripts/selection_expression_python_oracle.py",
-        "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md"
+        "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md",
+        "GitHub Actions run #94"
       ],
       "status": "active"
     }
@@ -80,10 +81,11 @@
     "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
     "Does the newly authored owner-authorized E01–E12 replacement suite pass on the resulting branch commit, and do the vectors require correction after CI?",
-    "Does the expanded cross-engine CI run pass with E13 included and with exact error-category/location parity?",
-    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?"
+    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?",
+    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?",
+    "What final normative decision assigns the corrected grammar version and adopts or rejects the pre-adoption SRCVAL-1.0.5 grammar/profile?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T05:10:00Z"
+  "updated": "2026-12-22T05:20:00Z"
 }
