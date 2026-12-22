@@ -77,6 +77,10 @@
       "type": "string",
       "pattern": "^MANIFEST-[A-Z0-9-]+$"
     },
+    "manifest_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
     "dependency_object_ids": {
       "type": "array",
       "items": {
@@ -142,7 +146,8 @@
         "required": [
           "approval_review_id",
           "approval_event_id",
-          "path"
+          "path",
+          "manifest_hash"
         ]
       }
     },
