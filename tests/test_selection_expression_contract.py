@@ -106,7 +106,7 @@ class SelectionExpressionContractTests(unittest.TestCase):
         self.assertEqual(caught.exception.category, "QUANTIFIER_NESTED")
 
     def test_json_strings_reject_unpaired_surrogates(self):
-        for expression in (String := '"\\ud800"', '"\\udfff"'):
+        for expression in ('"\\ud800"', '"\\udfff"'):
             with self.subTest(expression=expression):
                 with self.assertRaises(SelectionExpressionError) as caught:
                     parse(expression)
