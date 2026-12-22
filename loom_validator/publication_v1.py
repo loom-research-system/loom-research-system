@@ -414,6 +414,35 @@ def validate_manifest_inventory(
     return errors
 
 
+def validate_manifest_preservation(
+    manifest: dict[str, Any],
+    sources: list[dict[str, Any]],
+    repo_root: str | Path,
+) -> tuple[dict[str, Any], dict[str, bytes], list[str]]:
+    """Derive and compare the Manifest preservation summary from RDM Sources.
+
+    The supplied Sources must exactly equal Manifest.sources. This validates
+    declared preservation bytes, but does not prove that Manifest.sources is
+    the complete transitive dependency closure; that is a separate G1-MAN-01
+    closure gate.
+    """
+    from loom_validator.source_preservation_v1 import derive_preservation_summary
+
+    if not isinstance(manifest, dict):
+        return {"sources": [], "limitations": []}, {}, ["G1-PRES-01: Manifest must be an object"]
+    manifest_source_ids = manifest.get("sources")
+    if not isinstance(manifest_source_ids, list) or any(not isinstance(item, str) for item in manifest_source_ids):
+        return {"sources": [], "limitations": []}, {}, ["G1-PRES-01: Manifest.sources must be a string array"]
+    if manifest_source_ids != sorted(set(manifest_source_ids), key=lambda value: value.encode("utf-8")):
+        return {"sources": [], "limitations": []}, {}, ["G1-PRES-01: Manifest.sources must be unique and byte-wise sorted"]
+    summary, preserved_bytes, errors = derive_preservation_summary(
+        sources, repo_root, set(manifest_source_ids)
+    )
+    if manifest.get("preservation_summary") != summary:
+        errors.append("G1-PRES-01: Manifest.preservation_summary differs from the derived RDM Source preservation summary")
+    return summary, preserved_bytes, errors
+
+
 def validate_release_integrity(
     integrity: dict[str, Any],
     manifest: dict[str, Any],
