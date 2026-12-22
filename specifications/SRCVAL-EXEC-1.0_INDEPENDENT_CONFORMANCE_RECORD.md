@@ -1,6 +1,6 @@
 # SRCVAL-EXEC-1.0 — Independent Implementation and Cross-Engine Conformance
 
-**Status:** Implementation added; CI execution and conformance result pending  
+**Status:** Two-engine conformance passed on CI run #94 (commit `197d49ace30c1ac2099e0b6258ce846e9a0e41af`)  
 **Reference implementation:** Python, `loom_validator/selection_expression.py`  
 **Second implementation:** JavaScript, `conformance/selection_expression_independent.mjs`  
 **Shared vectors:** Owner-authorized E01–E12 reconstruction suite; E13 remains a separate negative vector.
@@ -19,6 +19,8 @@ Run:
 node scripts/run_selection_expression_crosscheck.mjs
 ```
 
+CI run #94 passed: 12 reconstructed vectors plus E13, 47 checks. All Boolean results, standardized error categories, and expression locations matched. E13 matched exactly at `INVALID_MEMBERSHIP_TARGET@19`.
+
 The runner obtains Python outcomes from `scripts/selection_expression_python_oracle.py`, evaluates the same checks using the JavaScript engine, and requires exact agreement for:
 - Boolean result; or
 - standardized error category and zero-based Unicode-scalar expression location.
@@ -35,7 +37,7 @@ A stronger independence claim requires a separate implementer who receives the a
 
 ## 4. Conformance status
 
-Until the CI cross-check passes on the latest branch commit, cross-engine conformance is **PENDING**. A pass will establish agreement between these two implementations on the current owner-authorized vector corpus only. It will not establish historical AT-25 E01–E12 recovery, exhaustive grammar coverage, normative adoption, or production fitness.
+The CI cross-check passed on commit `197d49ace30c1ac2099e0b6258ce846e9a0e41af`. This establishes agreement between these two implementations on the current owner-authorized E01–E12 corpus and E13 only. It does not establish historical AT-25 E01–E12 recovery, exhaustive grammar coverage, normative adoption, or production fitness.
 
 The E01–E12 suite is newly authored and owner-authorized, not historical. E13 remains a separate controlled negative test for the rejected `record_universe` membership target.
 
