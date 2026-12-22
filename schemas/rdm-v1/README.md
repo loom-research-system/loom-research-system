@@ -1,0 +1,22 @@
+# RDM v1 draft schema set
+
+This directory contains 13 prospective JSON Schema Draft-07 contracts for the canonical research object model approved as an implementation design baseline.
+
+**Status:** draft, non-normative, not adopted or frozen. These schemas do not replace the existing legacy schemas in `schemas/`. They do not automatically apply to existing YAML records.
+
+Object schemas: Request/Inquiry, Protocol, Source, Evidence, Observation, Claim, Verification, Review, Diagnostic, Artifact, Correction, Event and Actor.
+
+Run the schema and graph tests:
+
+```bash
+python -m unittest tests.test_rdm_v1_schemas -v
+python -m loom_validator.rdm_v1
+```
+
+The synthetic graph fixture is a contract test only. It is not a historical or evidentiary record. The graph validator currently checks schema shape, typed references, case boundaries, Event target types and per-case Event sequence uniqueness. It does not yet check filesystem hashes, Manifest/G1/S9 closure, complete lifecycle authorization or PL-307 state transitions.
+
+See:
+- `specifications/RDM-ADR-001_RESEARCH_DATA_MODEL_ARCHITECTURE_DECISIONS.md`
+- `specifications/RDM-DMS-001_RESEARCH_DATA_MODEL_FIELD_CONTRACTS.md`
+- `specifications/RDM-MAP-001_LEGACY_RECORD_MIGRATION_MAP.md`
+- `specifications/RDM-LIFE-001_RESEARCH_OBJECT_LIFECYCLE.md`
