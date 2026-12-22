@@ -141,7 +141,8 @@
       "then": {
         "required": [
           "approval_review_id",
-          "approval_event_id"
+          "approval_event_id",
+          "path"
         ]
       }
     },
