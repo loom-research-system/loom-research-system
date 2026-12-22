@@ -1,8 +1,8 @@
 # RDM-TEST-001 — RDM v1 Validation Execution Report
 
 **Result:** PASS for the tested draft implementation and repository checks.  
-**Tested commit:** `fe6a1760c6214cd87736f051714d7dbd24c2be3f`  
-**GitHub Actions run:** [#167](https://github.com/loom-research-system/loom-research-system/actions/runs/51131579882)  
+**Tested commit:** `61c021b127dc4644a6036b5d25642c0576f1a31e`  
+**GitHub Actions run:** [#171](https://github.com/loom-research-system/loom-research-system/actions/runs/51131845681)  
 **Branch:** `work/research-data-model-v1-current`  
 **Execution date:** 2026-12-22
 
@@ -10,12 +10,12 @@
 
 | Check | Result |
 |---|---|
-| Python unit suite | 178 tests passed |
+| Python unit suite | 181 tests passed |
 | All 13 RDM Draft-07 schemas | Validated |
 | Three publication-control Draft-07 schemas | Validated |
 | Positive synthetic 13-object graph | Passed |
 | Negative schema/reference/lifecycle tests | Passed |
-| Source preservation adapter: level mapping, artifact hashes, byte lengths, unsafe paths, duplicate assignments, exact Source-set binding | Passed using synthetic files |
+| Source preservation adapter: level mapping, artifact hashes, byte lengths, P1/P2/P3 completeness, original-hash state semantics, unsafe paths, duplicate assignments, exact Source-set binding | Passed using synthetic files |
 | RDM Event/SRCVAL envelope: canonical event hashes, genesis, sequence, predecessor ID/hash, typed reference coverage and resolution | Passed using synthetic events |
 | Publication canonicalization, self-hash, Manifest/inventory selection re-execution and S9 integrity tests | Passed |
 | M7 reviewer-package custody and approval-hash binding tests | Passed |
