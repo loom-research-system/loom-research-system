@@ -29,6 +29,8 @@ jobs:
         run: python -m pip install pyyaml jsonschema
       - name: Run research pipeline tests
         run: python -m unittest discover -s tests -v
+      - name: Validate synthetic RDM v1 graph
+        run: python scripts/validate_rdm_v1_graph.py --records tests/fixtures/rdm-v1/valid_minimal_graph.json
       - name: Run independent JavaScript/Python selection-expression cross-check
         run: node scripts/run_selection_expression_crosscheck.mjs
       - name: Run AT-25 E13 grammar vector
