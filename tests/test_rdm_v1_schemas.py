@@ -117,5 +117,65 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("occurred_at is after recorded_at" in error for error in errors))
 
+    def test_review_reviewer_must_be_human(self):
+        graph = [dict(record) for record in self.graph]
+        actor = next(r for r in graph if r["type"] == "actor")
+        actor["actor_kind"] = "system"
+        errors = validate_graph(graph)
+        self.assertTrue(any("Review reviewer must be a human Actor" in error for error in errors))
+
+    def test_external_adversarial_review_requires_package_hash(self):
+        review = dict(next(r for r in self.graph if r["type"] == "review"))
+        review["review_type"] = "external_adversarial"
+        review.pop("package_sha256", None)
+        self.assertTrue(any("package_sha256" in error for error in validate_record(review)))
+
+    def test_published_artifact_requires_approval_fields(self):
+        artifact = dict(next(r for r in self.graph if r["type"] == "artifact"))
+        artifact["publication_status"] = "published"
+        self.assertTrue(any("approval_review_id" in error for error in validate_record(artifact)))
+        self.assertTrue(any("published_at" in error for error in validate_record(artifact)))
+
+    def test_artifact_approval_must_bind_approved_review_and_human_event(self):
+        graph = [dict(record) for record in self.graph]
+        artifact = next(r for r in graph if r["type"] == "artifact")
+        review = next(r for r in graph if r["type"] == "review")
+        review["target_object_ids"] = [artifact["id"]]
+        review["disposition"] = "approved"
+        approval_event = {
+            "id": "EVT-FLINT-002", "type": "event", "schema_version": "RDM-1.0-draft",
+            "case_id": "FLINT", "record_version": 1,
+            "created_at": "2026-12-22T09:00:00Z", "recorded_at": "2026-12-22T09:00:00Z",
+            "created_by": "ACT-0001", "sequence": 2, "action": "artifact_approved",
+            "actor_id": "ACT-0001", "occurred_at": "2026-12-22T09:00:00Z",
+            "target_object_id": artifact["id"], "target_object_type": "artifact"
+        }
+        graph.append(approval_event)
+        artifact["publication_status"] = "approved"
+        artifact["approval_review_id"] = review["id"]
+        artifact["approval_event_id"] = approval_event["id"]
+        self.assertEqual(validate_graph(graph), [])
+        review["disposition"] = "no_opinion"
+        self.assertTrue(any("approval Review must target this Artifact" in e for e in validate_graph(graph)))
+
+    def test_correction_authority_must_be_human(self):
+        graph = [dict(record) for record in self.graph]
+        actor = next(r for r in graph if r["type"] == "actor")
+        actor["actor_kind"] = "system"
+        errors = validate_graph(graph)
+        self.assertTrue(any("Correction authorized_by must be a human Actor" in error for error in errors))
+
+    def test_supersession_requires_monotonic_version_and_acyclic_chain(self):
+        graph = [dict(record) for record in self.graph]
+        claims = [r for r in graph if r["type"] == "claim"]
+        first, second = claims[0], claims[1]
+        first["supersedes"] = second["id"]
+        second["supersedes"] = first["id"]
+        first["record_version"] = 2
+        second["record_version"] = 1
+        errors = validate_graph(graph)
+        self.assertTrue(any("supersession cycle detected" in error for error in errors))
+        self.assertTrue(any("superseding record_version must exceed predecessor" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()
