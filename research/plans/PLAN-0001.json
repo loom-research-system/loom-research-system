@@ -65,7 +65,9 @@
         "scripts/run_selection_expression_crosscheck.mjs",
         "scripts/selection_expression_python_oracle.py",
         "specifications/SRCVAL-EXEC-1.0_INDEPENDENT_CONFORMANCE_RECORD.md",
-        "GitHub Actions run #94"
+        "GitHub Actions run #94",
+        "conformance/SRCVAL-EXEC-1.0_EXTERNAL_BLIND_IMPLEMENTATION_PACKET.md",
+        "GitHub Actions run #96"
       ],
       "status": "active"
     }
@@ -82,10 +84,10 @@
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
     "Does the newly authored owner-authorized E01–E12 replacement suite pass on the resulting branch commit, and do the vectors require correction after CI?",
     "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?",
-    "Can a separately engaged implementer independently reproduce the grammar implementation without access to either existing engine?",
-    "What final normative decision assigns the corrected grammar version and adopts or rejects the pre-adoption SRCVAL-1.0.5 grammar/profile?"
+    "What final normative decision assigns the corrected grammar version and adopts or rejects the pre-adoption SRCVAL-1.0.5 grammar/profile?",
+    "Will a separately engaged implementer accept the blind packet and produce a clean-room implementation with reviewable source, execution logs, and exact vector outcomes?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T05:20:00Z"
+  "updated": "2026-12-22T"
 }
