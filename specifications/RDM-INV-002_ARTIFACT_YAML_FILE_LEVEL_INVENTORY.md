@@ -115,3 +115,7 @@ No artifact file with an OBS, VER, REV, ART, or COR prefix was present in this 7
 ## Limits
 
 This index enumerates all 73 artifact YAML paths from the recursive Git tree at the branch snapshot. It does not parse and validate every YAML document, verify every internal ID, test all references, inspect capture bytes, or establish semantic completeness. Those tasks remain in the migration/conformance phase.
+
+## Executed legacy-schema validation
+
+The non-mutating audit in [RDM-LEGACY-AUDIT-001](RDM-LEGACY-AUDIT-001_LEGACY_SCHEMA_VALIDATION_REPORT.md) was run against all 73 YAML files. It classified 55 as valid under their candidate legacy schema, 17 as invalid, and one Manifest as unmapped. No duplicate internal IDs were found. All 73 records lack the six prospective RDM v1 common identity fields. These results do not imply RDM v1 conformance.
