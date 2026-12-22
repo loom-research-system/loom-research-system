@@ -26,7 +26,7 @@
         "tests/test_selection_expression.py",
         "tests/test_selection_expression_contract.py"
       ],
-      "status": "pending"
+      "status": "active"
     },
     {
       "id": "03-regression",
@@ -50,7 +50,7 @@
         "research/inquiries/",
         "research/plans/"
       ],
-      "status": "pending"
+      "status": "complete"
     },
     {
       "id": "05-independent-conformance",
@@ -73,9 +73,10 @@
   "unresolved_questions": [
     "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
-    "What independent implementation will be used for cross-implementation conformance, and who will attest to its independence?"
+    "What independent implementation will be used for cross-implementation conformance, and who will attest to its independence?",
+    "Does the reference parser consistently reject JSON strings containing unpaired UTF-16 surrogates while accepting valid surrogate pairs as Unicode scalar values?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T01:12:02Z"
+  "updated": "2026-12-22T01:48:50Z"
 }
