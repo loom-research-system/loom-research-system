@@ -6,6 +6,7 @@ not migrate or reinterpret legacy YAML.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -280,6 +281,67 @@ def validate_graph(records: list[dict[str, Any]]) -> list[str]:
                 errors.append(f"{record['id']}: duplicate event sequence {key[1]} in case {key[0]}")
             seen_sequences.add(key)
     return errors
+
+def validate_filesystem(records: list[dict[str, Any]], repo_root: Path = ROOT) -> list[str]:
+    """Verify declared preservation and publication bytes against repository files."""
+    errors: list[str] = []
+    root = repo_root.resolve()
+
+    def checked_path(object_id: str, relative_path: Any) -> Path | None:
+        if not isinstance(relative_path, str) or not relative_path:
+            errors.append(f"{object_id}: filesystem path must be a non-empty relative string")
+            return None
+        candidate = Path(relative_path)
+        if candidate.is_absolute() or ".." in candidate.parts:
+            errors.append(f"{object_id}: unsafe filesystem path {relative_path!r}")
+            return None
+        resolved = (root / candidate).resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            errors.append(f"{object_id}: filesystem path escapes repository root")
+            return None
+        return resolved
+
+    for record in records:
+        object_id = str(record.get("id", "<missing-id>"))
+        if record.get("type") == "source":
+            preservation = record.get("preservation", {})
+            for artifact in preservation.get("artifacts", []):
+                artifact_id = artifact.get("artifact_id", "<missing-artifact-id>")
+                path = checked_path(f"{object_id}/{artifact_id}", artifact.get("path"))
+                if path is None:
+                    continue
+                if not path.is_file():
+                    errors.append(f"{object_id}/{artifact_id}: preservation file does not exist")
+                    continue
+                data = path.read_bytes()
+                actual_hash = "sha256:" + hashlib.sha256(data).hexdigest()
+                if len(data) != artifact.get("byte_length"):
+                    errors.append(f"{object_id}/{artifact_id}: preservation byte_length does not match file")
+                if actual_hash != artifact.get("sha256"):
+                    errors.append(f"{object_id}/{artifact_id}: preservation sha256 does not match file")
+        elif record.get("type") == "artifact":
+            relative_path = record.get("path")
+            if relative_path is None and record.get("publication_status") in {"approved", "published"}:
+                errors.append(f"{object_id}: approved/published Artifact requires a retained output path")
+                continue
+            if relative_path is None:
+                continue
+            path = checked_path(object_id, relative_path)
+            if path is None:
+                continue
+            if not path.is_file():
+                errors.append(f"{object_id}: Artifact output file does not exist")
+                continue
+            data = path.read_bytes()
+            actual_hash = "sha256:" + hashlib.sha256(data).hexdigest()
+            if len(data) != record.get("byte_length"):
+                errors.append(f"{object_id}: Artifact byte_length does not match output file")
+            if actual_hash != record.get("content_sha256"):
+                errors.append(f"{object_id}: Artifact content_sha256 does not match output file")
+    return errors
+
 
 def load_fixture(path: Path | None = None) -> list[dict[str, Any]]:
     path = path or ROOT / "tests" / "fixtures" / "rdm-v1" / "valid_minimal_graph.json"
