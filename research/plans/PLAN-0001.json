@@ -74,9 +74,9 @@
     "Does the implemented grammar match the final adopted SRCVAL execution contract, rather than only the currently authored tests?",
     "Will the persisted inquiry and plan pass the repository's non-vacuous schema validation in CI?",
     "What independent implementation will be used for cross-implementation conformance, and who will attest to its independence?",
-    "Does the reference parser consistently reject JSON strings containing unpaired UTF-16 surrogates while accepting valid surrogate pairs as Unicode scalar values?"
+    "Can the complete historical AT-25-E01–E12 executable vector corpus be recovered or formally re-authored and approved?"
   ],
   "status": "ready",
   "created": "2026-12-22T01:12:02Z",
-  "updated": "2026-12-22T01:48:50Z"
+  "updated": "2026-12-22T01:50:13Z"
 }
