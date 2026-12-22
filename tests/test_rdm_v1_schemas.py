@@ -87,6 +87,22 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("not evidence-eligible" in error for error in errors))
 
+    def test_metadata_only_source_may_have_pending_original_hash(self):
+        source = dict(next(r for r in self.graph if r["type"] == "source"))
+        preservation = dict(source["preservation"])
+        preservation.update({"level":"metadata_only","original_hash_status":"pending",
+                             "inspection_method":"metadata_only","evidence_eligible":False,"artifacts":[]})
+        preservation.pop("original_sha256", None)
+        source["preservation"] = preservation
+        self.assertEqual(validate_record(source), [])
+
+    def test_original_source_capture_hash_must_match_original_hash(self):
+        graph = [dict(record) for record in self.graph]
+        source = next(r for r in graph if r["type"] == "source")
+        source["preservation"]["artifacts"][0]["sha256"] = "sha256:" + "d" * 64
+        errors = validate_graph(graph)
+        self.assertTrue(any("original-source artifact hash does not match" in error for error in errors))
+
     def test_evidence_source_hash_must_match_original_hash(self):
         graph = [dict(record) for record in self.graph]
         evidence = next(r for r in graph if r["type"] == "evidence")
