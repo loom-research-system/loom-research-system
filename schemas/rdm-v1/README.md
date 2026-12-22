@@ -13,7 +13,7 @@ python -m unittest tests.test_rdm_v1_schemas -v
 python -m loom_validator.rdm_v1
 ```
 
-The synthetic graph fixture is a contract test only. It is not a historical or evidentiary record. The graph validator currently checks schema shape, typed references, case boundaries, Event target types and per-case Event sequence uniqueness. It does not yet check filesystem hashes, Manifest/G1/S9 closure, complete lifecycle authorization or PL-307 state transitions.
+The synthetic graph fixture is a contract test only. It is not a historical or evidentiary record. The graph validator checks schema shape, typed references, case boundaries, Event target types and per-case Event sequence uniqueness; source/evidence preservation links; selected temporal ordering; human review and correction authority; external-adversarial reviewer independence; Artifact approval bindings; and acyclic, version-increasing supersession. It does not yet recompute filesystem hashes, verify Manifest/G1/S9 closure, enforce the complete PL-307 state-transition and Actor authority/capacity rules, or check every temporal relationship.
 
 See:
 - `specifications/RDM-ADR-001_RESEARCH_DATA_MODEL_ARCHITECTURE_DECISIONS.md`
