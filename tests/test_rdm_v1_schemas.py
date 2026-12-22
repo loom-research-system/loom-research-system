@@ -107,6 +107,13 @@ class RDMV1SchemaTests(unittest.TestCase):
         errors = validate_graph(graph)
         self.assertTrue(any("typed references must include the primary target_object" in error for error in errors))
 
+    def test_dangling_typed_event_reference_is_rejected(self):
+        graph = [dict(record) for record in self.graph]
+        event = next(r for r in graph if r["type"] == "event")
+        event["references"] = [{"target_type": "claim", "target_id": "CLM-FLINT-999"}]
+        errors = validate_graph(graph)
+        self.assertTrue(any("dangling typed Event reference" in error for error in errors))
+
     def test_evidence_rejects_non_evidence_eligible_source(self):
         graph = [dict(record) for record in self.graph]
         source = next(r for r in graph if r["type"] == "source")
