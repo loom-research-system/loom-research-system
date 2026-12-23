@@ -12,7 +12,7 @@
 
 The three requested operational validations cannot be certified from the current repository state:
 
-1. **Complete real-case RDM snapshot and real preservation files:** not available. The repository contains a legacy Flint record set, not a complete RDM v1 graph. Its Source records contain document digests and descriptive metadata, but the inspected Flint tree contains no locally preserved source files or RDM preservation artifact declarations with paths, byte lengths, capture hashes, and completeness metadata.
+1. **Complete real-case RDM snapshot and real preservation files:** not available. The repository contains a legacy Flint record set, not a complete RDM v1 graph. A Library search recovered four candidate source files for the seven legacy Flint Sources; their byte lengths and SHA-256 digests were recomputed and matched the corresponding legacy `document_hash` values exactly. Three Source files remain unrecovered. None of the seven Sources has yet been converted into a complete RDM v1 preservation declaration with artifact IDs, repository paths, completeness, and limitations.
 2. **Actual release candidate and verified Event chain:** not available. Flint's legacy EVT records are not RDM v1/SRCVAL event envelopes: they do not provide the required contiguous `event_sequence`, `prev_event_hash`, and canonical `event_hash` chain. No current Manifest/inventory/release candidate with the complete approval, external-review, custody, and release-integrity records was located.
 3. **Three-anchor reconciliation:** the current dry-run implementation is **not conformant to the controlling pre-adoption anchor model**. It binds three records to one final Event head and orders them custody → release-integrity → gate-result. The controlling amendments instead define historical prefix anchors and a final release anchor, with event sequence and endpoint hash coordinates. The gate-result anchor is earlier than release integrity; release integrity is generated after editorial approval and must match the final Event-chain head.
 
@@ -38,7 +38,18 @@ The existing `FLINT_CASE_SCOPE_INVENTORY_RECONCILIATION.md` already records that
 
 The seven Flint Source YAML records describe source documents and contain `document_hash` values. They do not declare the RDM v1 `preservation` structure required by `source_preservation_v1.py`: preservation level, original-hash state, artifact identifiers, repository-relative artifact paths, byte lengths, capture hashes, completeness, and limitations.
 
-The inspected `artifacts/flint/` tree contains no source PDF, WARC, HTML capture, or other preserved source-byte files corresponding to those seven Source records. A historical `document_hash` is not evidence that the current repository contains the bytes or that the hash can be recomputed. The adapter therefore cannot certify Flint preservation without the actual files and a controlled RDM Source mapping.
+The repository's `artifacts/flint/` tree contains no preservation-byte files, but the user's Library contains four actual PDF files that were materialized and hashed during this validation. The following byte-for-byte SHA-256 comparisons match the legacy Source records exactly:
+
+| Source | Library file | Bytes | Recomputed SHA-256 | Result |
+|---|---|---:|---|---|
+| SRC-FLINT-001 | `FWATF_FINAL_REPORT_21March2016.pdf` | 1,872,746 | `2f0bb0e3d9d6f86bd57c2be72fc22e434188a513e339867667ebb2f2d2f7fb98` | Exact match |
+| SRC-FLINT-002 | `Miguels-Memo.pdf` | 1,314,490 | `02765bd4bc8c399e5a0e3ade4147dc5b74e2fa76b999ad2a0cdf6e0af0b429bf` | Exact match |
+| SRC-FLINT-005 | `FOIA-APPEAL-DENIED-MDEQ.pdf` | 15,171 | `7b9bade6bb783742d4bf7576ff9212cf6b3dd680be96f4d51d6aa0e98110feac` | Exact match |
+| SRC-FLINT-006 | `Leaked internal memo shows federal regulator’s concerns about lead in Flint’s water.pdf` | 1,807,687 | `58525c1acd39cf08c0981902f24f20cf3175e41f42a6e799e97a681dd8f8f9da` | Exact match |
+
+For SRC-FLINT-006, the matching digest identifies the user-supplied PDF print capture of a publisher webpage, not the publisher's original 2015 server-side bytes; the legacy Source record already states that limitation. A separate MDEQ/City FOIA timeline PDF was found but does not match the declared digest for SRC-FLINT-003 or SRC-FLINT-004 and is not substituted for either. No matching file was located for SRC-FLINT-003, SRC-FLINT-004, or SRC-FLINT-007. Thus actual bytes have been verified for 4/7 legacy Sources, not all Sources in the case.
+
+These files remain Library-held artifacts, not repository-relative paths consumed by the current adapter. The adapter cannot yet certify the full Flint preservation set. A controlled RDM Source mapping and complete 7/7 file set (or explicit P0/pending decisions where appropriate) are still required.
 
 ### 2.3 No current release candidate or verifiable Flint Event chain
 
@@ -106,7 +117,7 @@ This is the minimum shape required by SRCVAL v1.0.3 §§3.1.2–3.1.3 and CCREV 
 | Requested validation | Status | Evidence needed to close |
 |---|---|---|
 | Complete real-case RDM snapshot | **Blocked — not present** | Owner-approved complete RDM snapshot at a named records_head, with all typed references and lifecycle/review records. |
-| Real preservation files | **Blocked — not present** | Original or capture bytes for every required Source, with source-to-file mapping, declared lengths/hashes, completeness and limitations; actual recomputation. |
+| Real preservation files | **Partially verified — 4/7 legacy Source digests match actual Library PDF bytes; 3/7 unresolved** | Recover or explicitly disposition the remaining Sources; create RDM preservation declarations; place or securely bind the verified bytes to stable adapter-readable paths; rerun the adapter across the complete dependency closure. |
 | Actual release candidate | **Blocked — not present** | Frozen Manifest + inventory + candidate artifact bytes + complete dependency closure and build inputs. |
 | Verified Event chain | **Blocked — legacy events are not conformant** | RDM/SRCVAL event log with contiguous `event_sequence`, canonical hashes, typed references, and verified genesis-to-head chain. |
 | Anchor conformance | **Not conformant in current implementation** | Implement and test prefix anchors, independent custody/approval receipts, M7 event ordering, and final release-head equality. |
