@@ -376,6 +376,37 @@ class PublicationReleaseIntegrityTests(unittest.TestCase):
         errors = validate_s9_anchor_binding(gate, receipt, integrity, head, "m7_public")
         self.assertTrue(any("gate result does not bind the verified Event-chain head" in error for error in errors))
 
+    def test_s9_anchor_mutation_invalidates_downstream_hash_bindings(self):
+        head = "sha256:" + "e" * 64
+        receipt = {
+            "receipt_id": "CUST-FLINT-003", "package_sha256": "sha256:" + "a" * 64,
+            "event_head_hash": head, "custodian_id": "ACT-9002",
+            "received_at": "2026-12-22T12:04:00Z", "receipt_hash": "sha256:" + "0" * 64
+        }
+        receipt["receipt_hash"] = canonical_sha256(receipt, "receipt_hash")
+        integrity = {
+            "records_head": "b" * 40, "manifest_hash": "sha256:" + "c" * 64,
+            "case_scope_inventory_hash": "sha256:" + "d" * 64, "preservation_artifact_hashes": [],
+            "event_head_hash": head, "approval_event_ref": "EVT-FLINT-092",
+            "reviewer_package_custody_receipt_hash": receipt["receipt_hash"],
+            "build_identifier": "build-1",
+            "build_inputs": {"renderer_version": "renderer/1.0", "template_hash": "sha256:" + "f" * 64, "toolchain_ids": ["python/3"]},
+            "final_artifact_hash": "sha256:" + "1" * 64, "generated_at": "2026-12-22T12:05:00Z",
+            "generated_by": "ACT-0001", "integrity_record_hash": "sha256:" + "0" * 64
+        }
+        integrity["integrity_record_hash"] = canonical_sha256(integrity, "integrity_record_hash")
+        gate = {
+            "gate_result_id": "GATE-FLINT-003", "status": "passed", "event_head_hash": head,
+            "release_integrity_hash": integrity["integrity_record_hash"], "evaluated_at": "2026-12-22T12:06:00Z",
+            "evaluated_by": "ACT-0001", "checks": [{"rule_id": "G1-REL-01", "status": "passed"}],
+            "gate_result_hash": "sha256:" + "0" * 64
+        }
+        gate["gate_result_hash"] = canonical_sha256(gate, "gate_result_hash")
+        receipt["custodian_id"] = "ACT-9003"
+        receipt["receipt_hash"] = canonical_sha256(receipt, "receipt_hash")
+        errors = validate_s9_anchor_binding(gate, receipt, integrity, head, "m7_public")
+        self.assertTrue(any("release-integrity record does not bind the exact custody receipt hash" in error for error in errors))
+
     def test_s9_anchor_chain_rejects_gate_result_before_integrity(self):
         head = "sha256:" + "e" * 64
         integrity = {
