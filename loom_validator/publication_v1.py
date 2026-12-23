@@ -576,6 +576,7 @@ def validate_s9_anchor_binding(
     if not isinstance(gate_result, dict) or not isinstance(release_integrity, dict):
         return ["G1-REL-01: gate result and release-integrity record must be objects"]
     errors = _schema_errors(gate_result, "gate-result.schema.json", "S9 gate result")
+    errors.extend(_schema_errors(release_integrity, "release-integrity.schema.json", "Release integrity record"))
     if errors:
         return errors
     try:
@@ -598,9 +599,15 @@ def validate_s9_anchor_binding(
         errors.append("G1-REL-01: gate result does not bind the exact release-integrity record hash")
     if gate_result.get("status") != "passed":
         errors.append("G1-REL-01: S9 gate result is not passed")
-    failed_checks = [item.get("rule_id") for item in gate_result.get("checks", []) if item.get("status") == "failed"]
+    checks = gate_result.get("checks", [])
+    check_ids = [item.get("rule_id") for item in checks]
+    if len(check_ids) != len(set(check_ids)):
+        errors.append("G1-REL-01: gate result contains duplicate rule identifiers")
+    failed_checks = [item.get("rule_id") for item in checks if item.get("status") == "failed"]
     if failed_checks:
         errors.append(f"G1-REL-01: passed gate result contains failed checks: {failed_checks}")
+    if "G1-REL-01" not in check_ids or not any(item.get("rule_id") == "G1-REL-01" and item.get("status") == "passed" for item in checks):
+        errors.append("G1-REL-01: gate result must record a passed G1-REL-01 check")
 
     integrity_time = _parse_utc(release_integrity.get("generated_at"))
     gate_time = _parse_utc(gate_result.get("evaluated_at"))
