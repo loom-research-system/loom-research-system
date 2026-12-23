@@ -212,3 +212,14 @@ The dry-run validator therefore applies this provisional interpretation: both re
 A passing schema or validator establishes only that the supplied records, references, derivations, hashes, and required process records satisfy the implemented checks. It does not establish scope honesty, reviewer independence or quality, source authenticity, substantive truth, or editorial soundness. Human research review and editorial authority remain necessary.
 
 No document in this integration set changes PL-307 v1.0, automatically promotes a Claim, converts a Manifest into an Artifact, migrates historical records, authorizes release, or makes the publication contracts normative.
+
+
+## 11. Superseding implementation finding — real-case and anchor reconciliation
+
+**Status correction (2026-12-22):** the S9 three-anchor implementation described in §6 above is a synthetic dry-run only and is **not conformant** to the controlling pre-adoption anchor model. Its shared-final-head check and custody → release-integrity → gate-result ordering conflict with SRCVAL v1.0.3 and CCREV v1.0.2. Those instruments require sequence-addressed historical prefix anchors for build-time gate results and reviewer-package custody, an independently retained editorial-approval checkpoint/receipt, and a release-integrity record generated after approval that matches the final Event-chain head at S9. The current schemas also omit required case/event-log identity, event sequence, and applicable records_head/Manifest/build bindings.
+
+The repository does not currently contain a complete real Flint RDM v1 snapshot, actual preserved source bytes for the Flint Sources, or a current Flint release candidate with a verified SRCVAL Event chain. The legacy Flint EVT files cannot serve as that chain. Therefore no real-case preservation or S9 validation has been completed.
+
+The controlling version references also require reconciliation: the located Manifest freeze candidate is PL-LOOM-MANIFEST-1.0, while this document cites v1.0.1; SRCVAL v1.0.3 and CCREV v1.0.2 are the relevant later freeze-candidate amendments for event-prefix anchors. Do not treat the earlier version references in this document as resolved.
+
+The evidence-bound findings and required corrections are recorded in [RDM-G1-S9-REALCASE-RECONCILIATION-002.md](RDM-G1-S9-REALCASE-RECONCILIATION-002.md). That report supersedes any implication in §6 that the current three-record helper is an adequate implementation of the controlling anchor model. It does not amend the source contracts, authorize normative adoption, authorize release, or authorize PR merge.
