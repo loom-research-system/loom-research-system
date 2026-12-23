@@ -543,6 +543,93 @@ def validate_release_integrity(
                 errors.append("G1-REL-01: reviewer-package custody receipt event head differs from release event head")
             if not isinstance(receipt.get("custodian_id"), str) or not receipt.get("custodian_id"):
                 errors.append("G1-REL-01: reviewer-package custody receipt lacks custodian identity")
+            receipt_errors = _schema_errors(receipt, "reviewer-package-custody.schema.json", "Reviewer-package custody receipt")
+            errors.extend(receipt_errors)
+            if not receipt_errors:
+                try:
+                    receipt_hash = canonical_sha256(receipt, "receipt_hash")
+                    if receipt.get("receipt_hash") != receipt_hash:
+                        errors.append("G1-REL-01: reviewer-package custody receipt hash mismatch")
+                    if integrity.get("reviewer_package_custody_receipt_hash") != receipt_hash:
+                        errors.append("G1-REL-01: release-integrity record does not bind the custody receipt hash")
+                    if _parse_utc(receipt.get("received_at")) is None or _parse_utc(integrity.get("generated_at")) is None:
+                        errors.append("G1-REL-01: custody receipt and release-integrity timestamps must be UTC instants")
+                    elif _parse_utc(receipt["received_at"]) > _parse_utc(integrity["generated_at"]):
+                        errors.append("G1-REL-01: custody receipt must precede release-integrity generation")
+                except ValueError as exc:
+                    errors.append(f"G1-REL-01: custody receipt cannot be canonically serialized: {exc}")
+    return errors
+
+
+def validate_s9_anchor_binding(
+    gate_result: dict[str, Any],
+    reviewer_package_custody_receipt: dict[str, Any] | None,
+    release_integrity: dict[str, Any],
+    verified_event_head_hash: str,
+    release_class: str,
+) -> list[str]:
+    """Validate the ordered S9 anchor chain: custody receipt -> integrity -> gate result.
+
+    All anchors bind the same already-verified Event-chain head. The gate result
+    hash-binds the release-integrity record; M7 integrity hash-binds custody.
+    """
+    if not isinstance(gate_result, dict) or not isinstance(release_integrity, dict):
+        return ["G1-REL-01: gate result and release-integrity record must be objects"]
+    errors = _schema_errors(gate_result, "gate-result.schema.json", "S9 gate result")
+    if errors:
+        return errors
+    try:
+        gate_hash = canonical_sha256(gate_result, "gate_result_hash")
+        if gate_result.get("gate_result_hash") != gate_hash:
+            errors.append("G1-REL-01: gate_result_hash does not match canonical gate-result payload")
+        integrity_hash = canonical_sha256(release_integrity, "integrity_record_hash")
+        if release_integrity.get("integrity_record_hash") != integrity_hash:
+            errors.append("G1-REL-01: integrity_record_hash does not match canonical release-integrity payload")
+    except ValueError as exc:
+        return errors + [f"G1-REL-01: S9 anchor cannot be canonically serialized: {exc}"]
+
+    expected_head = verified_event_head_hash
+    if not isinstance(expected_head, str) or not SHA256_RE.fullmatch(expected_head):
+        errors.append("G1-REL-01: supplied Event-chain head is not a lowercase SHA-256 value")
+    for label, anchor in (("gate result", gate_result), ("release-integrity record", release_integrity)):
+        if anchor.get("event_head_hash") != expected_head:
+            errors.append(f"G1-REL-01: {label} does not bind the verified Event-chain head")
+    if gate_result.get("release_integrity_hash") != integrity_hash:
+        errors.append("G1-REL-01: gate result does not bind the exact release-integrity record hash")
+    if gate_result.get("status") != "passed":
+        errors.append("G1-REL-01: S9 gate result is not passed")
+    failed_checks = [item.get("rule_id") for item in gate_result.get("checks", []) if item.get("status") == "failed"]
+    if failed_checks:
+        errors.append(f"G1-REL-01: passed gate result contains failed checks: {failed_checks}")
+
+    integrity_time = _parse_utc(release_integrity.get("generated_at"))
+    gate_time = _parse_utc(gate_result.get("evaluated_at"))
+    if integrity_time is None or gate_time is None:
+        errors.append("G1-REL-01: release-integrity and gate-result timestamps must be UTC instants")
+    elif gate_time < integrity_time:
+        errors.append("G1-REL-01: gate result must be generated after the release-integrity record")
+
+    if release_class == "m7_public":
+        if reviewer_package_custody_receipt is None:
+            errors.append("G1-REL-01: m7_public requires reviewer-package custody receipt anchor")
+        else:
+            receipt = reviewer_package_custody_receipt
+            errors.extend(_schema_errors(receipt, "reviewer-package-custody.schema.json", "Reviewer-package custody receipt"))
+            try:
+                receipt_hash = canonical_sha256(receipt, "receipt_hash")
+                if receipt.get("receipt_hash") != receipt_hash:
+                    errors.append("G1-REL-01: reviewer-package custody receipt hash mismatch")
+                if receipt.get("event_head_hash") != expected_head:
+                    errors.append("G1-REL-01: custody receipt does not bind the verified Event-chain head")
+                if release_integrity.get("reviewer_package_custody_receipt_hash") != receipt_hash:
+                    errors.append("G1-REL-01: release-integrity record does not bind the exact custody receipt hash")
+                receipt_time = _parse_utc(receipt.get("received_at"))
+                if receipt_time is None or integrity_time is None:
+                    errors.append("G1-REL-01: custody receipt and release-integrity timestamps must be UTC instants")
+                elif receipt_time > integrity_time:
+                    errors.append("G1-REL-01: custody receipt must precede release-integrity generation")
+            except ValueError as exc:
+                errors.append(f"G1-REL-01: custody receipt cannot be canonically serialized: {exc}")
     return errors
 
 
