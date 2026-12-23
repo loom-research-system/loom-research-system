@@ -152,7 +152,7 @@ RDM-specific `sequence`, `action`, `target_object_id`, `target_object_type`, `in
 
 `loom_validator.rdm_v1.validate_rdm_event_chain` now checks contiguous sequence numbering, one genesis Event, predecessor ID/hash linkage, canonical envelope hashes, typed-reference ordering, and target/input reference coverage. The RDM Event schema rejects missing envelope fields. The old ambiguous `event_sha256` field has been replaced by `event_hash`.
 
-**Still open:** the three-anchor requirement is not yet integrated. Gate-result records, reviewer-package custody receipts, and release-integrity records must bind the same verified event-chain head, with ordering and invalidation behavior checked at S9. The current graph validator validates a case chain; it does not establish those external anchor records or prove their custody.
+**S9 three-anchor implementation (dry-run):** two explicit closed schemas now define the previously missing external records: `gate-result.schema.json` and `reviewer-package-custody.schema.json`. The release-integrity schema now accepts `reviewer_package_custody_receipt_hash`. The custody receipt binds the package digest, custodian, receipt time, and verified Event-chain head. For M7, the release-integrity record binds the canonical custody-receipt hash and must be generated no earlier than the receipt. The gate-result record binds the canonical release-integrity hash, the same Event-chain head, its evaluator/time, and per-rule statuses. `validate_s9_anchor_binding` enforces the chain `custody receipt → release-integrity record → gate result`, exact hash links, shared Event-chain head, passed gate status, and timestamp order. A changed custody receipt invalidates the integrity hash; a changed integrity record invalidates the gate-result hash; a changed Event-chain head invalidates all three bindings. This is a proposed dry-run interface, not a normative amendment to the publication specifications. The caller must supply an Event-chain head already verified by `validate_rdm_event_chain`; the anchor validator does not authenticate the chain by itself.
 
 ## 7. Review and approval bridge — blocking schema reconciliation
 
@@ -200,7 +200,7 @@ The dry-run validator therefore applies this provisional interpretation: both re
 
 1. Freeze the RDM-to-Manifest identity and Claim-only inventory-state bridge as pre-adoption clarifications.
 2. Run the draft transitive dependency-closure validator against a complete real-case snapshot; wire it into the S7/S9 release invocation; then run the Source preservation adapter against real case files and bind every closure artifact into the S9 integrity record.
-3. Integrate the RDM Event/SRCVAL chain head with gate-result, reviewer-package custody, and release-integrity anchors; define and test their ordering and invalidation behavior.
+3. Exercise the S9 three-anchor validator against a complete release fixture and an actual verified Event chain; then reconcile the dry-run gate-result and custody-receipt schemas with the controlling pre-adoption publication contracts before any normative freeze.
 4. Extend Review/Artifact/Event representation for M7 finding disposition, researcher response, review ordering, and exact editorial candidate binding.
 5. Implement Manifest and inventory schema validation, canonical hash verification, claim-selection equality, state-summary recomputation, and dependency closure.
 6. Implement S7 G1 rules and S9 G1-REV-01, G1-EDIT-01, and G1-REL-01 as separate stage-specific validators.
