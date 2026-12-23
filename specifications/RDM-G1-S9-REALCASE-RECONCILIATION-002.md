@@ -67,12 +67,12 @@ The inspected control set is:
 |---|---|---|
 | PL-307 | v1.0 locked, effective 2026-09-10 | Governing authority; unchanged. |
 | Publication Pipeline | v0.3 plus controlled errata v0.3.1; pending human adoption | E-1 through E-5 and the amended G1 catalogue control the target release semantics. |
-| Publication Candidate Manifest Contract | PL-LOOM-MANIFEST-1.0; frozen v1.0 freeze candidate, effective only upon adoption of PUBSPEC v0.3.1 | The repository's reference to “Manifest v1.0.1” must be reconciled. The located controlling document is titled v1.0, not v1.0.1. |
+| Publication Candidate Manifest Contract | PL-LOOM-MANIFEST-1.0.1; corrected freeze candidate, not adopted | The full v1.0.1 text was located in the Library export `Pasted text(20261220-005442).txt`. It expressly supersedes the v1.0 PDF, which labels itself a freeze candidate and is deprecated by v1.0.1. The repository's v1.0.1 reference is therefore correct, but the controlling v1.0.1 text is not currently stored in the inspected repository tree. |
 | Source Record Schema and Validator Interface Contract | SRCVAL v1.0.3 freeze candidate, superseding v1.0.2 upon adoption | v1.0.3 adds mandatory sequence and prefix-anchor semantics; v1.0.2 provisions remain only where not replaced. |
 | Cross-Contract Consistency Review | CCREV v1.0.2 freeze candidate | Explicitly defines historical prefix anchors, final release anchor, independent custody and approval receipts, and the required implementation checklist. |
 | G1 Interface Contract | v0.1 draft | Older interface reference only; not the controlling Manifest schema. |
 
-**Version-control defect:** `RDM-G1-S9-INTERFACE-RECONCILIATION-001.md` identifies the target as Manifest Contract v1.0.1 and SRCVAL v1.0.2, while CCREV v1.0.2 names Manifest v1.0.1 and PUBSPEC v0.3.1, and the actual located frozen Manifest document is PL-LOOM-MANIFEST-1.0. The controlling package needs a single explicit version manifest before schema freeze. This report does not silently choose a new Manifest version.
+**Version-control defect:** the earlier search initially surfaced the deprecated PL-LOOM-MANIFEST-1.0 PDF; a subsequent Library search located the complete corrected PL-LOOM-MANIFEST-1.0.1 text. The controlling target is therefore v1.0.1, consistent with the RDM reconciliation and CCREV v1.0.2. The remaining repository defect is that the corrected v1.0.1 text is present in the Library but not checked into the inspected branch, while the branch's `specifications/MANIFEST.yaml` does not register the publication contract. Before schema freeze, place the owner-approved v1.0.1 source text in the governed specification location and update the version ledger. Do not treat the deprecated v1.0 PDF as controlling.
 
 ## 4. Material conflicts in the current three-anchor implementation
 
@@ -148,3 +148,10 @@ The next valid implementation sequence is:
 5. Conduct a separate human adoption decision after all conformance and operational evidence is available.
 
 **No adoption, schema freeze, release approval, or PR merge is authorized by this report.**
+
+
+## 8. Evidence correction — corrected Manifest candidate located
+
+A Library search after the initial repository inspection located the complete corrected **PL-LOOM-MANIFEST-1.0.1** text in `Pasted text(20261220-005442).txt`. That text states that v1.0.1 supersedes the v1.0 draft in every respect, corrects the status from “Frozen” to “freeze candidate,” and incorporates the R-1–R-12 corrections. The separate PDF titled `PL-LOOM-MANIFEST-1.0_Frozen (1).pdf` is the deprecated v1.0 draft and is not the controlling text where v1.0.1 differs.
+
+This resolves the version identity question: the branch's reference to Manifest v1.0.1 is correct. It does **not** resolve repository source-of-truth placement; the corrected v1.0.1 text is in the Library export and has not yet been reconciled into the branch's governed specification/version ledger. The current schemas must be checked against the corrected v1.0.1 text, not the deprecated v1.0 PDF.
