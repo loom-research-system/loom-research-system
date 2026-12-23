@@ -7,6 +7,7 @@ from loom_validator.publication_v1 import (
     validate_manifest_inventory,
     validate_release_integrity,
     validate_s9_anchor_binding,
+    validate_s9_anchors_against_event_chain,
 )
 
 
@@ -406,6 +407,45 @@ class PublicationReleaseIntegrityTests(unittest.TestCase):
         receipt["receipt_hash"] = canonical_sha256(receipt, "receipt_hash")
         errors = validate_s9_anchor_binding(gate, receipt, integrity, head, "m7_public")
         self.assertTrue(any("release-integrity record does not bind the exact custody receipt hash" in error for error in errors))
+
+    def test_s9_anchor_wrapper_derives_head_from_verified_rdm_event_chain(self):
+        envelope = {
+            "event_id": "EVT-FLINT-100",
+            "event_type": "claim_review",
+            "actor": "ACT-0001",
+            "timestamp": "2026-12-22T12:03:00Z",
+            "references": [{"target_type": "claim", "target_id": "CLM-FLINT-001"}],
+            "rationale": "S9 anchor chain test",
+            "prev_event_hash": None
+        }
+        event_hash = canonical_sha256(envelope)
+        event = {
+            "id": "EVT-FLINT-100", "type": "event", "case_id": "FLINT", "sequence": 1,
+            "event_type": "claim_review", "actor_id": "ACT-0001",
+            "occurred_at": "2026-12-22T12:03:00Z",
+            "references": [{"target_type": "claim", "target_id": "CLM-FLINT-001"}],
+            "rationale": "S9 anchor chain test", "prev_event_hash": None, "event_hash": event_hash,
+            "target_object_type": "claim", "target_object_id": "CLM-FLINT-001",
+            "input_object_ids": [], "previous_event_id": None
+        }
+        integrity = {
+            "records_head": "b" * 40, "manifest_hash": "sha256:" + "c" * 64,
+            "case_scope_inventory_hash": "sha256:" + "d" * 64, "preservation_artifact_hashes": [],
+            "event_head_hash": event_hash, "approval_event_ref": "EVT-FLINT-100",
+            "build_identifier": "build-1",
+            "build_inputs": {"renderer_version": "renderer/1.0", "template_hash": "sha256:" + "f" * 64, "toolchain_ids": ["python/3"]},
+            "final_artifact_hash": "sha256:" + "1" * 64, "generated_at": "2026-12-22T12:05:00Z",
+            "generated_by": "ACT-0001", "integrity_record_hash": "sha256:" + "0" * 64
+        }
+        integrity["integrity_record_hash"] = canonical_sha256(integrity, "integrity_record_hash")
+        gate = {
+            "gate_result_id": "GATE-FLINT-004", "status": "passed", "event_head_hash": event_hash,
+            "release_integrity_hash": integrity["integrity_record_hash"], "evaluated_at": "2026-12-22T12:06:00Z",
+            "evaluated_by": "ACT-0001", "checks": [{"rule_id": "G1-REL-01", "status": "passed"}],
+            "gate_result_hash": "sha256:" + "0" * 64
+        }
+        gate["gate_result_hash"] = canonical_sha256(gate, "gate_result_hash")
+        self.assertEqual(validate_s9_anchors_against_event_chain([event], gate, None, integrity, "interim_dev"), [])
 
     def test_s9_anchor_chain_rejects_gate_result_before_integrity(self):
         head = "sha256:" + "e" * 64
