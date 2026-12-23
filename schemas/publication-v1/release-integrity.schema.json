@@ -17,42 +17,124 @@
     "integrity_record_hash"
   ],
   "properties": {
-    "records_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "manifest_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-    "case_scope_inventory_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "records_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "manifest_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "case_scope_inventory_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
     "preservation_artifact_hashes": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["artifact_id", "source_id", "preservation_level", "hash_state", "artifact_sha256"],
+        "required": [
+          "artifact_id",
+          "source_id",
+          "preservation_level",
+          "hash_state",
+          "artifact_sha256"
+        ],
         "properties": {
-          "artifact_id": {"type": "string", "minLength": 1},
-          "source_id": {"type": "string", "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
-          "preservation_level": {"enum": ["P1", "P2", "P3", "P0"]},
-          "hash_state": {"enum": ["original_hash_verified", "capture_hash_verified", "original_hash_pending", "preservation_unavailable"]},
-          "artifact_sha256": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-          "capture_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+          },
+          "preservation_level": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P0"
+            ]
+          },
+          "hash_state": {
+            "enum": [
+              "original_hash_verified",
+              "capture_hash_verified",
+              "original_hash_pending",
+              "preservation_unavailable"
+            ]
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "capture_hash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
         },
         "additionalProperties": false
       }
     },
-    "event_head_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-    "approval_event_ref": {"type": "string", "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
-    "build_identifier": {"type": "string", "minLength": 1},
+    "event_head_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "approval_event_ref": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "build_identifier": {
+      "type": "string",
+      "minLength": 1
+    },
     "build_inputs": {
       "type": "object",
-      "required": ["renderer_version", "template_hash", "toolchain_ids"],
+      "required": [
+        "renderer_version",
+        "template_hash",
+        "toolchain_ids"
+      ],
       "properties": {
-        "renderer_version": {"type": "string", "minLength": 1},
-        "template_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-        "toolchain_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        "renderer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_hash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "toolchain_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       },
       "additionalProperties": false
     },
-    "final_artifact_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
-    "generated_at": {"type": "string", "format": "date-time"},
-    "generated_by": {"type": "string", "minLength": 1},
-    "integrity_record_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+    "final_artifact_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrity_record_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "reviewer_package_custody_receipt_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
   },
   "additionalProperties": false
 }
