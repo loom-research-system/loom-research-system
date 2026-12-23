@@ -640,6 +640,34 @@ def validate_s9_anchor_binding(
     return errors
 
 
+def validate_s9_anchors_against_event_chain(
+    events: list[dict[str, Any]],
+    gate_result: dict[str, Any],
+    reviewer_package_custody_receipt: dict[str, Any] | None,
+    release_integrity: dict[str, Any],
+    release_class: str,
+) -> list[str]:
+    """Verify the RDM Event chain, derive its head, then validate all S9 anchors."""
+    if not isinstance(events, list) or not events:
+        return ["G1-HIST-01: S9 anchor validation requires a non-empty RDM Event chain"]
+    if any(not isinstance(event, dict) for event in events):
+        return ["G1-HIST-01: every RDM Event must be an object"]
+    case_ids = {event.get("case_id") for event in events}
+    if len(case_ids) != 1 or None in case_ids:
+        return ["G1-HIST-01: S9 Event chain must contain Events from exactly one case"]
+    from loom_validator.rdm_v1 import validate_rdm_event_chain
+    errors = validate_rdm_event_chain(events)
+    ordered = sorted(events, key=lambda item: item.get("sequence", -1))
+    head_hash = ordered[-1].get("event_hash")
+    if not isinstance(head_hash, str) or not SHA256_RE.fullmatch(head_hash):
+        errors.append("G1-HIST-01: verified Event-chain head is not a lowercase SHA-256 value")
+    if errors:
+        return errors
+    return validate_s9_anchor_binding(
+        gate_result, reviewer_package_custody_receipt, release_integrity, head_hash, release_class
+    )
+
+
 def validate_manifest_dependency_closure(
     records: list[dict[str, Any]],
     manifest: dict[str, Any],
