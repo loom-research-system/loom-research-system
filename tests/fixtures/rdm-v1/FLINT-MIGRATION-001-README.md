@@ -28,7 +28,7 @@ the file.
 
 | RDM Source | Document | Retrieval target | Required byte check |
 |---|---|---|---|
-| SRC-FLINT-003 | Original Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | [Original PDF at Flint Water Study](https://flintwaterstudy.org/wp-content/uploads/2015/09/ORIGINAL-LCR-REPORT-FLINT-2015.pdf) | 1,872,746? No. Compare the acquired file's SHA-256 to the legacy digest below; do not assume a byte length. |
+| SRC-FLINT-003 | Original Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | [Original PDF at Flint Water Study](https://flintwaterstudy.org/wp-content/uploads/2015/09/ORIGINAL-LCR-REPORT-FLINT-2015.pdf) | Compare the acquired file's SHA-256 to the legacy digest below; do not assume a byte length. |
 | SRC-FLINT-004 | Revised Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | [Revised PDF at Flint Water Study](https://flintwaterstudy.org/wp-content/uploads/2015/09/Revised-LCR-Report-Flint-2015-9-30-2015.pdf) | Compare the acquired file's SHA-256 to the legacy digest below; do not assume a byte length. |
 | SRC-FLINT-007 | EPA OIG Management Alert, Report 17-P-0004 (2016-10-20) | [Official EPA report page](https://www.epa.gov/office-inspector-general/report-drinking-water-contamination-flint-michigan-demonstrates-need) · [Official full-report PDF](https://www.epa.gov/sites/default/files/2016-10/documents/_epaoig_20161020-17-p-0004.pdf) | Calculate and record the acquired PDF's byte length and SHA-256; the legacy Source record has no historical digest. |
 
