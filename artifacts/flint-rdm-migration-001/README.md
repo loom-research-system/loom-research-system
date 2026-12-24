@@ -6,6 +6,8 @@ This package maps only recovered legacy Sources, Evidence, Claims, one Diagnosti
 
 ## Contents
 - `SNAPSHOT.json`: identity, provenance, counts, limitations, blockers.
+- `MIGRATION-REGISTER.md`: per-family migration dispositions and validation boundary.
+- The complete `RDM_RECORDS.json`, individual record files, four PDF preservation artifacts, and SHA-256 package inventory are in the downloadable `FLINT-RDM-MIG-001.zip` handoff package.
 - `RDM_RECORDS.json`: consolidated RDM draft records.
 - `records/`: individual draft RDM JSON objects.
 - `preservation/`: four PDF files with byte-level SHA-256 verification.
