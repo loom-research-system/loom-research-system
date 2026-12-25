@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project Loom Publication Candidate Manifest v1.0.1 (dry-run)",
+  "type": "object",
+  "required": [
+    "manifest_schema_version",
+    "artifact_id",
+    "artifact_version",
+    "release_class",
+    "records_head",
+    "claims",
+    "evidence",
+    "sources",
+    "observations",
+    "events",
+    "declared_unresolved",
+    "declared_contested",
+    "declared_contradicted",
+    "case_scope_inventory",
+    "claim_exclusions",
+    "case_scope_summary",
+    "rendered_scope_summary",
+    "preservation_summary",
+    "limitations_input",
+    "disclosures",
+    "release_metadata"
+  ],
+  "properties": {
+    "manifest_schema_version": {"const": "1.0.1"},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "artifact_version": {"type": "string", "minLength": 1},
+    "release_class": {"enum": ["interim_dev", "m7_public"]},
+    "records_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "claims": {"type": "array", "items": {"type": "string", "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"}},
+    "evidence": {"type": "array", "items": {"type": "string", "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"}},
+    "sources": {"type": "array", "items": {"type": "string", "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"}},
+    "observations": {"type": "array", "items": {"type": "string", "pattern": "^OBS-(?:[A-Z0-9]+-)?[0-9]{3,}$"}},
+    "events": {"type": "array", "items": {"type": "string", "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"}},
+    "declared_unresolved": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "declared_contested": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "declared_contradicted": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "case_scope_inventory": {
+      "type": "object",
+      "required": ["case_id", "inventory_version", "inventory_hash", "scope_definition_ref"],
+      "properties": {
+        "case_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"},
+        "inventory_version": {"type": "string", "minLength": 1},
+        "inventory_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "scope_definition_ref": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "claim_exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "reason", "disposition"],
+        "properties": {
+          "claim_id": {"type": "string", "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+          "reason": {"type": "string", "minLength": 1},
+          "disposition": {"const": "excluded_from_rendered"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "case_scope_summary": {"$ref": "#/definitions/scope_summary"},
+    "rendered_scope_summary": {"$ref": "#/definitions/scope_summary"},
+    "preservation_summary": {
+      "type": "object",
+      "required": ["sources", "limitations"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_id", "preservation_level", "hash_state"],
+            "properties": {
+              "source_id": {"type": "string", "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+              "preservation_level": {"enum": ["P1", "P2", "P3", "P0"]},
+              "hash_state": {"enum": ["original_hash_verified", "capture_hash_verified", "original_hash_pending", "preservation_unavailable"]},
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["artifact_id", "artifact_location"],
+                  "properties": {
+                    "artifact_id": {"type": "string", "minLength": 1},
+                    "artifact_location": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "limitations_input": {
+      "type": "object",
+      "required": ["global", "per_claim"],
+      "properties": {
+        "global": {"type": "array", "items": {"type": "string"}},
+        "per_claim": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim_id", "limitations"],
+            "properties": {
+              "claim_id": {"type": "string", "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+              "limitations": {"type": "array", "items": {"type": "string"}}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "disclosures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "content"],
+        "properties": {
+          "type": {"enum": ["scope", "solo_mode", "funding", "conflict", "other"]},
+          "content": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "release_metadata": {
+      "type": "object",
+      "required": ["build_identifier", "reconciliation_reference"],
+      "properties": {
+        "build_identifier": {"type": "string", "minLength": 1},
+        "build_inputs": {"type": "object"},
+        "reconciliation_reference": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "external_review_reference": {
+      "type": "object",
+      "required": ["reviewer_id", "independence_disclosure_ref", "review_event_ref", "report_ref", "access_package_ref"],
+      "properties": {
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "independence_disclosure_ref": {"type": "string", "minLength": 1},
+        "review_event_ref": {"type": "string", "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+        "report_ref": {"type": "string", "minLength": 1},
+        "access_package_ref": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "editorial_approval_reference": {
+      "type": "object",
+      "required": ["approval_event_ref", "editor", "approved_manifest_hash", "approved_final_artifact_hash"],
+      "properties": {
+        "approval_event_ref": {"type": "string", "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+        "editor": {"type": "string", "minLength": 1},
+        "approved_manifest_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "approved_final_artifact_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "scope_summary": {
+      "type": "object",
+      "required": ["unresolved_count", "contested_count", "contradicted_count"],
+      "properties": {
+        "unresolved_count": {"type": "integer", "minimum": 0},
+        "contested_count": {"type": "integer", "minimum": 0},
+        "contradicted_count": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"release_class": {"const": "m7_public"}}, "required": ["release_class"]},
+      "then": {"required": ["external_review_reference", "editorial_approval_reference"]}
+    },
+    {
+      "if": {"properties": {"release_class": {"const": "interim_dev"}}, "required": ["release_class"]},
+      "then": {
+        "not": {
+          "anyOf": [
+            {"required": ["external_review_reference"]},
+            {"required": ["editorial_approval_reference"]}
+          ]
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

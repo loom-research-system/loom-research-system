@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Actor",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "actor_kind",
+    "name",
+    "roles",
+    "active"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "type": {
+      "const": "actor"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "const": "GLOBAL",
+      "description": "Actor registry entries are globally scoped; do not assign a research case to an Actor."
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "actor_kind": {
+      "enum": [
+        "human",
+        "organization",
+        "system",
+        "model"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "conflict_disclosure": {
+      "type": "string"
+    },
+    "authority_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "independence_classification": {
+      "enum": [
+        "internal",
+        "external",
+        "not_applicable",
+        "undetermined"
+      ]
+    },
+    "independence_basis": {
+      "type": "string"
+    },
+    "capacity_limit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "current_assignments": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "auditor_agreement_signed": {
+      "type": "boolean"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    }
+  },
+  "additionalProperties": false
+}

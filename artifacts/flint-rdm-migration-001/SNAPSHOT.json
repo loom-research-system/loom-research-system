@@ -1,0 +1,52 @@
+{
+  "snapshot_id": "FLINT-RDM-MIG-001",
+  "title": "Flint legacy-to-RDM v1 migration snapshot 001",
+  "status": "migration_working_snapshot_incomplete_non_normative",
+  "case_id": "FLINT",
+  "case_id_origin": "Provisional case identifier inferred from legacy artifacts/flint/ directory; no case_id was serialized in source legacy records.",
+  "schema_version": "RDM-1.0-draft",
+  "created_at": "2026-12-23T19:14:00-05:00",
+  "source_branch": "work/research-data-model-v1-current",
+  "source_commit": "9d947137fc002edbee5bbb25e64687861c956097",
+  "migration_operator": "ACT-0001 (legacy human:founder alias; identity not resolved)",
+  "preservation_summary": {
+    "sources_total": 7,
+    "source_bytes_or_captures_verified": 4,
+    "source_metadata_only_or_unrecovered": 3,
+    "verified_artifacts": ["CAP-FLINT-001", "CAP-FLINT-002", "CAP-FLINT-005", "CAP-FLINT-006"],
+    "unrecovered_sources": ["SRC-FLINT-003", "SRC-FLINT-004", "SRC-FLINT-007"]
+  },
+  "canonical_record_counts": {
+    "actors": 2, "sources": 7, "evidence": 7, "claims": 3, "diagnostics": 1,
+    "requests": 0, "protocols": 0, "observations": 0, "verifications": 0,
+    "reviews": 0, "artifacts": 0, "corrections": 0, "canonical_events": 0
+  },
+  "legacy_event_records": 9,
+  "legacy_event_disposition": "The nine original legacy Event YAML files remain in the source repository under artifacts/flint/EVT-FLINT-001.yaml through EVT-FLINT-009.yaml and are identified by exact Git blob SHA in the downloadable package provenance/LEGACY_PROVENANCE.json. They are not converted into canonical RDM Event objects because they lack sequence, canonical hash, predecessor hash, and typed reference envelope. No historical Event chain is asserted.",
+  "unrepresented_object_types": ["request/inquiry", "protocol", "observation", "verification", "review", "artifact", "correction", "canonical event"],
+  "migration_rules": [
+    "Legacy identifiers are retained unchanged.",
+    "RDM case_id FLINT is provisional and directory-derived.",
+    "created_at is preserved from legacy records where present; otherwise it is the migration timestamp and must not be read as historical creation time.",
+    "recorded_at is the migration snapshot timestamp.",
+    "created_by ACT-0001 records migration attribution, not necessarily original historical authorship.",
+    "No Review, Verification, Observation, Correction, Request, Protocol, Artifact, or canonical Event is inferred from legacy event descriptions.",
+    "Sources with unrecovered bytes are represented as metadata_only, evidence_eligible=false; linked Evidence is retained but flagged as not preservation-verified.",
+    "Legacy document_hash values are preserved in the separate migration provenance register; they are not treated as verified original bytes unless recomputation matched."
+  ],
+  "known_blockers": [
+    "SRC-FLINT-003, SRC-FLINT-004 and SRC-FLINT-007 source bytes not recovered.",
+    "EVD-FLINT-003, EVD-FLINT-004 and EVD-FLINT-007 point to metadata-only Sources; graph acceptance is blocked until preservation is resolved or these evidence records are dispositioned.",
+    "Legacy EVT-FLINT-001..009 are not canonical RDM Event records and do not form a verified hash chain.",
+    "No complete case Request, Protocol, Observation, Verification, Review, Artifact, or Correction records recovered.",
+    "Historical Manifest and complete inventory not recovered; no release candidate can be built from this snapshot.",
+    "The legacy diagnostic ontology ID PL-104 requires verification against the governing ontology registry."
+  ],
+  "non_claims": [
+    "This snapshot is not a complete RDM case graph.",
+    "This snapshot is not a verified publication candidate.",
+    "This snapshot does not establish a valid Event chain.",
+    "This snapshot does not assert historical completeness or authenticity beyond the recovered records and byte-level checks.",
+    "This snapshot is not a normative adoption or migration approval."
+  ]
+}

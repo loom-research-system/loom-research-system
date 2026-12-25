@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Request (Inquiry serialization)",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "question",
+    "question_type",
+    "scope",
+    "requested_depth",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^INQ-(?:[A-Z0-9]+-)?[0-9]{4,}$"
+    },
+    "type": {
+      "const": "inquiry"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "question_type": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object"
+    },
+    "requested_depth": {
+      "enum": [
+        "quick_read",
+        "loom_brief",
+        "full_loom_audit"
+      ]
+    },
+    "status": {
+      "enum": [
+        "received",
+        "classified",
+        "researching",
+        "ready",
+        "escalated",
+        "completed",
+        "blocked"
+      ]
+    },
+    "source_request": {
+      "type": "object"
+    },
+    "related_protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^PROT-(?:[A-Z0-9]+-)?[0-9]{4,}$"
+      }
+    },
+    "related_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "related_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "related_claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^INQ-(?:[A-Z0-9]+-)?[0-9]{4,}$"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project Loom Case-Scope Inventory v1.0.1 (RDM bridge dry-run)",
+  "type": "object",
+  "required": [
+    "case_id",
+    "records_head",
+    "scope_definition",
+    "claim_association_rule",
+    "records",
+    "claims",
+    "generation_method",
+    "inventory_version",
+    "inventory_hash",
+    "generated_at"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"},
+    "records_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "scope_definition": {"$ref": "#/definitions/selection_rule"},
+    "claim_association_rule": {"$ref": "#/definitions/selection_rule"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["record_id", "states"],
+        "properties": {
+          "record_id": {"type": "string", "pattern": "^(INQ|PROT|SRC|EVD|OBS|CLM|VER|REV|DIAG|ART|COR|EVT|ACT)-[A-Z0-9-]+$"},
+          "states": {
+            "type": "object",
+            "properties": {
+              "workflow_status": {"type": "string"},
+              "epistemic_status": {"type": "string"},
+              "verification_level": {"type": "string"},
+              "promotion_stage": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"record_id": {"pattern": "^CLM-"}}, "required": ["record_id"]},
+            "then": {
+              "properties": {
+                "states": {
+                  "required": ["workflow_status", "epistemic_status", "verification_level", "promotion_stage"],
+                  "minProperties": 4,
+                  "maxProperties": 4
+                }
+              }
+            },
+            "else": {"properties": {"states": {"maxProperties": 0}}}
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "selection_category"],
+        "properties": {
+          "claim_id": {"type": "string", "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"},
+          "selection_category": {"enum": ["rendered", "excluded_from_rendered", "outside_declared_scope"]},
+          "exclusion_reason": {"type": "string", "minLength": 1},
+          "scope_rationale": {"type": "string", "minLength": 1}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"selection_category": {"const": "excluded_from_rendered"}}, "required": ["selection_category"]},
+            "then": {"required": ["exclusion_reason"]}
+          },
+          {
+            "if": {"properties": {"selection_category": {"const": "outside_declared_scope"}}, "required": ["selection_category"]},
+            "then": {"required": ["scope_rationale"]}
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "generation_method": {
+      "type": "object",
+      "required": ["tool_id", "tool_version", "invocation"],
+      "properties": {
+        "tool_id": {"type": "string", "minLength": 1},
+        "tool_version": {"type": "string", "minLength": 1},
+        "invocation": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "inventory_version": {"type": "string", "minLength": 1},
+    "inventory_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "generated_at": {"type": "string", "format": "date-time"}
+  },
+  "definitions": {
+    "selection_rule": {
+      "type": "object",
+      "required": ["rule_id", "rule_version", "rule_text", "selection_expression"],
+      "properties": {
+        "rule_id": {"type": "string", "minLength": 1},
+        "rule_version": {"type": "string", "minLength": 1},
+        "rule_text": {"type": "string", "minLength": 1},
+        "selection_expression": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

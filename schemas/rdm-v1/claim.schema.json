@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claim",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "claim_type",
+    "statement",
+    "status",
+    "epistemic_status",
+    "verification_level",
+    "promotion_stage",
+    "primary_applicability",
+    "current_as_of",
+    "evidence_ids",
+    "contradiction_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "claim"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "claim_type": {
+      "enum": [
+        "standard",
+        "dispositive_document"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "under_review",
+        "system_flagged_for_review",
+        "completed",
+        "rejected",
+        "deprecated"
+      ]
+    },
+    "epistemic_status": {
+      "enum": [
+        "proposed",
+        "unknown",
+        "unresolved",
+        "contested",
+        "supported",
+        "known"
+      ]
+    },
+    "verification_level": {
+      "enum": [
+        "none",
+        "source_backed",
+        "cross_verified",
+        "primary_verified"
+      ]
+    },
+    "promotion_stage": {
+      "enum": [
+        "candidate",
+        "accepted",
+        "canonical"
+      ]
+    },
+    "primary_applicability": {
+      "enum": [
+        "applicable",
+        "not_applicable",
+        "destroyed_or_inaccessible"
+      ]
+    },
+    "current_as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "protocol_id": {
+      "type": "string",
+      "pattern": "^PROT-(?:[A-Z0-9]+-)?[0-9]{4,}$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "contradictory_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "contradiction_status": {
+      "enum": [
+        "none",
+        "documented",
+        "unresolved",
+        "resolved"
+      ]
+    },
+    "contradiction_note": {
+      "type": "string"
+    },
+    "contradiction_resolution": {
+      "type": "string"
+    },
+    "contradiction_resolution_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}

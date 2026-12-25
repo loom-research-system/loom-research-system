@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Observation",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "statement",
+    "evidence_ids",
+    "created_by_actor"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^OBS-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "observation"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      },
+      "minItems": 1
+    },
+    "created_by_actor": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^OBS-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}

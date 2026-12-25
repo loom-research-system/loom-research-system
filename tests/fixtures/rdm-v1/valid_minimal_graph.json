@@ -1,0 +1,309 @@
+{
+  "request": {
+    "id": "INQ-FLINT-0001",
+    "type": "inquiry",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "question": "How did corrosion control affect the Flint water transition?",
+    "question_type": "historical_reconstruction",
+    "scope": {
+      "jurisdiction": "Flint, Michigan"
+    },
+    "requested_depth": "full_loom_audit",
+    "status": "completed",
+    "related_protocols": [
+      "PROT-FLINT-0001"
+    ]
+  },
+  "protocol": {
+    "id": "PROT-FLINT-0001",
+    "type": "research_protocol",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "title": "Flint source review",
+    "request_id": "INQ-FLINT-0001",
+    "version": "1.0",
+    "scope": "Review of the initial water transition",
+    "databases_searched": [
+      "EPA archive"
+    ],
+    "query_strings": [
+      "Flint corrosion control"
+    ],
+    "date_range": {
+      "start": "2014-01-01",
+      "end": "2015-12-31"
+    },
+    "inclusion_criteria": [
+      "Primary agency records"
+    ],
+    "exclusion_criteria": [
+      "Unretrieved search snippets"
+    ],
+    "stopping_criteria": [
+      "Documented archive coverage"
+    ]
+  },
+  "source": {
+    "id": "SRC-FLINT-001",
+    "type": "source",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "title": "Flint Water Advisory Task Force Final Report",
+    "publisher": "State of Michigan",
+    "publication_date": "2016-03-21",
+    "primary_secondary": "primary",
+    "independence": true,
+    "retrieval_status": "retrieved",
+    "retrieved_at": "2026-12-22T09:00:00Z",
+    "retrieval_method": "direct_download",
+    "copyright_status": "unknown",
+    "source_assessment": {
+      "quality_rating": "high",
+      "rationale": "Synthetic fixture only"
+    },
+    "preservation": {
+      "policy_version": "LOOM-PRES-1.0",
+      "level": "original_bytes",
+      "original_hash_status": "verified",
+      "original_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "artifacts": [
+        {
+          "artifact_id": "CAP-FLINT-001",
+          "artifact_type": "original_source_bytes",
+          "path": "captures/flint-report.pdf",
+          "media_type": "application/pdf",
+          "byte_length": 100,
+          "captured_at": "2026-12-22T09:00:00Z",
+          "capture_method": "fixture",
+          "completeness": "complete",
+          "limitations": [],
+          "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "limitations": [],
+      "inspection_method": "direct_file_review",
+      "evidence_eligible": true
+    }
+  },
+  "evidence": {
+    "id": "EVD-FLINT-001",
+    "type": "evidence",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "source_id": "SRC-FLINT-001",
+    "source_version": 1,
+    "preservation_artifact_id": "CAP-FLINT-001",
+    "extracted_content": "Synthetic fixture excerpt; not a historical transcription.",
+    "content_kind": "quotation",
+    "location": "page 16",
+    "retrieved_at": "2026-12-22T09:00:00Z",
+    "extracted_at": "2026-12-22T09:00:00Z",
+    "extracted_by": "ACT-0001",
+    "extraction_method": "manual_transcription",
+    "source_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "observation": {
+    "id": "OBS-FLINT-001",
+    "type": "observation",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "statement": "Synthetic observation for schema testing.",
+    "evidence_ids": [
+      "EVD-FLINT-001"
+    ],
+    "created_by_actor": "ACT-0001",
+    "uncertainty": "Fixture only."
+  },
+  "claim": {
+    "id": "CLM-FLINT-001",
+    "type": "claim",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "claim_type": "standard",
+    "statement": "Synthetic claim for schema testing.",
+    "status": "under_review",
+    "epistemic_status": "proposed",
+    "verification_level": "none",
+    "promotion_stage": "candidate",
+    "primary_applicability": "applicable",
+    "current_as_of": "2026-12-22",
+    "protocol_id": "PROT-FLINT-0001",
+    "evidence_ids": [
+      "EVD-FLINT-001"
+    ],
+    "contradiction_status": "none"
+  },
+  "verification": {
+    "id": "VER-FLINT-001",
+    "type": "verification",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "claim_id": "CLM-FLINT-001",
+    "assessment_result": "inconclusive",
+    "verification_level": "none",
+    "evidence_ids": [
+      "EVD-FLINT-001"
+    ],
+    "method": "fixture method",
+    "rationale": "Fixture only.",
+    "assessed_by": "ACT-0001",
+    "assessed_at": "2026-12-22T09:00:00Z",
+    "recorded_event_id": "EVT-FLINT-001"
+  },
+  "review": {
+    "id": "REV-FLINT-001",
+    "type": "review",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "review_type": "methodological",
+    "target_object_ids": [
+      "CLM-FLINT-001"
+    ],
+    "reviewer_id": "ACT-0001",
+    "scope": "Schema fixture review",
+    "materials_reviewed": [
+      "synthetic fixture"
+    ],
+    "findings": [
+      "Fixture only"
+    ],
+    "disposition": "no_opinion",
+    "rationale": "Not an actual research review.",
+    "reviewed_at": "2026-12-22T09:00:00Z",
+    "conflict_disclosure": "No known conflicts; synthetic fixture only.",
+    "independence_basis": "Synthetic test actor; not an independent reviewer."
+  },
+  "diagnostic": {
+    "id": "DIAG-FLINT-001",
+    "type": "diagnostic",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "ontology_concept_id": "PL-307",
+    "thesis": "Synthetic diagnostic fixture.",
+    "supporting_claims": [
+      {
+        "claim_id": "CLM-FLINT-001",
+        "materiality": true
+      }
+    ],
+    "epistemic_status": "proposed",
+    "status": "proposed"
+  },
+  "artifact": {
+    "id": "ART-FLINT-001",
+    "type": "artifact",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "title": "Synthetic fixture artifact",
+    "artifact_version": "0.1",
+    "media_type": "text/markdown",
+    "content_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "byte_length": 10,
+    "manifest_id": "MANIFEST-FLINT-001",
+    "dependency_object_ids": [
+      "CLM-FLINT-001"
+    ],
+    "approval_review_id": "REV-FLINT-001",
+    "publication_status": "draft"
+  },
+  "correction": {
+    "id": "COR-FLINT-001",
+    "type": "correction",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "target_object_id": "CLM-FLINT-001",
+    "correction_kind": "clarification",
+    "reason": "Synthetic fixture only.",
+    "authorized_by": "ACT-0001",
+    "effective_at": "2026-12-22T09:00:00Z"
+  },
+  "event": {
+    "id": "EVT-FLINT-001",
+    "type": "event",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "FLINT",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "sequence": 1,
+    "action": "fixture_created",
+    "actor_id": "ACT-0001",
+    "occurred_at": "2026-12-22T09:00:00Z",
+    "target_object_id": "CLM-FLINT-001",
+    "target_object_type": "claim",
+    "result": "synthetic",
+    "method": "fixture",
+    "rationale": "Test only.",
+    "event_type": "human_examination",
+    "references": [
+      {
+        "target_type": "claim",
+        "target_id": "CLM-FLINT-001"
+      }
+    ],
+    "prev_event_hash": null,
+    "event_hash": "sha256:8e94c011d6f9d10c3e1a23e4d38a47dc7265b9a5d0b649aeb9dc4e65cd315a0e"
+  },
+  "actor": {
+    "id": "ACT-0001",
+    "type": "actor",
+    "schema_version": "RDM-1.0-draft",
+    "case_id": "GLOBAL",
+    "record_version": 1,
+    "created_at": "2026-12-22T09:00:00Z",
+    "recorded_at": "2026-12-22T09:00:00Z",
+    "created_by": "ACT-0001",
+    "actor_kind": "human",
+    "name": "Synthetic Test Actor",
+    "roles": [
+      "fixture_author"
+    ],
+    "active": true
+  }
+}

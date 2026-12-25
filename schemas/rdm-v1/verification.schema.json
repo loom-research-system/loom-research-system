@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Verification Assessment",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "case_id",
+    "record_version",
+    "created_at",
+    "recorded_at",
+    "created_by",
+    "claim_id",
+    "assessment_result",
+    "verification_level",
+    "evidence_ids",
+    "method",
+    "rationale",
+    "assessed_by",
+    "assessed_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^VER-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "type": {
+      "const": "verification"
+    },
+    "schema_version": {
+      "const": "RDM-1.0-draft"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^CLM-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "assessment_result": {
+      "enum": [
+        "supports",
+        "partially_supports",
+        "does_not_support",
+        "contradicts",
+        "inconclusive"
+      ]
+    },
+    "verification_level": {
+      "enum": [
+        "none",
+        "source_backed",
+        "cross_verified",
+        "primary_verified"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+      }
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessed_by": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4,}$"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "independence_assessment": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^VER-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    },
+    "recorded_event_id": {
+      "type": "string",
+      "pattern": "^EVT-(?:[A-Z0-9]+-)?[0-9]{3,}$"
+    }
+  },
+  "additionalProperties": false
+}
