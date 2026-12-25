@@ -17,47 +17,70 @@ remain in the separately distributed FLINT-RDM-MIG-001 package; this fixture
 does not substitute synthetic bytes for the missing original Sources and does
 not claim filesystem-byte verification in CI.
 
-## Outstanding original-byte recovery
+## Original-byte recovery — acquired and hash-verified; repository integration pending
 
-The three Sources below are publicly located, but their original PDF bytes have
-not yet been acquired into the migration package or verified. A URL, HTML page,
-search result, extracted text, or print-to-PDF is not a substitute for the
-publisher/archival PDF bytes. Keep each Source at P0 and keep dependent Evidence
-ineligible until the binary is acquired and the preservation adapter verifies
-the file.
+The three previously missing PDFs have now been uploaded from the research
+receipts folder and measured as binary files. SHA-256 was calculated over the
+uploaded bytes, and byte lengths were measured directly.
 
-| RDM Source | Document | Retrieval target | Required byte check |
-|---|---|---|---|
-| SRC-FLINT-003 | Original Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | [Original PDF at Flint Water Study](https://flintwaterstudy.org/wp-content/uploads/2015/09/ORIGINAL-LCR-REPORT-FLINT-2015.pdf) | Compare the acquired file's SHA-256 to the legacy digest below; do not assume a byte length. |
-| SRC-FLINT-004 | Revised Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | [Revised PDF at Flint Water Study](https://flintwaterstudy.org/wp-content/uploads/2015/09/Revised-LCR-Report-Flint-2015-9-30-2015.pdf) | Compare the acquired file's SHA-256 to the legacy digest below; do not assume a byte length. |
-| SRC-FLINT-007 | EPA OIG Management Alert, Report 17-P-0004 (2016-10-20) | [Official EPA report page](https://www.epa.gov/office-inspector-general/report-drinking-water-contamination-flint-michigan-demonstrates-need) · [Official full-report PDF](https://www.epa.gov/sites/default/files/2016-10/documents/_epaoig_20161020-17-p-0004.pdf) | Calculate and record the acquired PDF's byte length and SHA-256; the legacy Source record has no historical digest. |
+| RDM Source | Document | Byte length | Measured SHA-256 | Result |
+|---|---|---:|---|---|
+| SRC-FLINT-003 | Original Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | 95,823 | `ee7a3384d57bf1fb4a0638c2fa4f4ffe4d994fe73f2c5a47edf3c003dae95576` | Exact match to historical digest |
+| SRC-FLINT-004 | Revised Lead and Copper Report and Consumer Notice of Lead Result Certificate for Community Water Supply (MDEQ, 2015-08-20) | 365,219 | `8eefeacf0eccd826a6150bfe7083504461a5e74fd73db6b0d7d0f63165f4bbbf` | Exact match to historical digest |
+| SRC-FLINT-007 | EPA OIG Management Alert, Report 17-P-0004 (2016-10-20) | 937,529 | `15109e7b642045b60ac48ccc603dd3111a025de33ea0fb947199a86ac896e4a1` | Acquired; newly measured digest (no historical digest in legacy record) |
 
-### Historical digest targets
+The two LCR files match their historical SHA-256 targets byte-for-byte.
+The EPA PDF is identified as the 16-page OIG Management Alert, Report 17-P-0004,
+dated October 20, 2016; its digest and byte length are newly recorded here.
 
-- `SRC-FLINT-003`: `ee7a3384d57bf1fb4a0638c2fa4f4ffe4d994fe73f2c5a47edf3c003dae95576`
-- `SRC-FLINT-004`: `8eefeacf0eccd826a6150bfe7083504461a5e74fd73db6b0d7d0f63165f4bbbf`
+### Source-derived content checks
 
-A matching digest is the acceptance criterion for byte-identical recovery of
-the two LCR files. If a retrieved PDF does not match, preserve it as a new
-capture with its own digest and provenance; do not overwrite the legacy digest
-or label it original-byte verified. For SRC-FLINT-007, preserve the official
-EPA PDF bytes and retain the NEPIS text rendition only as an alternate
-reference, not as the preserved original PDF.
+- The original LCR PDF's visible report page identifies the City of Flint Water
+  Plant, a monitoring period of January 1–June 30, 2015, a stated minimum of
+  100 samples, 71 samples taken (with red editorial markings), and comments
+  that 175 sample bottles and instructions were distributed and sampling
+  continued because the minimum had not been reached.
+- The revised LCR PDF's visible report page states a minimum of 60 samples and
+  69 samples taken. Its comment says two samples were removed for not meeting
+  sample criteria and the sample requirement was reduced to 60 due to
+  population. The report is dated August 20, 2015.
+- The EPA OIG PDF is 16 pages. Its cover identifies Project No. 17-P-0004 and
+  October 20, 2016. The report states that EPA Region 5 had authority and
+  sufficient information to issue a SDWA Section 1431 emergency order as early
+  as June 2015, and recommends updating the 1991 guidance and training
+  relevant EPA staff.
 
-### Recovery procedure
+These content observations are descriptive only; they do not replace the
+binary hash checks or make findings beyond what the PDFs state.
 
-1. Acquire the three PDFs as binary files without browser re-rendering.
-2. Record the retrieval URL, retrieval timestamp, HTTP metadata where available,
-   byte length, and SHA-256 before opening or transforming the files.
-3. Compare the two LCR digests to the historical targets above.
-4. Add the binaries as preservation artifacts and update each Source's
-   preservation state only from the measured results.
-5. Run the source-preservation adapter against the actual repository files,
-   then rerun the Flint fixture schema and graph tests.
-6. Close only the P0 errors supported by verified preservation artifacts.
-   Do not create canonical Events or historical actor identities from
+### Repository integration still required
+
+The uploaded PDFs are verified in this conversation, but have not yet been
+committed as repository preservation artifacts. Therefore the three RDM Source
+records must remain P0 in the repository until the exact bytes are placed at
+repository-contained artifact paths and the Source records are updated to
+reference those paths, measured hashes, and byte lengths.
+
+Next integration steps:
+
+1. Add the three exact PDF binaries under the repository's designated
+   preservation-artifact directory.
+2. Update SRC-FLINT-003, SRC-FLINT-004, and SRC-FLINT-007 with P1 original-byte
+   preservation metadata and one complete `original_source_bytes` artifact
+   each, using the measured SHA-256 and byte lengths above.
+3. Run `loom_validator/source_preservation_v1.py` against the actual
+   repository files and confirm that all three artifacts pass path containment,
+   SHA-256, and byte-length verification.
+4. Update the Flint fixture expectations: remove the six P0 preservation
+   errors only after successful binary validation; retain any unrelated graph
+   or schema errors.
+5. Rerun the Flint schema/graph tests and full repository CI. Do not claim that
+   the Source adapter is operationally wired into the release/import gate
+   unless that separate integration is implemented and tested.
+6. Do not create canonical Events or historical actor identities from
    assumptions; migrate those only when source records support them.
 
 The previous local retrieval attempt failed because the execution environment
-could not resolve the external hosts. This is an acquisition limitation, not
-evidence that the source documents are unavailable.
+could not resolve the external hosts. That acquisition limitation is now
+resolved by the user-supplied PDFs. Repository-byte integration and validation
+remain open.
