@@ -3,89 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project Loom helps people ask what government is actually doing, starting with plain-language answers and extending to evidence-backed research audits.">
-  <title>Project Loom — Ask what government is actually doing</title>
+  <meta name="description" content="Project Loom is a general-purpose analytical framework for examining claims, evidence, decisions, implementation, uncertainty and outcomes.">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Project Loom — See what happens between intention and outcome</title>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .ask-cta{background:#173f3c;color:#fff;padding:3rem;margin-top:2rem}.ask-cta h2{color:#fff}.ask-cta .dek{color:#eee}.ask-cta .button{background:#fff;color:#173f3c}.ask-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#b8b2a7;margin-top:2rem}.ask-level{background:#fbfaf6;padding:1.5rem}.ask-level span{font-size:.75rem;letter-spacing:.08em}.ask-level h3{margin:.4rem 0 .6rem}@media(max-width:760px){.ask-levels{grid-template-columns:1fr}}
-  </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="wordmark" href="index.html">LOOM<span>.</span></a>
+    <a class="wordmark" href="index.html" aria-label="Project Loom home">LOOM<span>.</span></a>
     <nav aria-label="Primary navigation">
-      <a href="ask-loom/">Ask Loom</a><a href="research/">Research</a><a href="cases/">Cases</a><a href="how-loom-works/">How Loom Works</a><a href="evidence/">Evidence</a><a href="development/">Development</a>
+      <a href="how-loom-works/">The Framework</a><a href="cases/">Cases</a><a href="research/">Research</a><a href="evidence/">Evidence</a><a href="ask-loom/">Ask Loom</a>
     </nav>
   </div>
 </header>
 <main>
   <section class="hero wrap">
-    <p class="eyebrow">PROJECT LOOM · PUBLIC ACCOUNTABILITY RESEARCH</p>
-    <h1>What is government<br><em>actually doing?</em></h1>
-    <p class="dek">Ask a question about a law, policy, public promise, agency decision, program, or political claim. Start with a simple answer. Follow the evidence as far as you need.</p>
-    <div class="actions"><a class="button" href="ask-loom/">Ask Loom a question →</a><a class="text-link" href="cases/">Explore existing research →</a></div>
+    <p class="eyebrow">A GENERAL-PURPOSE ANALYTICAL FRAMEWORK</p>
+    <h1>See what happens<br><em>between intention</em><br>and outcome.</h1>
+    <p class="dek">Loom is a way to examine how claims are supported, how decisions move through real systems, where implementation breaks down, and what the available evidence can—and cannot—establish.</p>
+    <div class="actions"><a class="button" href="how-loom-works/">Discover the framework <span aria-hidden="true">↗</span></a><a class="text-link" href="cases/">Explore research and cases →</a></div>
   </section>
 
   <section class="question-band">
     <div class="wrap question-grid">
-      <div><span class="section-no">01</span><h2>Start with the question you actually have.</h2></div>
-      <div class="questions"><p><strong>Will this legislation pass?</strong></p><p><strong>Did the governor keep this promise?</strong></p><p><strong>Has this policy actually been implemented?</strong></p><p><strong>What happened to the money?</strong></p><p><strong>Who was responsible when the outcome changed?</strong></p><p>Loom is designed to turn questions like these into evidence-backed research rather than forcing you to become a researcher first.</p></div>
+      <div><span class="section-no">01 / THE PROBLEM</span><h2>What we intend is not always what happens.</h2></div>
+      <div class="questions"><p>A promise is not a plan.</p><p>A decision is not implementation.</p><p>Evidence is not certainty.</p><p>An outcome is not an explanation.</p><p>Loom examines the space between them.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><span class="section-no">02</span><div><p class="eyebrow">THE LOOM FRAMEWORK</p><h2>One method. Many kinds of questions.</h2></div></div>
+    <div class="two-col">
+      <div><p class="large-copy">Loom is not another AI application, project-management platform, or document repository. It is an analytical standard: a structured way to move from a question to a defensible account of what is known, what is uncertain, and what follows.</p></div>
+      <div><p>The framework can be applied wherever people need to test claims, reconstruct decisions, understand dependencies, or evaluate whether intended changes became real outcomes.</p><p>Public policy is one proving ground—not the limit of the method.</p><a class="text-link" href="how-loom-works/">How the framework works →</a></div>
     </div>
   </section>
 
   <section class="wrap section ask-cta">
-    <p class="eyebrow">ASK LOOM</p>
-    <h2>Get the answer first. Go deeper when you need to.</h2>
-    <p class="dek">You don't need to understand Loom's research architecture to use it. Ask your question in ordinary language. The public interface is being built to return the simplest useful answer the evidence can support—and to show you what remains uncertain.</p>
-    <a class="button" href="ask-loom/">Start a question →</a>
+    <p class="eyebrow">A QUESTION BECOMES AN INVESTIGATION</p>
+    <h2>Start with what you want to understand.</h2>
+    <p class="dek">You do not need to know the terminology or the research architecture. Begin with a question. Loom's method makes the reasoning, evidence, gaps, and limits easier to inspect.</p>
+    <a class="button" href="ask-loom/">Explore Ask Loom →</a>
   </section>
 
   <section class="wrap section">
-    <div class="section-head"><span class="section-no">02</span><div><p class="eyebrow">THREE LEVELS OF DEPTH</p><h2>Same evidence standard. Different depth.</h2></div></div>
-    <div class="ask-levels">
-      <article class="ask-level"><span>01 · QUICK READ</span><h3>The answer first.</h3><p>Plain-language response, key facts, evidence status, and the most important uncertainty.</p></article>
-      <article class="ask-level"><span>02 · LOOM BRIEF</span><h3>Show me the work.</h3><p>Decision, responsible actors, implementation, evidence, contradictions, and unresolved questions.</p></article>
-      <article class="ask-level"><span>03 · FULL LOOM AUDIT</span><h3>Investigate it.</h3><p>A deeper research request with source verification, evidence-gap work, competing explanations, and an accountability record.</p></article>
-    </div>
-    <p class="pull">A Quick Read is not a lower standard of evidence. It is a smaller research surface.</p>
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head"><span class="section-no">03</span><div><p class="eyebrow">THE QUESTION UNDERNEATH</p><h2>A decision is not the same thing as implementation.</h2></div></div>
-    <p class="large-copy">Policies are often described as though the announcement is the event. But between a decision and an outcome sit agencies, contracts, technical systems, budgets, legal authorities, people, dependencies, information, timing, and institutional capacity. Loom studies that middle layer.</p>
-    <div class="flow"><div><b>Decision</b><span>What was formally decided</span></div><i>→</i><div><b>Governance</b><span>Who had to make it real</span></div><i>→</i><div><b>Implementation</b><span>What actually changed</span></div><i>→</i><div><b>Outcome</b><span>What people experienced</span></div></div>
+    <div class="section-head"><span class="section-no">03</span><div><p class="eyebrow">THE ANALYTICAL SEQUENCE</p><h2>Follow the thread. Don't skip the difficult parts.</h2></div></div>
+    <p class="large-copy">Loom makes the steps between an assertion and a conclusion visible. Each stage can introduce new evidence, expose a contradiction, or change what can responsibly be said.</p>
+    <div class="flow"><div><b>Claims</b><span>What is being asserted?</span></div><i>→</i><div><b>Evidence</b><span>What supports it?</span></div><i>→</i><div><b>Uncertainty</b><span>What remains unresolved?</span></div><i>→</i><div><b>Dependencies</b><span>What must be true?</span></div></div>
+    <div class="flow"><div><b>Contradictions</b><span>What challenges the account?</span></div><i>→</i><div><b>Implementation</b><span>What actually changed?</span></div><i>→</i><div><b>Outcomes</b><span>What can be established?</span></div></div>
   </section>
 
   <section class="ink-section">
     <div class="wrap section">
-      <div class="section-head light"><span class="section-no">04</span><div><p class="eyebrow">ACCOUNTABILITY</p><h2>Trace responsibility, not just statements.</h2></div></div>
+      <div class="section-head light"><span class="section-no">04</span><div><p class="eyebrow">A FRAMEWORK, NOT A BLACK BOX</p><h2>Its conclusions should be challengeable.</h2></div></div>
       <div class="case-feature">
-        <div><p class="case-label">THE LOOM ACCOUNTABILITY RECORD</p><h3>What was promised? What was required? What happened?</h3><p>Loom can reconstruct the chain from a public commitment to the institutions and authorities responsible for carrying it out, then examine where implementation diverged, what evidence establishes that divergence, and whether anyone with authority acted afterward.</p><a class="light-link" href="ask-loom/">Start an accountability question →</a></div>
-        <div class="case-meta"><span>ASK</span><strong>What was promised?</strong><span>TRACE</span><strong>Who had authority?</strong><span>TEST</span><strong>What actually happened?</strong></div>
+        <div><p class="case-label">THE GOVERNING PRINCIPLE</p><h3>AI may propose. Evidence must establish. Humans may promote.</h3><p>Loom separates generated suggestions from established findings. It preserves contradiction, records uncertainty, and treats missing evidence as a result—not an inconvenience to be written around.</p><a class="light-link" href="evidence/">Explore the evidence principles →</a></div>
+        <div class="case-meta"><span>SHOW</span><strong>Where a claim came from.</strong><span>KEEP</span><strong>What does not fit.</strong><span>STATE</span><strong>What is not yet known.</strong></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap section two-col">
-    <div><span class="section-no">05</span><p class="eyebrow">WHY LOOM IS DIFFERENT</p><h2>Simple on the outside. Rigorous underneath.</h2></div>
-    <div><p>Loom combines primary-source investigation, open research, structured claims, provenance, institutional reconstruction, and mechanical validation around one problem: <strong>understanding what happens between political decisions and real-world outcomes.</strong></p><p>The interface should be accessible to anyone. The underlying research record should be inspectable by anyone who needs to challenge it.</p><p class="pull">The system is allowed to say: <em>we don't know yet.</em></p><a class="text-link" href="how-loom-works/">See how the research works →</a></div>
+  <section class="wrap section">
+    <div class="section-head"><span class="section-no">05</span><div><p class="eyebrow">WHERE IT CAN BE USED</p><h2>Different domains. Shared analytical discipline.</h2></div></div>
+    <div class="research-grid">
+      <a class="research-item" href="cases/"><span>PUBLIC POLICY</span><h3>Did the decision become reality?</h3><p>Trace public commitments through institutions, authority, implementation, and outcomes.</p><b>Explore case research →</b></a>
+      <a class="research-item" href="research/"><span>INSTITUTIONAL DECISIONS</span><h3>How did the system reach this result?</h3><p>Reconstruct decision paths, dependencies, constraints, and points where responsibility shifts.</p><b>Explore research →</b></a>
+      <a class="research-item" href="how-loom-works/"><span>RESEARCH &amp; EVALUATION</span><h3>What does the record actually support?</h3><p>Make evidence quality, competing explanations, and uncertainty explicit.</p><b>See the method →</b></a>
+      <a class="research-item" href="how-loom-works/"><span>COMPLEX SYSTEMS</span><h3>What depends on what?</h3><p>Examine linked claims, conditions, dependencies, and consequences across a system.</p><b>See the framework →</b></a>
+    </div>
+    <p class="visual-note">These are application areas, not claims that every domain is already implemented or validated within Loom.</p>
   </section>
 
   <section class="paper-rule">
     <div class="wrap section">
-      <div class="section-head"><span class="section-no">06</span><div><p class="eyebrow">WHAT YOU CAN INSPECT</p><h2>Progressive disclosure, not a black box.</h2></div></div>
-      <div class="layers"><div><b>01 · ANSWER</b><p>Plain-language findings for people who need to know what is happening.</p></div><div><b>02 · EVIDENCE TRAIL</b><p>Sources, extracted evidence, claims, contradictions, verification, and documented gaps for people who want to check the reasoning.</p></div><div><b>03 · RESEARCH SYSTEM</b><p>Machine-readable artifacts, provenance records, schemas, and validators for auditors and researchers.</p></div></div>
+      <div class="section-head"><span class="section-no">06</span><div><p class="eyebrow">THE VISUAL ALPHABET</p><h2>Ideas have a visual grammar.</h2></div></div>
+      <div class="visual-intro"><div><p class="large-copy">Loom's visual language takes shape through forms, rhythms, patterns, and symbols that help make complex relationships easier to notice. It draws on a global history of visual pattern, expressive art, and unexpected connections.</p><a class="text-link" href="visual-alphabet/">Explore the Visual Alphabet →</a></div><div class="glyph-row">
+        <article class="glyph"><div class="glyph-art"><svg viewBox="0 0 140 100" role="img" aria-label="Interlocking circles representing policy"><circle cx="48" cy="50" r="29" fill="none" stroke="#245f59" stroke-width="5"/><circle cx="91" cy="50" r="29" fill="none" stroke="#b34e32" stroke-width="5"/><path d="M60 27 Q70 50 80 73" fill="none" stroke="#e7b94e" stroke-width="5"/></svg></div><small>01 / POLICY</small><h3>Interdependence</h3></article>
+        <article class="glyph"><div class="glyph-art"><svg viewBox="0 0 140 100" role="img" aria-label="A growing accumulation of layers representing implementation debt"><path d="M14 78H126M22 64H118M30 50H110M38 36H102M46 22H94" stroke="#b34e32" stroke-width="7" stroke-linecap="square"/><path d="M70 10V90" stroke="#245f59" stroke-width="2" stroke-dasharray="3 5"/></svg></div><small>02 / IMPLEMENTATION DEBT</small><h3>Accumulation</h3></article>
+        <article class="glyph"><div class="glyph-art"><svg viewBox="0 0 140 100" role="img" aria-label="A branching network representing dependency chains"><g fill="none" stroke="#245f59" stroke-width="3"><path d="M70 50L30 20M70 50L110 20M70 50L30 80M70 50L110 80"/><path d="M30 20L14 8M30 20L14 34M110 20L126 8M110 20L126 34M30 80L14 68M30 80L14 94M110 80L126 68M110 80L126 94"/></g><g fill="#e7b94e" stroke="#b34e32" stroke-width="2"><circle cx="70" cy="50" r="9"/><circle cx="30" cy="20" r="6"/><circle cx="110" cy="20" r="6"/><circle cx="30" cy="80" r="6"/><circle cx="110" cy="80" r="6"/></g></svg></div><small>03 / DEPENDENCIES</small><h3>Connection</h3></article>
+      </div></div>
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="section-head"><span class="section-no">07</span><div><p class="eyebrow">THE CORE RULE</p><h2>AI may propose.<br>Evidence must establish.<br>Humans may promote.</h2></div></div>
-    <div class="two-col"><div><p class="large-copy">Loom uses automation where it can improve consistency, traceability, and error detection. But generated text does not become established research simply because it sounds plausible.</p></div><div><p>Contradictions are recorded rather than smoothed over. Evidence gaps are first-class results. Publication can fail when the underlying record fails the rules.</p><a class="text-link" href="evidence/">Inspect the evidence model →</a></div></div>
+  <section class="wrap section two-col">
+    <div><span class="section-no">07</span><p class="eyebrow">OPEN BY DESIGN</p><h2>Understand the answer. Inspect the reasoning.</h2></div>
+    <div><p>Loom is being developed as a layered standard. The public explanation should be approachable; the underlying definitions, evidence, verification rules, and research artifacts should be inspectable by people who want to go further.</p><p>Its ambition is not to make complexity disappear. It is to give people a better way to work through it.</p><a class="text-link" href="development/">See what is being developed →</a></div>
   </section>
-
-  <section class="paper-rule"><div class="wrap mini-grid"><div><span class="section-no">08</span><h3>Research</h3></div><a class="area" href="cases/"><span>CASES</span><b>Follow the system, not the headline</b><small>Current public research records.</small></a><a class="area" href="research/"><span>RESEARCH AREAS</span><b>Questions Loom is investigating</b><small>Explore active and developing research.</small></a></div></section>
 </main>
-<footer class="site-footer"><div class="wrap footer-row"><span>PROJECT LOOM</span><span>Reconstructing how governance actually happens.</span><a href="development/">Development</a></div></footer>
+<footer class="site-footer"><div class="wrap footer-row"><span>PROJECT LOOM</span><span>A framework for examining what connects intention to outcome.</span><a href="development/">Development</a></div></footer>
 </body>
 </html>
